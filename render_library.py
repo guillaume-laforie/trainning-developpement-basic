@@ -1,11 +1,13 @@
 """Reusable PowerPoint renderer for the Ascentry presentation model."""
 
 import argparse
+import re
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from pptx import Presentation
 from pptx.dml.color import RGBColor
-from pptx.enum.shapes import MSO_SHAPE
+from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.oxml.ns import qn
 from pptx.oxml.xmlchemy import OxmlElement
@@ -49,6 +51,21 @@ def _validate_model(model):
                 raise ValueError(f"Slide {slide['number']} is missing field: {field}")
         if any("label" not in point or "detail" not in point for point in slide["points"]):
             raise ValueError(f"Slide {slide['number']} contains a malformed content point.")
+    slide_numbers = set(numbers)
+    for slide_number, diagram in model.get("diagrams", {}).items():
+        if slide_number not in slide_numbers:
+            raise ValueError(f"Diagram references unknown slide: {slide_number}")
+        if not isinstance(diagram, dict):
+            raise ValueError(f"Slide {slide_number} diagram reference must be an object.")
+        if not diagram.get("asset") or not diagram.get("alt"):
+            raise ValueError(f"Slide {slide_number} has an incomplete diagram reference.")
+        asset_path = (ROOT / diagram["asset"]).resolve()
+        try:
+            asset_path.relative_to(ROOT)
+        except ValueError as exc:
+            raise ValueError(f"Slide {slide_number} diagram must be inside the repository.") from exc
+        if not asset_path.is_file():
+            raise FileNotFoundError(f"Slide {slide_number} diagram not found: {asset_path}")
 
 
 def _content_bullets(slide_model):
@@ -63,6 +80,160 @@ def _content_bullets(slide_model):
         elif detail:
             bullets.append(detail)
     return bullets
+
+
+def _svg_color(value, default):
+    if not value or value == "none":
+        return None
+    color = value.strip()
+    if re.fullmatch(r"#[0-9a-fA-F]{3}", color):
+        color = "#" + "".join(character * 2 for character in color[1:])
+    if not re.fullmatch(r"#[0-9a-fA-F]{6}", color):
+        return default
+    return RGBColor.from_string(color[1:].upper())
+
+
+def _add_svg_diagram(slide, diagram, slide_number):
+    asset_path = ROOT / diagram["asset"]
+    svg_root = ET.parse(asset_path).getroot()
+    view_box = [float(value) for value in svg_root.attrib["viewBox"].split()]
+    origin_x, origin_y, view_width, view_height = view_box
+    target_x, target_y = Inches(6.55), Inches(1.7)
+    target_width = Inches(6.25)
+    scale_x = target_width / view_width
+    scale_y = scale_x
+    xfrm = lambda value: int(value * scale_x)
+    yfrm = lambda value: int(value * scale_y)
+    drawing_ns = "{http://www.w3.org/2000/svg}"
+    supported = {"rect", "circle", "line", "text"}
+
+    for index, element in enumerate(svg_root):
+        tag = element.tag.removeprefix(drawing_ns)
+        if tag in {"defs", "title", "desc"}:
+            continue
+        if tag not in supported:
+            raise ValueError(f"Unsupported SVG element <{tag}> in {asset_path}.")
+
+        shape = None
+        if tag == "rect":
+            x = float(element.get("x", 0)) - origin_x
+            y = float(element.get("y", 0)) - origin_y
+            width = float(element.get("width", 0))
+            height = float(element.get("height", 0))
+            radius = float(element.get("rx", 0))
+            shape = slide.shapes.add_shape(
+                MSO_SHAPE.ROUNDED_RECTANGLE if radius else MSO_SHAPE.RECTANGLE,
+                target_x + xfrm(x),
+                target_y + yfrm(y),
+                xfrm(width),
+                yfrm(height),
+            )
+            fill = _svg_color(element.get("fill", "#000000"), RGBColor(0, 0, 0))
+            if fill is None:
+                shape.fill.background()
+            else:
+                shape.fill.solid()
+                shape.fill.fore_color.rgb = fill
+            stroke = _svg_color(element.get("stroke"), RGBColor(0, 0, 0))
+            if stroke is None:
+                shape.line.fill.background()
+            else:
+                shape.line.color.rgb = stroke
+                shape.line.width = Pt(
+                    float(element.get("stroke-width", 1)) * scale_x * 72 / 914400
+                )
+        elif tag == "circle":
+            center_x = float(element.get("cx", 0)) - origin_x
+            center_y = float(element.get("cy", 0)) - origin_y
+            radius = float(element.get("r", 0))
+            shape = slide.shapes.add_shape(
+                MSO_SHAPE.OVAL,
+                target_x + xfrm(center_x - radius),
+                target_y + yfrm(center_y - radius),
+                xfrm(radius * 2),
+                yfrm(radius * 2),
+            )
+            fill = _svg_color(element.get("fill", "#000000"), RGBColor(0, 0, 0))
+            if fill is None:
+                shape.fill.background()
+            else:
+                shape.fill.solid()
+                shape.fill.fore_color.rgb = fill
+            stroke = _svg_color(element.get("stroke"), RGBColor(0, 0, 0))
+            if stroke is None:
+                shape.line.fill.background()
+            else:
+                shape.line.color.rgb = stroke
+                shape.line.width = Pt(float(element.get("stroke-width", 1)) * scale_x * 72 / 914400)
+        elif tag == "line":
+            x1 = float(element.get("x1", 0)) - origin_x
+            y1 = float(element.get("y1", 0)) - origin_y
+            x2 = float(element.get("x2", 0)) - origin_x
+            y2 = float(element.get("y2", 0)) - origin_y
+            shape = slide.shapes.add_connector(
+                MSO_CONNECTOR.STRAIGHT,
+                target_x + xfrm(x1),
+                target_y + yfrm(y1),
+                target_x + xfrm(x2),
+                target_y + yfrm(y2),
+            )
+            stroke = _svg_color(element.get("stroke", "#000000"), RGBColor(0, 0, 0))
+            if stroke is not None:
+                shape.line.color.rgb = stroke
+            shape.line.width = Pt(float(element.get("stroke-width", 1)) * scale_x * 72 / 914400)
+            if element.get("marker-end"):
+                line_xml = shape._element.spPr.find(qn("a:ln"))
+                arrow = OxmlElement("a:tailEnd")
+                arrow.set("type", "triangle")
+                line_xml.append(arrow)
+        else:
+            text = "".join(element.itertext())
+            if not text:
+                continue
+            font_size = float(element.get("font-size", 16))
+            anchor = element.get("text-anchor", "start")
+            text_width = min(
+                view_width,
+                max(40, len(text) * font_size * 0.62),
+            )
+            x = float(element.get("x", 0)) - origin_x
+            y = float(element.get("y", 0)) - origin_y
+            if anchor == "middle":
+                x -= text_width / 2
+            elif anchor == "end":
+                x -= text_width
+            top = y - font_size * 0.85
+            shape = slide.shapes.add_textbox(
+                target_x + xfrm(x),
+                target_y + yfrm(top),
+                xfrm(text_width),
+                yfrm(font_size * 1.5),
+            )
+            text_frame = shape.text_frame
+            text_frame.clear()
+            text_frame.word_wrap = False
+            text_frame.margin_left = 0
+            text_frame.margin_right = 0
+            text_frame.margin_top = 0
+            text_frame.margin_bottom = 0
+            paragraph = text_frame.paragraphs[0]
+            paragraph.alignment = {
+                "start": PP_ALIGN.LEFT,
+                "middle": PP_ALIGN.CENTER,
+                "end": PP_ALIGN.RIGHT,
+            }[anchor]
+            run = paragraph.add_run()
+            run.text = text
+            run.font.name = element.get("font-family", "Arial")
+            run.font.size = Pt(
+                font_size * (target_width / 914400) * 72 / view_width
+            )
+            run.font.bold = element.get("font-weight") in {"bold", "700", "800", "900"}
+            run.font.color.rgb = _svg_color(element.get("fill", "#000000"), RGBColor(0, 0, 0))
+
+        shape.name = f"Schéma {slide_number} · {tag} {index + 1}"
+        if index == 0:
+            shape._element.nvSpPr.cNvPr.set("descr", diagram["alt"])
 
 
 def _add_click_appear(slide, shape):
@@ -264,15 +435,27 @@ def _add_takeaway(slide, message):
     _add_click_appear(slide, box)
 
 
-def _add_content_slide(presentation, layouts, slide_model):
+def _add_content_slide(presentation, layouts, slide_model, diagrams):
     bullets = _content_bullets(slide_model)
+    has_diagram = slide_model["number"] in diagrams
     has_message = bool(str(slide_model["message"] or "").strip())
-    layout_name = "content2" if len(bullets) + has_message <= 4 else "content1"
+    if has_diagram or len(bullets) + has_message > 4:
+        layout_name = "content1"
+    else:
+        layout_name = "content2"
     slide = presentation.slides.add_slide(layouts[layout_name])
     _set_placeholder(slide, 10, slide_model["title"])
     body = _set_placeholder(slide, 12, "\n".join(bullets))
     for paragraph in body.text_frame.paragraphs:
         paragraph.level = 0
+        paragraph.space_after = Pt(5 if has_diagram else 0)
+        if has_diagram:
+            for run in paragraph.runs:
+                run.font.size = Pt(15)
+    if has_diagram:
+        body.width = Inches(5.65)
+        body.height = Inches(4.38)
+        _add_svg_diagram(slide, diagrams[slide_model["number"]], slide_model["number"])
     _add_takeaway(slide, slide_model["message"])
 
     duration = slide_model["minutes"]
@@ -300,6 +483,7 @@ def render_presentation(model, template_path=DEFAULT_TEMPLATE, output_path=DEFAU
         name: _layout_by_name(presentation, name)
         for name in ("title", "toc", "part title", "content1", "content2")
     }
+    diagrams = model.get("diagrams", {})
 
     cover = presentation.slides[0]
     _set_placeholder(cover, 10, model["title"])
@@ -324,7 +508,7 @@ def render_presentation(model, template_path=DEFAULT_TEMPLATE, output_path=DEFAU
             _set_placeholder(divider, 10, section["title"])
             _set_placeholder(divider, 11, section["number"])
             _set_notes(divider, f"Transition vers la partie : {section['title']}.")
-        _add_content_slide(presentation, layouts, slide_model)
+        _add_content_slide(presentation, layouts, slide_model, diagrams)
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     presentation.save(str(output_path))
