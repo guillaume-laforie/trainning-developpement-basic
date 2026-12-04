@@ -19,20 +19,15 @@ Pas d’image raster, de groupe, de chemin, de filtre, de dégradé ni de ressou
              'points': [{'label': '[LAB COMPOSER]', 'detail': "Ordre d'analyse"},
                         {'label': '[Biologiste]', 'detail': '[Équipe Produit]'}],
              'speaker_notes': """\
-Fil conducteur : un biologiste crée un ordre d'analyse dans Lab Composer.
-
-Objectif : comprendre ce qui se passe entre un clic utilisateur et l'enregistrement fiable de l'ordre.
-Cette formation ne vise pas l'apprentissage du code. Elle vise le vocabulaire, les impacts techniques et le dialogue avec les équipes.
+Cette formation ne vise pas l'apprentissage du code. Elle vise le vocabulaire, les notions de base, la compréhension de l'architecture et le dialogue avec les équipes.
 """,
              'minutes': 8,
              'type': 'cover'},
             {
              'title': 'Pourquoi cette formation ?',
-             'message': 'Pour mieux décider, estimer et prioriser',
-             'points': [{'label': 'VOCABULAIRE', 'detail': 'Identifier les concepts techniques'},
-                        {'label': 'CONTRAINTES', 'detail': 'Voir les dépendances cachées'},
-                        {'label': 'ESTIMATIONS',
-                         'detail': 'Comprendre pourquoi une évolution coûte'}],
+             'points': [{'detail': 'Identifier les concepts techniques'},
+                        {'detail': 'Voir les dépendances cachées'},
+                        {'detail': 'Comprendre pourquoi une évolution coûte'}],
              'speaker_notes': """\
 L'objectif est de rendre les échanges quotidiens plus précis.
 Exemple : 'Ajouter Priorité clinique à l'ordre' peut être décrit comme une demande simple, mais elle peut toucher l'écran, l'API, la base de données, HL7, les tests et les migrations.

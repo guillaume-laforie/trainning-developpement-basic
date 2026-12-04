@@ -69,7 +69,7 @@ def _validate_model(model):
         for field in ("title", "points", "speaker_notes", "minutes"):
             if field not in slide:
                 raise ValueError(f"Slide {content_number} is missing field: {field}")
-        if any("label" not in point or "detail" not in point for point in slide["points"]):
+        if any("detail" not in point for point in slide["points"]):
             raise ValueError(f"Slide {content_number} contains a malformed content point.")
         diagram = slide.get("diagram")
         if diagram is None:
@@ -199,7 +199,9 @@ def _add_toc_slide(presentation, toc_layout, sections, notes):
 def _content_bullets(slide_model):
     bullets = []
     for point in slide_model["points"]:
-        label = str(point["label"]).strip()
+        label = None
+        if "label" in point:
+            label = str(point["label"]).strip()
         detail = str(point["detail"]).strip()
         if label and detail:
             bullets.append(f"{label} : {detail}")
@@ -567,7 +569,9 @@ def _add_content_slide(presentation, layouts, slide_model, slide_number):
     bullets = _content_bullets(slide_model)
     diagram = slide_model.get("diagram")
     has_diagram = diagram is not None
-    has_message = bool(str(slide_model["message"] or "").strip())
+    has_message = False
+    if "message" in slide_model:
+        has_message = bool(str(slide_model["message"] or "").strip())
     if has_diagram or len(bullets) + has_message <= 4:
         layout_name = "content2"
     else:
@@ -583,7 +587,8 @@ def _add_content_slide(presentation, layouts, slide_model, slide_number):
                 run.font.size = Pt(15)
     if has_diagram:
         _add_svg_diagram(slide, diagram, slide_number)
-    _add_takeaway(slide, slide_model["message"])
+    if has_message:
+        _add_takeaway(slide, slide_model["message"])
 
     duration = slide_model["minutes"]
     minute_label = "minute" if duration == 1 else "minutes"
