@@ -1,0 +1,27 @@
+# Copilot project instructions
+
+This repository contains a French-language, three-hour software-development training presentation for Product Owners in medical laboratories.
+
+## Project structure
+
+- `presentation_model.py` is the source of truth for slide content, notes, diagram references, and regeneration prompts.
+- `render_library.py` validates the model and renders the deck with `Ascentry_template.pptx`.
+- `resources/diagrams/*.svg` contains the editable vector diagrams referenced by the model.
+- `PO_Comprendre_le_developpement_Lab_Middleware_Ascentry.pptx` is the generated presentation. Do not edit it manually; regenerate it after changes to rendered content or SVG assets.
+
+## Model and diagram conventions
+
+- `PRESENTATION_MODEL["slides"]` is an ordered list containing content slides and `section_divider` records. The renderer numbers section dividers sequentially from `01`; do not store section numbers in the model.
+- Shared diagram prompt context belongs in the model's `diagram_prompt_defaults` (`audience` and `rendering_instructions`). Each content slide's optional `diagram` object has `asset`, `alt`, `state`, and a slide-specific `prompt` fragment.
+- Valid diagram states are `updated`, `to_update`, and `to_review`. Diagrams currently start as `to_review`.
+- Build the complete regeneration prompt with `compose_diagram_prompt(PRESENTATION_MODEL, slide_model)`. Keep each diagram's `prompt` focused on its meaning, context, and labels; do not duplicate shared audience or rendering instructions there.
+- Keep prompts focused on meaning and relationships; avoid fixed coordinates or pixel-level layout so regenerated diagrams can be rearranged.
+- `to_update` is a regeneration queue, not an instruction to regenerate automatically. Only regenerate queued diagrams when the user explicitly requests it. Follow `.github/skills/diagram-regeneration/SKILL.md`.
+- The renderer turns supported SVG elements into editable PowerPoint shapes. Use direct child elements `rect`, `circle`, `line`, and `text`; avoid groups, paths, raster images, and external resources.
+- Keep diagrams legible in the right-hand content area, preserve their accessible `alt` text, and avoid changing unrelated slides, notes, or animations.
+
+## Validation
+
+- Run `_validate_model(PRESENTATION_MODEL)` after model changes.
+- Run `python render_library.py` when slide content or an SVG asset changes. Changes only to a diagram's state or prompt do not require regenerating the deck.
+- Inspect the resulting PowerPoint structure when rendering changes, including slide order, section numbering, notes, diagram placement, and message animations.

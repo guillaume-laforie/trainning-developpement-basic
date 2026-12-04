@@ -17,6 +17,7 @@ from pptx.util import Inches, Pt
 ROOT = Path(__file__).resolve().parent
 DEFAULT_TEMPLATE = ROOT / "Ascentry_template.pptx"
 DEFAULT_OUTPUT = ROOT / "PO_Comprendre_le_developpement_Lab_Middleware_Ascentry.pptx"
+DIAGRAM_STATES = frozenset({"updated", "to_update", "to_review"})
 
 
 def _layout_by_name(presentation, name):
@@ -36,10 +37,17 @@ def _set_notes(slide, text):
 
 
 def _validate_model(model):
-    required = {"title", "subtitle", "cover_lines", "slides"}
+    required = {"title", "subtitle", "cover_lines", "diagram_prompt_defaults", "slides"}
     missing = required.difference(model)
     if missing:
         raise ValueError(f"Presentation model is missing fields: {', '.join(sorted(missing))}")
+
+    prompt_defaults = model["diagram_prompt_defaults"]
+    if not isinstance(prompt_defaults, dict):
+        raise ValueError("Diagram prompt defaults must be an object.")
+    for field in ("audience", "rendering_instructions"):
+        if not isinstance(prompt_defaults.get(field), str) or not prompt_defaults[field].strip():
+            raise ValueError(f"Diagram prompt defaults need a non-empty {field}.")
 
     content_numbers = []
     section_count = 0
@@ -65,6 +73,11 @@ def _validate_model(model):
             raise ValueError(f"Slide {slide['number']} diagram reference must be an object.")
         if not diagram.get("asset") or not diagram.get("alt"):
             raise ValueError(f"Slide {slide['number']} has an incomplete diagram reference.")
+        state = diagram.get("state")
+        if not isinstance(state, str) or state not in DIAGRAM_STATES:
+            raise ValueError(f"Slide {slide['number']} has an invalid diagram state.")
+        if not isinstance(diagram.get("prompt"), str) or not diagram["prompt"].strip():
+            raise ValueError(f"Slide {slide['number']} has no diagram regeneration prompt.")
         asset_path = (ROOT / diagram["asset"]).resolve()
         try:
             asset_path.relative_to(ROOT)
@@ -81,6 +94,24 @@ def _validate_model(model):
         raise ValueError("Content slide numbers must be sequential and start at 1.")
     if not section_count or section_count > 9:
         raise ValueError("The Ascentry table-of-contents layout supports one to nine sections.")
+
+
+def compose_diagram_prompt(model, slide_model):
+    diagram = slide_model.get("diagram")
+    if (
+        not isinstance(diagram, dict)
+        or not isinstance(diagram.get("prompt"), str)
+        or not diagram["prompt"].strip()
+    ):
+        raise ValueError("The slide needs a diagram with a prompt.")
+    defaults = model["diagram_prompt_defaults"]
+    return "\n\n".join(
+        (
+            f"Destinataire : {defaults['audience'].strip()}",
+            defaults["rendering_instructions"].strip(),
+            diagram["prompt"].strip(),
+        )
+    )
 
 
 def _numbered_sections(model):
