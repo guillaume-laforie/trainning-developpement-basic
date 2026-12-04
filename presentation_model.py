@@ -34,7 +34,7 @@ Exemple : 'Ajouter Priorité clinique à l'ordre' peut être décrit comme une d
 À la fin, les Product Owners pourront poser les bonnes questions : quelle couche est concernée ? quelles données sont modifiées ? quelle intégration est impactée ? quelle validation est nécessaire ?
 """,
              'minutes': 2,
-             'type': 'content'},
+             },
             {
              'title': 'Fil conducteur : que se passe-t-il réellement ?',
              'message': "Biologiste → Création d'un ordre → Ordre enregistré",
@@ -48,7 +48,6 @@ Question à poser : que se passe-t-il entre ces deux moments ?
 La réponse sera construite progressivement : ordinateur, programme, langage, Git, architecture web, base de données et intégrations.
 """,
              'minutes': 3,
-             'type': 'content',
              'diagram': {'asset': 'resources/diagrams/order-flow.svg',
                          'alt': 'Flux du biologiste à la création et à l’enregistrement d’un '
                                 'ordre',
@@ -76,7 +75,6 @@ Les applications web rendent ces capacités utilisables depuis un navigateur ou 
 Faire le lien avec Lab Composer : l'application ne remplace pas le laboratoire ; elle automatise les calculs, validations, échanges et enregistrements.
 """,
              'minutes': 5,
-             'type': 'content',
              'diagram': {'asset': 'resources/diagrams/history-timeline.svg',
                          'alt': 'Repères chronologiques de la machine théorique aux applications '
                                 'web',
@@ -100,7 +98,6 @@ Dans Lab Composer, les 'instructions' permettent de lire les informations saisie
 Le concept important pour un PO : aucune interface ne produit seule le résultat ; elle déclenche des instructions exécutées par des composants logiciels.
 """,
              'minutes': 4,
-             'type': 'content',
              'diagram': {'asset': 'resources/diagrams/turing-machine.svg',
                          'alt': 'Entrées, machine exécutant le programme et sortie confirmée',
                          'state': 'to_review',
@@ -124,7 +121,6 @@ Analogie : une paillasse de laboratoire. Le CPU traite, la RAM contient les él�
 Pour Lab Composer installé en interne : l'application peut s'exécuter sur des serveurs de l'établissement, avec accès réseau aux instruments, IFT ou HL7.
 """,
              'minutes': 5,
-             'type': 'content',
              'diagram': {'asset': 'resources/diagrams/computer.svg',
                          'alt': 'Rôles du processeur, de la mémoire, du disque et du réseau',
                          'state': 'to_review',
@@ -150,7 +146,6 @@ Le résultat revient au navigateur via le réseau pour afficher 'ordre enregistr
 La création d'ordre peut durer quelques centaines de millisecondes ou plusieurs secondes selon les validations, les intégrations et la charge.
 """,
              'minutes': 5,
-             'type': 'content',
              'diagram': {'asset': 'resources/diagrams/order-processing.svg',
                          'alt': 'Parcours d’une saisie web par le serveur et le stockage',
                          'state': 'to_review',
@@ -177,7 +172,7 @@ Exemple métier : pour l'ordre, l'application lit l'identifiant patient, vérifi
 Chaque étape peut échouer : patient inconnu, examen incompatible, base indisponible. Ces cas sont donc eux-mêmes prévus par les instructions.
 """,
              'minutes': 4,
-             'type': 'content'},
+             },
             {
              'title': 'Les variables : des données nommées',
              'message': "Une variable conserve une valeur pendant l'exécution",
@@ -191,7 +186,7 @@ Les règles peuvent utiliser ces variables : si la priorité est urgente, appliq
 Dans le modèle de données, ces valeurs peuvent ensuite être enregistrées dans MariaDB.
 """,
              'minutes': 4,
-             'type': 'content'},
+             },
             {
              'title': 'Les conditions : suivre une règle',
              'message': 'Le programme choisit une voie selon le contexte',
@@ -205,7 +200,6 @@ Autres exemples : laboratoire absent, examen interdit pour le patient, priorité
 Une User Story peut donc cacher plusieurs variantes : scénario nominal, erreur métier, données manquantes, timeout ou doublon.
 """,
              'minutes': 4,
-             'type': 'content',
              'diagram': {'asset': 'resources/diagrams/condition.svg',
                          'alt': 'Branche SI, ALORS et SINON selon la présence du patient',
                          'state': 'to_review',
@@ -228,7 +222,6 @@ Dans Lab Composer, pour chaque examen demandé, l'application peut vérifier le 
 Plus la liste contient d'éléments, plus le traitement demande du temps. Le coût peut aussi augmenter si chaque examen déclenche une validation externe ou un appel réseau.
 """,
              'minutes': 4,
-             'type': 'content',
              'diagram': {'asset': 'resources/diagrams/loop.svg',
                          'alt': 'Traitement répété de chaque examen avant de compléter l’ordre',
                          'state': 'to_review',
@@ -252,7 +245,6 @@ VerifierPatient() peut vérifier plusieurs informations ; CalculerAge() peut pre
 Pour un PO, une fonction correspond à une compétence métier identifiée. Elle peut toutefois cacher plusieurs systèmes ou beaucoup de règles.
 """,
              'minutes': 4,
-             'type': 'content',
              'diagram': {'asset': 'resources/diagrams/functions.svg',
                          'alt': 'Entrées transmises à une fonction et résultat produit',
                          'state': 'to_review',
@@ -276,7 +268,6 @@ Une équipe peut aussi utiliser une fonction sans connaître toutes ses instruct
 Cependant, l'abstraction ne supprime pas les contraintes : disponibilité, performance, erreurs et données restent nécessaires.
 """,
              'minutes': 4,
-             'type': 'content',
              'diagram': {'asset': 'resources/diagrams/abstraction.svg',
                          'alt': 'Interface simple autour d’un mécanisme logiciel complexe',
                          'state': 'to_review',
@@ -303,7 +294,6 @@ Fonctions : VérifierPatient(), CalculerAge(), CréerOrdre().
 Ce vocabulaire permet déjà de comprendre une User Story comme une description des données, décisions, répétitions et actions attendues.
 """,
              'minutes': 4,
-             'type': 'content',
              'diagram': {'asset': 'resources/diagrams/concepts.svg',
                          'alt': 'Variables, conditions, boucles et fonctions',
                          'state': 'to_review',
@@ -331,7 +321,7 @@ PowerShell automatise des tâches d'exploitation.
 Un langage est donc un outil, choisi selon les contraintes du composant.
 """,
              'minutes': 3,
-             'type': 'content'},
+             },
             {
              'title': "Les langages utilisés dans l'entreprise",
              'message': 'Du navigateur au serveur, puis au système sur place',
@@ -345,7 +335,6 @@ Angular affiche les écrans. C# implémente les règles serveur. SQL échange av
 Pour le PO, l'enjeu n'est pas d'écrire ces langages, mais de comprendre qu'une évolution peut traverser plusieurs langages.
 """,
              'minutes': 4,
-             'type': 'content',
              'diagram': {'asset': 'resources/diagrams/language-stack.svg',
                          'alt': 'Langages employés dans le navigateur, le serveur, la base et '
                                 'l’installation',
@@ -370,7 +359,6 @@ L'application compilée est ensuite déployée sur le serveur du laboratoire.
 Dans un environnement on premise, une nouvelle compilation correspond généralement à une nouvelle version installée sur le réseau interne.
 """,
              'minutes': 4,
-             'type': 'content',
              'diagram': {'asset': 'resources/diagrams/compilation.svg',
                          'alt': 'Transformation du code source en application déployée',
                          'state': 'to_review',
@@ -394,7 +382,6 @@ Git conserve les modifications sous forme d'historique. Il permet de savoir qui 
 Pour Lab Composer, plusieurs équipes peuvent travailler sur l'écran, l'API, les protocoles ou l'installation sans perdre les changements validés.
 """,
              'minutes': 4,
-             'type': 'content',
              'diagram': {'asset': 'resources/diagrams/git-history.svg',
                          'alt': 'Comparaison entre les fichiers écrasés et l’historique Git '
                                 'partagé',
@@ -420,7 +407,6 @@ Exemple : commit sur l'écran pour Priorité clinique, puis commit sur l'API, pu
 L'historique permet aux développeurs de comprendre la progression et aux équipes de revenir à une version connue.
 """,
              'minutes': 4,
-             'type': 'content',
              'diagram': {'asset': 'resources/diagrams/commits.svg',
                          'alt': 'Repository et progression du changement à travers trois commits',
                          'state': 'to_review',
@@ -445,7 +431,6 @@ Après revue et tests, les modifications peuvent être fusionnées.
 Pour un PO : une branche n'est pas une livraison et une fonctionnalité peut être développée sans être encore mise en production.
 """,
              'minutes': 4,
-             'type': 'content',
              'diagram': {'asset': 'resources/diagrams/branches.svg',
                          'alt': 'Branche de fonctionnalité fusionnée dans main après revue',
                          'state': 'to_review',
@@ -470,7 +455,6 @@ D'autres rôles peuvent être associés : architecte, expert HL7, responsable qu
 Une revue n'augmente pas seulement la qualité ; elle peut révéler une complexité non prévue dans l'estimation.
 """,
              'minutes': 4,
-             'type': 'content',
              'diagram': {'asset': 'resources/diagrams/pull-request.svg',
                          'alt': 'Étapes de revue, tests et fusion d’une Pull Request',
                          'state': 'to_review',
@@ -495,7 +479,6 @@ Une US peut être développée sur une branche puis intégrée à une release se
 Le PO doit distinguer 'développé' de 'livré'.
 """,
              'minutes': 4,
-             'type': 'content',
              'diagram': {'asset': 'resources/diagrams/releases.svg',
                          'alt': 'Chronologie de versions et distinction entre développement et '
                                 'livraison',
@@ -522,7 +505,6 @@ Une application web présente une interface et dialogue avec des services.
 Dans Lab Composer : un script peut installer, un service peut recevoir HL7, une application web permet au biologiste de créer l'ordre.
 """,
              'minutes': 3,
-             'type': 'content',
              'diagram': {'asset': 'resources/diagrams/app-types.svg',
                          'alt': 'Comparaison des scripts, services en continu et applications '
                                 'web',
@@ -548,7 +530,6 @@ L'avantage est la répétition fiable.
 La limite est qu'un script ne constitue pas toujours une interface métier continue et peut nécessiter une maintenance.
 """,
              'minutes': 3,
-             'type': 'content',
              'diagram': {'asset': 'resources/diagrams/script-steps.svg',
                          'alt': 'Étapes de sauvegarde, configuration et contrôle d’un script',
                          'state': 'to_review',
@@ -572,7 +553,6 @@ Ces composants peuvent fonctionner même si aucun utilisateur n'a ouvert Lab Com
 Une évolution peut donc concerner un producteur, un service intermédiaire et plusieurs destinataires.
 """,
              'minutes': 4,
-             'type': 'content',
              'diagram': {'asset': 'resources/diagrams/middleware.svg',
                          'alt': 'Service middleware reliant un instrument ASTM à Lab Composer',
                          'state': 'to_review',
@@ -597,7 +577,6 @@ Dans une architecture web moderne, Angular affiche l'écran et appelle des API.
 Les interfaces peuvent être différentes tout en partageant la même logique serveur et les mêmes données.
 """,
              'minutes': 5,
-             'type': 'content',
              'diagram': {'asset': 'resources/diagrams/web-roles.svg',
                          'alt': 'Lab Composer et IFT utilisent des services métier partagés',
                          'state': 'to_review',
@@ -622,7 +601,6 @@ Le navigateur ne doit pas être considéré comme la seule source de vérité : 
 Exemple : empêcher la création d'un ordre incomplet ou non autorisé.
 """,
              'minutes': 4,
-             'type': 'content',
              'diagram': {'asset': 'resources/diagrams/client-server.svg',
                          'alt': 'Requête du client et réponse du serveur applicatif',
                          'state': 'to_review',
@@ -647,7 +625,6 @@ Le produit est généralement déployé on premise : les composants sont install
 Cette vue doit devenir un réflexe lors de l'analyse d'une User Story.
 """,
              'minutes': 5,
-             'type': 'content',
              'diagram': {'asset': 'resources/diagrams/architecture.svg',
                          'alt': 'Couches Angular, ASP.NET Core et MariaDB, avec intégrations '
                                 'métier',
@@ -673,7 +650,7 @@ Il traduit les réponses de l'API en messages compréhensibles.
 Certaines validations sont répétées côté serveur pour éviter qu'une demande directe ne contourne l'interface.
 """,
              'minutes': 4,
-             'type': 'content'},
+             },
             {
              'title': 'Responsabilités du Back-End',
              'message': 'ASP.NET Core applique les règles et protège les données',
@@ -688,7 +665,7 @@ Il appelle les composants nécessaires puis accède à MariaDB.
 Il renvoie une réponse structurée : succès ou erreur, avec les informations utiles à l'interface.
 """,
              'minutes': 5,
-             'type': 'content'},
+             },
             {
              'title': 'Responsabilités de la base de données',
              'message': 'MariaDB conserve les données de façon organisée et durable',
@@ -703,7 +680,6 @@ Les contraintes empêchent certaines erreurs : identifiant absent, relation inva
 Les transactions permettent de valider ensemble plusieurs écritures liées.
 """,
              'minutes': 4,
-             'type': 'content',
              'diagram': {'asset': 'resources/diagrams/relational-db.svg',
                          'alt': 'Tables reliées et transactions garantissant les données',
                          'state': 'to_review',
@@ -734,7 +710,6 @@ Décrire une lecture progressive :
 Chaque flèche peut échouer. Il faut donc prévoir les cas techniques et métier.
 """,
              'minutes': 5,
-             'type': 'content',
              'diagram': {'asset': 'resources/diagrams/request-cycle.svg',
                          'alt': 'Cycle entre utilisateur, Angular, API et base de données',
                          'state': 'to_review',
@@ -764,7 +739,6 @@ Angular affiche enfin que l'ordre est enregistré.
 Si une étape échoue, l'utilisateur doit recevoir un message utile sans ordre partiellement créé.
 """,
              'minutes': 5,
-             'type': 'content',
              'diagram': {'asset': 'resources/diagrams/order-creation.svg',
                          'alt': 'Étapes de création d’un ordre entre saisie et confirmation',
                          'state': 'to_review',
@@ -790,7 +764,6 @@ Une sauvegarde ajoute une stratégie de récupération.
 Pour un laboratoire, cela permet de retrouver les ordres après redémarrage du serveur ou incident.
 """,
              'minutes': 4,
-             'type': 'content',
              'diagram': {'asset': 'resources/diagrams/storage.svg',
                          'alt': 'Mémoire temporaire, disque, base structurée et sauvegarde',
                          'state': 'to_review',
@@ -815,7 +788,6 @@ Des identifiants permettent de retrouver les relations sans dupliquer toutes les
 Cette structure facilite les recherches : tous les examens d'un ordre ou tous les ordres d'un patient.
 """,
              'minutes': 5,
-             'type': 'content',
              'diagram': {'asset': 'resources/diagrams/data-model.svg',
                          'alt': 'Relations Patient, Ordre et Examen par leurs identifiants',
                          'state': 'to_review',
@@ -840,7 +812,6 @@ Dans un produit middleware, 'supprimer' est souvent remplacé par une annulation
 Une User Story peut être simple à l'écran mais modifier plusieurs opérations CRUD.
 """,
              'minutes': 4,
-             'type': 'content',
              'diagram': {'asset': 'resources/diagrams/crud.svg',
                          'alt': 'Opérations Create, Read, Update et Delete sur une donnée',
                          'state': 'to_review',
@@ -867,7 +838,6 @@ Durabilité : une donnée validée reste conservée.
 Exemple : un ordre et ses examens sont enregistrés ensemble.
 """,
              'minutes': 5,
-             'type': 'content',
              'diagram': {'asset': 'resources/diagrams/acid.svg',
                          'alt': 'Quatre propriétés ACID d’une transaction fiable',
                          'state': 'to_review',
@@ -892,7 +862,6 @@ Exemple métier : afficher les examens d'un ordre. Une jointure entre l'ordre et
 Pour un PO, il n'est pas nécessaire d'écrire SQL. Il faut comprendre qu'une recherche peut être rapide ou coûteuse selon les données et les filtres.
 """,
              'minutes': 4,
-             'type': 'content',
              'diagram': {'asset': 'resources/diagrams/sql-query.svg',
                          'alt': 'Étapes SELECT, FROM, WHERE et JOIN pour lire les données',
                          'state': 'to_review',
@@ -919,7 +888,7 @@ Il faut tout de même vérifier la localisation, les tests d'écran et le contex
 Cet exemple aide à distinguer une modification visible peu risquée d'une évolution métier.
 """,
              'minutes': 3,
-             'type': 'content'},
+             },
             {
              'title': "Ajout d'un champ : un impact en chaîne",
              'message': 'Le nouveau champ traverse plusieurs couches',
@@ -936,7 +905,6 @@ Les scénarios incluent obligatoire/optionnel, valeurs autorisées, historique e
 Le coût augmente avec la complexité des données.
 """,
              'minutes': 4,
-             'type': 'content',
              'diagram': {'asset': 'resources/diagrams/field-impact.svg',
                          'alt': 'Propagation d’un nouveau champ à travers interface, API et base',
                          'state': 'to_review',
@@ -964,7 +932,6 @@ Exemple : rendre la priorité obligatoire pour certains types d'ordres.
 Le nombre de cas doit être estimé avec l'équipe.
 """,
              'minutes': 5,
-             'type': 'content',
              'diagram': {'asset': 'resources/diagrams/workflow-impact.svg',
                          'alt': 'Impacts d’un workflow sur le front, back, base, tests et '
                                 'documentation',
@@ -997,7 +964,6 @@ Tests : erreurs, priorités multiples, anciens ordres et intégrations.
 La complexité vient des contrats entre les systèmes.
 """,
              'minutes': 6,
-             'type': 'content',
              'diagram': {'asset': 'resources/diagrams/middleware-integration.svg',
                          'alt': 'Échanges du middleware avec Lab Composer, IFT et instruments',
                          'state': 'to_review',
@@ -1028,7 +994,6 @@ L'architecture web relie l'interface, le serveur et la base.
 Le produit délivre la fonctionnalité au biologiste.
 """,
              'minutes': 3,
-             'type': 'content',
              'diagram': {'asset': 'resources/diagrams/synthesis.svg',
                          'alt': 'Synthèse allant des composants machine au produit Lab Composer',
                          'state': 'to_review',
@@ -1059,4 +1024,4 @@ Conclusion :
 Question finale : pour votre prochaine User Story Priorité clinique, quelles couches devriez-vous identifier dès le raffinement ?
 """,
              'minutes': 4,
-             'type': 'content'}]}
+}]}

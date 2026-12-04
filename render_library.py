@@ -57,7 +57,7 @@ def _validate_model(model):
     content_number = 0
     section_count = 0
     for slide in model["slides"]:
-        slide_type = slide.get("type")
+        slide_type = slide.get("type", "content")
         if slide_type == "section_divider":
             if not slide.get("title"):
                 raise ValueError("Section divider slides need a title.")
@@ -66,11 +66,25 @@ def _validate_model(model):
         if slide_type not in {"cover", "content"}:
             raise ValueError(f"Unknown slide type: {slide_type}")
         content_number += 1
-        for field in ("title", "points", "speaker_notes", "minutes"):
+        for field in ("title", "speaker_notes", "minutes"):
             if field not in slide:
                 raise ValueError(f"Slide {content_number} is missing field: {field}")
-        if any("detail" not in point for point in slide["points"]):
-            raise ValueError(f"Slide {content_number} contains a malformed content point.")
+        if "points" in slide and "content" in slide:
+            raise ValueError(
+                f"Slide {content_number} cannot define both points and content."
+            )
+        if "content" in slide and not isinstance(slide["content"], str):
+            raise ValueError(f"Slide {content_number} content must be a string.")
+        points = slide.get("points", [])
+        if not isinstance(points, list):
+            raise ValueError(f"Slide {content_number} points must be a list.")
+        for point in points:
+            if isinstance(point, str):
+                continue
+            if not isinstance(point, dict) or "detail" not in point:
+                raise ValueError(
+                    f"Slide {content_number} contains a malformed content point."
+                )
         diagram = slide.get("diagram")
         if diagram is None:
             continue
@@ -198,7 +212,10 @@ def _add_toc_slide(presentation, toc_layout, sections, notes):
 
 def _content_bullets(slide_model):
     bullets = []
-    for point in slide_model["points"]:
+    for point in slide_model.get("points", []):
+        if isinstance(point, str):
+            bullets.append(point.strip())
+            continue
         label = None
         if "label" in point:
             label = str(point["label"]).strip()
@@ -567,18 +584,19 @@ def _add_takeaway(slide, message):
 
 def _add_content_slide(presentation, layouts, slide_model, slide_number):
     bullets = _content_bullets(slide_model)
+    body_text = slide_model.get("content", "\n".join(bullets))
     diagram = slide_model.get("diagram")
     has_diagram = diagram is not None
     has_message = False
     if "message" in slide_model:
         has_message = bool(str(slide_model["message"] or "").strip())
-    if has_diagram or len(bullets) + has_message <= 4:
+    if has_diagram or len(body_text.splitlines()) + has_message <= 4:
         layout_name = "content2"
     else:
         layout_name = "content1"
     slide = presentation.slides.add_slide(layouts[layout_name])
     _set_placeholder(slide, 10, slide_model["title"])
-    body = _set_placeholder(slide, 12, "\n".join(bullets))
+    body = _set_placeholder(slide, 12, body_text)
     for paragraph in body.text_frame.paragraphs:
         paragraph.level = 0
         paragraph.space_after = Pt(5 if has_diagram else 0)
@@ -634,7 +652,7 @@ def render_presentation(model, template_path=DEFAULT_TEMPLATE, output_path=DEFAU
     section_index = 0
     content_number = 1
     for slide_model in model["slides"][1:]:
-        if slide_model["type"] == "section_divider":
+        if slide_model.get("type", "content") == "section_divider":
             section_index += 1
             divider = presentation.slides.add_slide(layouts["part title"])
             _set_placeholder(divider, 10, slide_model["title"])
