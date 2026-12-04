@@ -3,6 +3,7 @@
 import argparse
 import re
 import xml.etree.ElementTree as ET
+from decimal import Decimal
 from pathlib import Path
 
 from pptx import Presentation
@@ -11,13 +12,17 @@ from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.oxml.ns import qn
 from pptx.oxml.xmlchemy import OxmlElement
-from pptx.util import Inches, Pt
+from pptx.util import Cm, Pt
 
 
 ROOT = Path(__file__).resolve().parent
 DEFAULT_TEMPLATE = ROOT / "Ascentry_template.pptx"
 DEFAULT_OUTPUT = ROOT / "PO_Comprendre_le_developpement_Lab_Middleware_Ascentry.pptx"
 DIAGRAM_STATES = frozenset({"updated", "to_update", "to_review"})
+
+
+def _cm(value):
+    return Cm(Decimal(str(value)))
 
 
 def _layout_by_name(presentation, name):
@@ -163,9 +168,9 @@ def _add_toc_slide(presentation, toc_layout, sections, notes):
             shape for shape in toc_layout.shapes
             if shape.is_placeholder and shape.placeholder_format.idx == 16
         )
-        row_top = Inches(2.4)
-        row_step = Inches(0.42)
-        row_height = Inches(0.38)
+        row_top = _cm(6.096)
+        row_step = _cm(1.0668)
+        row_height = _cm(0.9652)
         font_size = Pt(18)
         for index, section in enumerate(sections):
             top = row_top + index * row_step
@@ -223,8 +228,8 @@ def _add_svg_diagram(slide, diagram, slide_number):
     svg_root = ET.parse(asset_path).getroot()
     view_box = [float(value) for value in svg_root.attrib["viewBox"].split()]
     origin_x, origin_y, view_width, view_height = view_box
-    target_x, target_y = Inches(6.55), Inches(1.7)
-    target_width = Inches(6.25)
+    target_x, target_y = _cm(17.43), _cm(4.318)
+    target_width = _cm(15.875)
     scale_x = target_width / view_width
     scale_y = scale_x
     xfrm = lambda value: int(value * scale_x)
@@ -526,10 +531,10 @@ def _add_takeaway(slide, message):
 
     box = slide.shapes.add_shape(
         MSO_SHAPE.ROUNDED_RECTANGLE,
-        Inches(1.8666666667),
-        Inches(6.2),
-        Inches(9.6),
-        Inches(0.62),
+        _cm(4.741333333418),
+        _cm(15.748),
+        _cm(24.384),
+        _cm(1.5748),
     )
     box.name = "À retenir"
     box.fill.solid()
@@ -539,10 +544,10 @@ def _add_takeaway(slide, message):
     text_frame = box.text_frame
     text_frame.clear()
     text_frame.vertical_anchor = MSO_ANCHOR.MIDDLE
-    text_frame.margin_left = Inches(0.12)
-    text_frame.margin_right = Inches(0.12)
-    text_frame.margin_top = Inches(0.03)
-    text_frame.margin_bottom = Inches(0.03)
+    text_frame.margin_left = _cm(0.3048)
+    text_frame.margin_right = _cm(0.3048)
+    text_frame.margin_top = _cm(0.0762)
+    text_frame.margin_bottom = _cm(0.0762)
     paragraph = text_frame.paragraphs[0]
     paragraph.alignment = PP_ALIGN.CENTER
 
