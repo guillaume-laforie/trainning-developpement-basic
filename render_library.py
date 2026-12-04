@@ -439,10 +439,10 @@ def _add_content_slide(presentation, layouts, slide_model, diagrams):
     bullets = _content_bullets(slide_model)
     has_diagram = slide_model["number"] in diagrams
     has_message = bool(str(slide_model["message"] or "").strip())
-    if has_diagram or len(bullets) + has_message > 4:
-        layout_name = "content1"
-    else:
+    if has_diagram or len(bullets) + has_message <= 4:
         layout_name = "content2"
+    else:
+        layout_name = "content1"
     slide = presentation.slides.add_slide(layouts[layout_name])
     _set_placeholder(slide, 10, slide_model["title"])
     body = _set_placeholder(slide, 12, "\n".join(bullets))
@@ -453,8 +453,6 @@ def _add_content_slide(presentation, layouts, slide_model, diagrams):
             for run in paragraph.runs:
                 run.font.size = Pt(15)
     if has_diagram:
-        body.width = Inches(5.65)
-        body.height = Inches(4.38)
         _add_svg_diagram(slide, diagrams[slide_model["number"]], slide_model["number"])
     _add_takeaway(slide, slide_model["message"])
 
