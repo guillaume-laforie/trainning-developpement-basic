@@ -60,14 +60,15 @@ Intention : Repères chronologiques de la machine théorique aux applications we
 Contexte : 1936 : Machine de Turing; 1940-50 : Premiers ordinateurs; 1969 : Internet; 1990+ : Applications Web.
 Libellés du schéma : 'QUATRE REPÈRES DE L'HISTOIRE INFORMATIQUE' ; '1936' ; 'Machine' ; 'de Turing' ; '1940–50' ; 'Premiers' ; 'ordinateurs' ; '1969' ; 'Internet' ; '1990+' ; 'Applications' ; 'Web' ; 'Du calcul théorique aux services accessibles par navigateur.'.
 """,
-                         }},
+                         },
              'pictures' : ['resources/Alan_Turing.jpg','resources/turing_Bombe.jpg','resources/eniac.jpg',]
+             },
             {
              'title': 'Le modèle simplifié : une Machine de Turing',
              'message': "Un ordinateur exécute une séquence d'instructions",
-             'points': [{'label': 'ENTRÉES', 'detail': 'Ordre + examens'},
-                        {'label': 'MACHINE', 'detail': 'Lire • Décider • Calculer • Écrire'},
-                        {'label': 'SORTIE', 'detail': 'Ordre confirmé'}],
+             'points': ['ENTRÉES : Ordre + examens',
+                        'MACHINE : Lire • Décider • Calculer • Écrire',
+                        'SORTIE : Ordre confirmé'],
              'speaker_notes': """\
 Le schéma simplifie volontairement. Une machine de Turing sait lire une instruction, agir selon son état, écrire ou modifier une donnée, puis passer à l'instruction suivante.
 Dans Lab Composer, les 'instructions' permettent de lire les informations saisies, vérifier le patient, ajouter les examens, enregistrer l'ordre et afficher la confirmation.
@@ -87,10 +88,10 @@ Libellés du schéma : 'UNE MACHINE LIT, AGIT ET PRODUIT' ; 'ENTRÉE' ; 'Ordre +
             {
              'title': 'Les quatre composants essentiels',
              'message': 'CPU, RAM, disque et réseau ont des rôles complémentaires',
-             'points': [{'label': 'CPU', 'detail': 'Exécute les instructions'},
-                        {'label': 'RAM', 'detail': 'Mémoire temporaire rapide'},
-                        {'label': 'DISQUE', 'detail': 'Données persistantes'},
-                        {'label': 'RÉSEAU', 'detail': 'Échange entre machines'}],
+             'points': ['CPU : Exécute les instructions',
+                        'RAM : Mémoire temporaire rapide',
+                        'DISQUE : Données persistantes',
+                        'RÉSEAU : Échange entre machines'],
              'speaker_notes': """\
 CPU : unité de calcul. RAM : espace de travail rapide mais temporaire. Disque : stockage durable. Réseau : liaison avec les autres machines ou systèmes.
 Analogie : une paillasse de laboratoire. Le CPU traite, la RAM contient les éléments immédiatement utiles, le disque est l'archivage, le réseau correspond aux tubes ou systèmes qui transportent les demandes.
@@ -110,11 +111,11 @@ Libellés du schéma : 'QUATRE RÔLES COMPLÉMENTAIRES' ; 'CPU' ; 'Calcule' ; 'e
             {
              'title': 'Créer un ordre dans Lab Composer',
              'message': 'Les données passent par plusieurs composants',
-             'points': [{'label': 'Utilisateur', 'detail': 'Saisie'},
-                        {'label': 'RAM', 'detail': 'Valeurs en mémoire'},
-                        {'label': 'CPU', 'detail': 'Vérifications'},
-                        {'label': 'DISQUE', 'detail': 'Ordre enregistré'},
-                        {'label': 'RÉSEAU', 'detail': "Réponse à l'interface"}],
+             'points': ['Utilisateur : Saisie',
+                        'RAM : Valeurs en mémoire',
+                        'CPU : Vérifications',
+                        'DISQUE : Ordre enregistré',
+                        "RÉSEAU : Réponse à l'interface"],
              'speaker_notes': """\
 Dans une architecture locale, l'écran collecte les données. Elles sont envoyées au serveur, chargées en mémoire pour être vérifiées, puis traitées par le programme.
 Si toutes les règles sont satisfaites, l'ordre est écrit sur le disque dans MariaDB.
@@ -136,11 +137,11 @@ Libellés du schéma : 'DE LA SAISIE À LA CONFIRMATION' ; 'Saisie web' ; 'Véri
             {
              'title': "Qu'est-ce qu'un programme ?",
              'message': "Une suite d'instructions lisible par une machine",
-             'points': [{'label': '1', 'detail': "Lire l'identifiant patient"},
-                        {'label': '2', 'detail': "Vérifier l'existence"},
-                        {'label': '3', 'detail': 'Ajouter les examens'},
-                        {'label': '4', 'detail': "Enregistrer l'ordre"},
-                        {'label': '5', 'detail': 'Afficher la confirmation'}],
+             'points': ["1 : Lire l'identifiant patient",
+                        "2 : Vérifier l'existence",
+                        '3 : Ajouter les examens',
+                        "4 : Enregistrer l'ordre",
+                        '5 : Afficher la confirmation'],
              'speaker_notes': """\
 Un programme est une suite d'instructions ordonnée.
 Le langage humain et le code sont différents : le code décrit précisément les actions que l'application doit réaliser.
@@ -152,9 +153,9 @@ Chaque étape peut échouer : patient inconnu, examen incompatible, base indispo
             {
              'title': 'Les variables : des données nommées',
              'message': "Une variable conserve une valeur pendant l'exécution",
-             'points': [{'label': 'PatientId', 'detail': 'P-10452'},
-                        {'label': 'Nom', 'detail': 'Dupont'},
-                        {'label': 'Priorité', 'detail': 'Urgente'}],
+             'points': ['PatientId : P-10452',
+                        'Nom : Dupont',
+                        'Priorité : Urgente'],
              'speaker_notes': """\
 Une variable est une zone où le programme conserve une donnée. Elle possède un nom lisible et une valeur.
 PatientId contient l'identifiant du patient. Nom contient le nom. Priorité contient 'urgente' ou une autre valeur métier.
@@ -166,9 +167,9 @@ Dans le modèle de données, ces valeurs peuvent ensuite être enregistrées dan
             {
              'title': 'Les conditions : suivre une règle',
              'message': 'Le programme choisit une voie selon le contexte',
-             'points': [{'label': 'SI', 'detail': 'patient existe'},
-                        {'label': 'ALORS', 'detail': "Créer l'ordre"},
-                        {'label': 'SINON', 'detail': "Afficher l'erreur"}],
+             'points': ['SI : patient existe',
+                        "ALORS : Créer l'ordre",
+                        "SINON : Afficher l'erreur"],
              'speaker_notes': """\
 Une condition permet d'appliquer une règle.
 Si le patient existe, l'application peut poursuivre ; sinon elle affiche une erreur et ne crée pas d'ordre.
@@ -189,9 +190,9 @@ Libellés du schéma : 'UNE CONDITION CHOISIT UNE VOIE' ; 'SI' ; 'patient existe
             {
              'title': 'Les boucles : répéter pour plusieurs examens',
              'message': 'Une boucle traite chaque élément de la liste',
-             'points': [{'label': 'Pour chaque examen', 'detail': 'Exam. 1'},
-                        {'label': 'Exam. 2', 'detail': 'Exam. 3'},
-                        {'label': 'résultat', 'detail': 'Résultats validés'}],
+             'points': ['Pour chaque examen : Exam. 1',
+                        'Exam. 2 : Exam. 3',
+                        'résultat : Résultats validés'],
              'speaker_notes': """\
 Une boucle répète une action pour chaque élément d'une liste.
 Dans Lab Composer, pour chaque examen demandé, l'application peut vérifier le code, vérifier la compatibilité, ajouter l'examen à l'ordre et déclencher les règles associées.
@@ -211,9 +212,9 @@ Libellés du schéma : 'RÉPÉTER LE TRAITEMENT POUR CHAQUE EXAMEN' ; 'Liste' ; 
             {
              'title': 'Les fonctions : donner un nom à une action',
              'message': 'Une fonction rassemble des instructions réutilisables',
-             'points': [{'label': 'VerifierPatient()', 'detail': 'Identité + dossier'},
-                        {'label': 'CalculerAge()', 'detail': 'Date de naissance'},
-                        {'label': 'CreerOrdre()', 'detail': 'Patient + examens'}],
+             'points': ['VerifierPatient() : Identité + dossier',
+                        'CalculerAge() : Date de naissance',
+                        'CreerOrdre() : Patient + examens'],
              'speaker_notes': """\
 Une fonction est un bloc d'instructions nommé.
 Elle rend le code plus lisible et évite de répéter les mêmes actions.
@@ -234,9 +235,9 @@ Libellés du schéma : 'UNE FONCTION NOMMÉE RÉUTILISE UNE ACTION' ; 'Entrées'
             {
              'title': "L'abstraction : utiliser sans connaître l'intérieur",
              'message': 'Comme un analyseur : interface simple, mécanisme complexe',
-             'points': [{'label': 'Appel simple', 'detail': 'VerifierPatient()'},
-                        {'label': 'Boîte noire', 'detail': 'Règles internes'},
-                        {'label': 'Résultat', 'detail': 'Patient valide'}],
+             'points': ['Appel simple : VerifierPatient()',
+                        'Boîte noire : Règles internes',
+                        'Résultat : Patient valide'],
              'speaker_notes': """\
 L'abstraction cache les détails complexes derrière une interface simple.
 L'utilisateur utilise Lab Composer sans connaître les requêtes SQL, les appels API ou les validations.
@@ -257,10 +258,10 @@ Libellés du schéma : 'INTERFACE SIMPLE, MÉCANISME COMPLEXE' ; 'Appel simple' 
             {
              'title': 'Synthèse : quatre briques du programme',
              'message': 'Variables, conditions, boucles et fonctions',
-             'points': [{'label': 'VARIABLE', 'detail': 'Conserve les données'},
-                        {'label': 'CONDITION', 'detail': 'Décide'},
-                        {'label': 'BOUCLE', 'detail': 'Répète'},
-                        {'label': 'FONCTION', 'detail': 'Organise'}],
+             'points': ['VARIABLE : Conserve les données',
+                        'CONDITION : Décide',
+                        'BOUCLE : Répète',
+                        'FONCTION : Organise'],
              'speaker_notes': """\
 Reprendre les quatre concepts avec un exemple d'ordre.
 Variables : PatientId, Nom, Priorité.
@@ -284,10 +285,10 @@ Libellés du schéma : 'QUATRE BRIQUES POUR DÉCRIRE UN PROGRAMME' ; 'VARIABLE' 
             {
              'title': 'Pourquoi existe-t-il plusieurs langages ?',
              'message': 'Chaque langage est adapté à une technologie ou un usage',
-             'points': [{'label': 'C#', 'detail': 'Logique serveur'},
-                        {'label': 'TypeScript', 'detail': 'Interface Angular'},
-                        {'label': 'SQL', 'detail': 'Données'},
-                        {'label': 'PowerShell', 'detail': 'Automatisation'}],
+             'points': ['C# : Logique serveur',
+                        'TypeScript : Interface Angular',
+                        'SQL : Données',
+                        'PowerShell : Automatisation'],
              'speaker_notes': """\
 Les langages ne sont pas concurrents sur un même écran : ils interviennent à des endroits différents.
 C# sert principalement au back-end ASP.NET Core.
@@ -301,10 +302,10 @@ Un langage est donc un outil, choisi selon les contraintes du composant.
             {
              'title': "Les langages utilisés dans l'entreprise",
              'message': 'Du navigateur au serveur, puis au système sur place',
-             'points': [{'label': 'Navigateur', 'detail': 'TypeScript + Angular'},
-                        {'label': 'Serveur', 'detail': 'C# + ASP.NET Core'},
-                        {'label': 'BDD', 'detail': 'SQL + MariaDB'},
-                        {'label': 'Installation', 'detail': 'PowerShell'}],
+             'points': ['Navigateur : TypeScript + Angular',
+                        'Serveur : C# + ASP.NET Core',
+                        'BDD : SQL + MariaDB',
+                        'Installation : PowerShell'],
              'speaker_notes': """\
 Présenter le trajet d'une donnée pour introduire les technologies.
 Angular affiche les écrans. C# implémente les règles serveur. SQL échange avec MariaDB. PowerShell facilite l'installation, les sauvegardes ou les opérations.
@@ -325,9 +326,9 @@ Libellés du schéma : 'UN LANGAGE PAR ZONE DU PRODUIT' ; 'NAVIGATEUR' ; 'TypeSc
             {
              'title': 'Code → compilation → application',
              'message': 'Le code est transformé avant exécution',
-             'points': [{'label': 'CODE C#', 'detail': 'Instructions source'},
-                        {'label': 'COMPILATION', 'detail': 'Vérifie et produit'},
-                        {'label': 'APPLICATION', 'detail': 'Exécutable déployé'}],
+             'points': ['CODE C# : Instructions source',
+                        'COMPILATION : Vérifie et produit',
+                        'APPLICATION : Exécutable déployé'],
              'speaker_notes': """\
 La compilation transforme le code source en une forme compréhensible par l'exécution.
 Elle peut détecter certaines erreurs avant la mise en production.
@@ -349,9 +350,9 @@ Libellés du schéma : 'DU CODE SOURCE À L'APPLICATION' ; 'CODE C#' ; 'instruct
             {
              'title': 'Pourquoi Git existe ?',
              'message': "Garder l'historique et travailler à plusieurs",
-             'points': [{'label': 'AVANT', 'detail': 'Fichiers écrasés'},
-                        {'label': 'MAINTENANT', 'detail': 'Historique partagé'},
-                        {'label': 'RÉSOLUTION', 'detail': 'Convergence contrôlée'}],
+             'points': ['AVANT : Fichiers écrasés',
+                        'MAINTENANT : Historique partagé',
+                        'RÉSOLUTION : Convergence contrôlée'],
              'speaker_notes': """\
 Avant Git, partager un fichier pouvait écraser le travail d'un autre développeur.
 Git conserve les modifications sous forme d'historique. Il permet de savoir qui a changé quoi, de revenir à une version et de fusionner les contributions.
@@ -372,10 +373,10 @@ Libellés du schéma : 'DE FICHIERS ÉCRASÉS À L'HISTORIQUE PARTAGÉ' ; 'SANS 
             {
              'title': 'Repository et commits',
              'message': 'Le repository contient le projet ; le commit garde une modification',
-             'points': [{'label': 'Repository', 'detail': 'Projet complet'},
-                        {'label': 'Commit 1', 'detail': "Ajouter l'écran"},
-                        {'label': 'Commit 2', 'detail': "Ajouter l'API"},
-                        {'label': 'Commit 3', 'detail': 'Enregistrer priorité'}],
+             'points': ['Repository : Projet complet',
+                        "Commit 1 : Ajouter l'écran",
+                        "Commit 2 : Ajouter l'API",
+                        'Commit 3 : Enregistrer priorité'],
              'speaker_notes': """\
 Un repository est un espace de stockage du code.
 Un commit est une photographie validée d'un ensemble de modifications, accompagnée d'un message.
@@ -396,9 +397,9 @@ Libellés du schéma : 'UN REPOSITORY CONTIENT UN HISTORIQUE DE COMMITS' ; 'REPO
             {
              'title': 'Les branches : isoler une évolution',
              'message': 'main reste stable pendant la création de la fonctionnalité',
-             'points': [{'label': 'main', 'detail': 'Produit stable'},
-                        {'label': 'feature/order', 'detail': 'Priorité clinique'},
-                        {'label': 'merge', 'detail': 'Après revue'}],
+             'points': ['main : Produit stable',
+                        'feature/order : Priorité clinique',
+                        'merge : Après revue'],
              'speaker_notes': """\
 Une branche crée une ligne de travail indépendante.
 La branche main représente généralement le produit stable.
@@ -420,10 +421,10 @@ Libellés du schéma : 'UNE BRANCHE ISOLE LE TRAVAIL AVANT FUSION' ; 'main' ; 'f
             {
              'title': 'Pull Request et revue',
              'message': 'Une Pull Request demande une validation avant fusion',
-             'points': [{'label': 'MODIFICATIONS', 'detail': 'Code proposé'},
-                        {'label': 'REVUE', 'detail': 'Design + règles'},
-                        {'label': 'TESTS', 'detail': 'Qualité'},
-                        {'label': 'FUSION', 'detail': 'Code intégré'}],
+             'points': ['MODIFICATIONS : Code proposé',
+                        'REVUE : Design + règles',
+                        'TESTS : Qualité',
+                        'FUSION : Code intégré'],
              'speaker_notes': """\
 Une Pull Request propose les changements et déclenche une revue.
 Les développeurs vérifient la lisibilité, les effets secondaires, les erreurs et les tests.
@@ -444,9 +445,9 @@ Libellés du schéma : 'PROPOSER · RELIRE · TESTER · FUSIONNER' ; 'CHANGEMENT
             {
              'title': 'Release et versioning',
              'message': 'Une version produit assemble plusieurs évolutions',
-             'points': [{'label': '25.04', 'detail': 'Release avril'},
-                        {'label': '25.06', 'detail': 'Release juin'},
-                        {'label': '26.02', 'detail': 'Release février'}],
+             'points': ['25.04 : Release avril',
+                        '25.06 : Release juin',
+                        '26.02 : Release février'],
              'speaker_notes': """\
 Une release regroupe plusieurs changements dans une version livrable.
 Chez un éditeur, les numéros peuvent représenter une année et un mois.
@@ -470,9 +471,9 @@ Libellés du schéma : 'UNE RELEASE REGROUPE DES ÉVOLUTIONS LIVRABLES' ; '25.04
             {
              'title': "Vue globale : trois types d'applications",
              'message': 'Scripts, services et applications web répondent à des besoins différents',
-             'points': [{'label': 'SCRIPT', 'detail': 'Automatiser une tâche'},
-                        {'label': 'SERVICE', 'detail': 'Fonctionner en continu'},
-                        {'label': 'WEB', 'detail': 'Interface utilisateur'}],
+             'points': ['SCRIPT : Automatiser une tâche',
+                        'SERVICE : Fonctionner en continu',
+                        'WEB : Interface utilisateur'],
              'speaker_notes': """\
 Les logiciels ne se présentent pas tous sous la forme d'une application visible.
 Un script exécute une séquence limitée.
@@ -495,10 +496,10 @@ Libellés du schéma : 'TROIS FORMES, TROIS USAGES' ; '01' ; 'SCRIPT' ; 'tâche 
             {
              'title': 'Les scripts : automatiser une tâche précise',
              'message': 'PowerShell peut préparer une installation ou un diagnostic',
-             'points': [{'label': 'ÉTAPE 1', 'detail': 'Sauvegarde'},
-                        {'label': 'ÉTAPE 2', 'detail': 'Configuration'},
-                        {'label': 'ÉTAPE 3', 'detail': 'Contrôle'},
-                        {'label': 'RÉSULTAT', 'detail': 'Tâche répétable'}],
+             'points': ['ÉTAPE 1 : Sauvegarde',
+                        'ÉTAPE 2 : Configuration',
+                        'ÉTAPE 3 : Contrôle',
+                        'RÉSULTAT : Tâche répétable'],
              'speaker_notes': """\
 Un script est utile pour une tâche automatique et limitée.
 PowerShell peut vérifier une installation, sauvegarder une configuration ou préparer un déploiement on premise.
@@ -519,9 +520,9 @@ Libellés du schéma : 'UN SCRIPT REND UNE TÂCHE RÉPÉTABLE' ; '1 · SAUVEGARD
             {
              'title': 'Les services : travailler en arrière-plan',
              'message': 'Les connexions et protocoles tournent sans écran',
-             'points': [{'label': 'INSTRUMENT', 'detail': 'ASTM'},
-                        {'label': 'CONNECTEUR', 'detail': 'Service middleware'},
-                        {'label': 'LAB COMPOSER', 'detail': 'Réception / commandes'}],
+             'points': ['INSTRUMENT : ASTM',
+                        'CONNECTEUR : Service middleware',
+                        'LAB COMPOSER : Réception / commandes'],
              'speaker_notes': """\
 Un service fonctionne en continu.
 Un driver HL7 ou un connecteur ASTM peut recevoir des messages, valider leur structure, traduire les données et les transmettre.
@@ -542,10 +543,10 @@ Libellés du schéma : 'UN SERVICE RELIE DES SYSTÈMES EN CONTINU' ; 'INSTRUMENT
             {
              'title': "Les applications Web : l'expérience utilisateur",
              'message': "Lab Composer et l'IFT ont des rôles complémentaires",
-             'points': [{'label': 'LAB COMPOSER', 'detail': "Saisie de l'ordre"},
-                        {'label': 'IFT', 'detail': 'Consultation / suivi'},
-                        {'label': 'ANGULAR', 'detail': 'Interface web'},
-                        {'label': 'API', 'detail': 'Échanges métier'}],
+             'points': ["LAB COMPOSER : Saisie de l'ordre",
+                        'IFT : Consultation / suivi',
+                        'ANGULAR : Interface web',
+                        'API : Échanges métier'],
              'speaker_notes': """\
 Lab Composer permet au biologiste de créer l'ordre.
 L'IFT peut en afficher les données ou suivre le flux.
@@ -567,10 +568,10 @@ Libellés du schéma : 'PLUSIEURS INTERFACES, DES SERVICES PARTAGÉS' ; 'LAB COM
             {
              'title': 'Principe client / serveur',
              'message': 'Le client demande ; le serveur prépare et sécurise',
-             'points': [{'label': 'CLIENT', 'detail': 'Navigateur Angular'},
-                        {'label': 'REQUÊTE', 'detail': "Créer l'ordre"},
-                        {'label': 'SERVEUR', 'detail': 'API ASP.NET Core'},
-                        {'label': 'RÉPONSE', 'detail': 'Résultat'}],
+             'points': ['CLIENT : Navigateur Angular',
+                        "REQUÊTE : Créer l'ordre",
+                        'SERVEUR : API ASP.NET Core',
+                        'RÉPONSE : Résultat'],
              'speaker_notes': """\
 Le client est l'application utilisée par l'utilisateur. Le serveur reçoit une demande, applique les règles, accède aux données et renvoie une réponse.
 Le navigateur ne doit pas être considéré comme la seule source de vérité : une règle sensible doit être vérifiée côté serveur.
@@ -590,10 +591,10 @@ Libellés du schéma : 'LE CLIENT DEMANDE, LE SERVEUR DÉCIDE' ; 'CLIENT' ; 'Nav
             {
              'title': 'Architecture globale cible',
              'message': 'Trois couches principales et des intégrations métier',
-             'points': [{'label': 'ANGULAR', 'detail': 'Front-End'},
-                        {'label': 'ASP.NET CORE', 'detail': 'Back-End / API'},
-                        {'label': 'MARIADB', 'detail': 'Base de données'},
-                        {'label': 'HL7 / ASTM / REST', 'detail': 'Protocoles'}],
+             'points': ['ANGULAR : Front-End',
+                        'ASP.NET CORE : Back-End / API',
+                        'MARIADB : Base de données',
+                        'HL7 / ASTM / REST : Protocoles'],
              'speaker_notes': """\
 Architecture cible : Angular pour l'interface, ASP.NET Core pour les API et les règles, MariaDB pour les données.
 HL7 et ASTM permettent les échanges avec les systèmes et équipements. REST permet des intégrations API.
@@ -615,10 +616,10 @@ Libellés du schéma : 'ARCHITECTURE CIBLE DE LAB COMPOSER' ; 'Angular · Front-
             {
              'title': 'Responsabilités du Front-End',
              'message': "Angular rend l'action compréhensible et guide l'utilisateur",
-             'points': [{'label': 'AFFICHER', 'detail': 'Écrans et données'},
-                        {'label': 'SAISIR', 'detail': 'Patient + examens'},
-                        {'label': 'VALIDER', 'detail': 'Champs obligatoires'},
-                        {'label': 'APPELER', 'detail': 'API REST'}],
+             'points': ['AFFICHER : Écrans et données',
+                        'SAISIR : Patient + examens',
+                        'VALIDER : Champs obligatoires',
+                        'APPELER : API REST'],
              'speaker_notes': """\
 Le Front-End Angular affiche les écrans, organise la saisie et fournit les retours immédiats.
 Il vérifie par exemple qu'un champ est rempli avant l'envoi.
@@ -630,10 +631,10 @@ Certaines validations sont répétées côté serveur pour éviter qu'une demand
             {
              'title': 'Responsabilités du Back-End',
              'message': 'ASP.NET Core applique les règles et protège les données',
-             'points': [{'label': 'RECEVOIR', 'detail': 'Requête HTTP'},
-                        {'label': 'VALIDER', 'detail': 'Règles métier'},
-                        {'label': 'ORCHESTRER', 'detail': 'Services'},
-                        {'label': 'PERSISTER', 'detail': 'Base de données'}],
+             'points': ['RECEVOIR : Requête HTTP',
+                        'VALIDER : Règles métier',
+                        'ORCHESTRER : Services',
+                        'PERSISTER : Base de données'],
              'speaker_notes': """\
 Le Back-End reçoit les demandes via des API.
 Il vérifie les règles métier : patient valide, examens compatibles, priorité autorisée.
@@ -645,10 +646,10 @@ Il renvoie une réponse structurée : succès ou erreur, avec les informations u
             {
              'title': 'Responsabilités de la base de données',
              'message': 'MariaDB conserve les données de façon organisée et durable',
-             'points': [{'label': 'TABLES', 'detail': 'Patient • Ordre • Examen'},
-                        {'label': 'LIENS', 'detail': 'Relations'},
-                        {'label': 'CONTRAINTES', 'detail': 'Doublons • intégrité'},
-                        {'label': 'TRANSACTIONS', 'detail': 'Tout ou rien'}],
+             'points': ['TABLES : Patient • Ordre • Examen',
+                        'LIENS : Relations',
+                        'CONTRAINTES : Doublons • intégrité',
+                        'TRANSACTIONS : Tout ou rien'],
              'speaker_notes': """\
 MariaDB stocke les données structurées et garantit des relations cohérentes.
 Une Patient peut être liée à plusieurs Ordres ; un Ordre peut contenir plusieurs Examens.
@@ -669,12 +670,12 @@ Libellés du schéma : 'UNE BASE STRUCTURE, RELIE ET PROTÈGE' ; 'TABLES' ; 'Pat
             {
              'title': "Cycle complet d'une requête",
              'message': "Chaque couche transforme ou sécurise l'information",
-             'points': [{'label': 'Utilisateur', 'detail': 'Clique'},
-                        {'label': 'Angular', 'detail': 'Prépare'},
-                        {'label': 'API', 'detail': 'Valide'},
-                        {'label': 'BDD', 'detail': 'Enregistre'},
-                        {'label': 'API', 'detail': 'Répond'},
-                        {'label': 'Angular', 'detail': 'Confirme'}],
+             'points': ['Utilisateur : Clique',
+                        'Angular : Prépare',
+                        'API : Valide',
+                        'BDD : Enregistre',
+                        'API : Répond',
+                        'Angular : Confirme'],
              'speaker_notes': """\
 Décrire une lecture progressive :
 1. L'utilisateur clique sur 'enregistrer'.
@@ -699,12 +700,12 @@ Libellés du schéma : 'CYCLE D'UNE REQUÊTE WEB' ; 'ANGULAR' ; 'prépare / conf
             {
              'title': "Exemple réel : création d'un ordre",
              'message': "Du clic utilisateur jusqu'à l'enregistrement durable",
-             'points': [{'label': '1', 'detail': 'Saisie'},
-                        {'label': '2', 'detail': 'POST /orders'},
-                        {'label': '3', 'detail': 'Vérification'},
-                        {'label': '4', 'detail': 'INSERT'},
-                        {'label': '5', 'detail': '202 + ID'},
-                        {'label': '6', 'detail': 'Confirmation'}],
+             'points': ['1 : Saisie',
+                        '2 : POST /orders',
+                        '3 : Vérification',
+                        '4 : INSERT',
+                        '5 : 202 + ID',
+                        '6 : Confirmation'],
              'speaker_notes': """\
 Le biologiste saisit un patient et les examens.
 Angular envoie une requête API pour créer l'ordre.
@@ -729,10 +730,10 @@ Libellés du schéma : 'CRÉER UN ORDRE : DU CLIC À LA CONFIRMATION' ; '1 · SA
             {
              'title': 'Pourquoi une base de données ?',
              'message': 'Une donnée durable doit survivre aux usages et aux redémarrages',
-             'points': [{'label': 'Mémoire', 'detail': 'Temporaire'},
-                        {'label': 'Disque', 'detail': 'Persistant'},
-                        {'label': 'Base', 'detail': 'Structuré + consultable'},
-                        {'label': 'Sauvegarde', 'detail': 'Récupération'}],
+             'points': ['Mémoire : Temporaire',
+                        'Disque : Persistant',
+                        'Base : Structuré + consultable',
+                        'Sauvegarde : Récupération'],
              'speaker_notes': """\
 Une variable disparaît quand le programme s'arrête. MariaDB conserve les ordres, patients et examens sur disque.
 La base permet aussi de rechercher, relier et contrôler les données.
@@ -753,9 +754,9 @@ Libellés du schéma : 'DE LA MÉMOIRE VOLATILE AUX DONNÉES RESTAURABLES' ; 'RA
             {
              'title': 'Modèle relationnel : Patient → Ordre → Examen',
              'message': 'Les données sont reliées par des identifiants',
-             'points': [{'label': 'PATIENT', 'detail': 'PatientId'},
-                        {'label': 'ORDRE', 'detail': 'PatientId + OrderId'},
-                        {'label': 'EXAMEN', 'detail': 'OrderId + ExamCode'}],
+             'points': ['PATIENT : PatientId',
+                        'ORDRE : PatientId + OrderId',
+                        'EXAMEN : OrderId + ExamCode'],
              'speaker_notes': """\
 Le modèle relationnel organise les données en tables reliées.
 Un patient possède plusieurs ordres.
@@ -777,10 +778,10 @@ Libellés du schéma : 'LES IDENTIFIANTS RELIENT LES TABLES' ; 'PATIENT' ; 'Pati
             {
              'title': 'CRUD : les quatre opérations sur les données',
              'message': 'Toute fonctionnalité manipule des données',
-             'points': [{'label': 'CREATE', 'detail': 'Créer'},
-                        {'label': 'READ', 'detail': 'Lire'},
-                        {'label': 'UPDATE', 'detail': 'Modifier'},
-                        {'label': 'DELETE', 'detail': 'Supprimer'}],
+             'points': ['CREATE : Créer',
+                        'READ : Lire',
+                        'UPDATE : Modifier',
+                        'DELETE : Supprimer'],
              'speaker_notes': """\
 CRUD décrit les quatre opérations principales.
 Créer un ordre, lire un ordre, modifier sa priorité, supprimer ou annuler selon les règles.
@@ -801,10 +802,10 @@ Libellés du schéma : 'QUATRE OPÉRATIONS SUR UNE DONNÉE' ; 'DONNÉE' ; 'Patie
             {
              'title': "ACID : fiabilité d'une transaction",
              'message': 'Atomicité, cohérence, isolation et durabilité',
-             'points': [{'label': 'ATOMICITÉ', 'detail': 'Tout ou rien'},
-                        {'label': 'COHÉRENCE', 'detail': 'Règles respectées'},
-                        {'label': 'ISOLATION', 'detail': 'Usages séparés'},
-                        {'label': 'DURABILITÉ', 'detail': 'Donnée conservée'}],
+             'points': ['ATOMICITÉ : Tout ou rien',
+                        'COHÉRENCE : Règles respectées',
+                        'ISOLATION : Usages séparés',
+                        'DURABILITÉ : Donnée conservée'],
              'speaker_notes': """\
 Version vulgarisée :
 Atomicité : l'opération complète réussit ou rien n'est enregistré.
@@ -827,10 +828,10 @@ Libellés du schéma : 'UNE TRANSACTION FIABLE : ACID' ; 'ATOMICITÉ' ; 'tout ou
             {
              'title': 'SQL simple : lire les données utiles',
              'message': 'SELECT, WHERE et une jointure maximum',
-             'points': [{'label': 'SELECT', 'detail': 'Champs affichés'},
-                        {'label': 'FROM', 'detail': 'Tables'},
-                        {'label': 'WHERE', 'detail': 'Filtre'},
-                        {'label': 'JOIN', 'detail': 'Relier deux tables'}],
+             'points': ['SELECT : Champs affichés',
+                        'FROM : Tables',
+                        'WHERE : Filtre',
+                        'JOIN : Relier deux tables'],
              'speaker_notes': """\
 Une requête SQL recherche des données.
 SELECT indique les colonnes. FROM indique la table principale. WHERE filtre les lignes. JOIN relie une autre table.
@@ -853,10 +854,10 @@ Libellés du schéma : 'UNE REQUÊTE SQL DÉCRIT LES DONNÉES À LIRE' ; 'SELECT
             {
              'title': 'Changement simple : modifier un texte',
              'message': "Peu d'impacts techniques, faible risque",
-             'points': [{'label': 'ÉCRAN', 'detail': 'Libellé changé'},
-                        {'label': 'API', 'detail': 'Inchangée'},
-                        {'label': 'BDD', 'detail': 'Inchangée'},
-                        {'label': 'TEST', 'detail': 'Visuel'}],
+             'points': ['ÉCRAN : Libellé changé',
+                        'API : Inchangée',
+                        'BDD : Inchangée',
+                        'TEST : Visuel'],
              'speaker_notes': """\
 Exemple : remplacer 'Créer' par 'Enregistrer l'ordre'.
 Une modification de libellé peut être limitée au Front-End.
@@ -868,10 +869,10 @@ Cet exemple aide à distinguer une modification visible peu risquée d'une évol
             {
              'title': "Ajout d'un champ : un impact en chaîne",
              'message': 'Le nouveau champ traverse plusieurs couches',
-             'points': [{'label': 'ANGULAR', 'detail': 'Champ Priorité'},
-                        {'label': 'API', 'detail': 'Validation'},
-                        {'label': 'MARIADB', 'detail': 'Nouvelle colonne'},
-                        {'label': 'TESTS', 'detail': 'Affichage + erreur'}],
+             'points': ['ANGULAR : Champ Priorité',
+                        'API : Validation',
+                        'MARIADB : Nouvelle colonne',
+                        'TESTS : Affichage + erreur'],
              'speaker_notes': """\
 Ajouter le champ 'Priorité clinique' n'est pas uniquement dessiner une liste.
 Angular doit afficher la valeur.
@@ -894,12 +895,12 @@ Libellés du schéma : 'UN CHAMP TRAVERSE PLUSIEURS COUCHES' ; 'ANGULAR' ; 'cham
             {
              'title': 'Modification de workflow : impacts transverses',
              'message': 'Front, back, base, tests, documentation et migration',
-             'points': [{'label': 'FRONT', 'detail': 'Nouvel écran'},
-                        {'label': 'BACK', 'detail': 'Règles'},
-                        {'label': 'BDD', 'detail': 'Modèle'},
-                        {'label': 'TEST', 'detail': 'Scénarios'},
-                        {'label': 'DOC', 'detail': 'Manuel'},
-                        {'label': 'MIGRATION', 'detail': 'Données'}],
+             'points': ['FRONT : Nouvel écran',
+                        'BACK : Règles',
+                        'BDD : Modèle',
+                        'TEST : Scénarios',
+                        'DOC : Manuel',
+                        'MIGRATION : Données'],
              'speaker_notes': """\
 Modifier un workflow peut changer l'ordre des étapes, les validations ou les décisions.
 Chaque couche peut être concernée.
@@ -922,12 +923,12 @@ Libellés du schéma : 'UN WORKFLOW IMPACTE TOUT LE SYSTÈME' ; 'FRONT' ; 'BACK'
             {
              'title': 'Cas réel middleware : ajouter « Priorité clinique »',
              'message': 'Une donnée métier peut impacter tout le système',
-             'points': [{'label': 'ÉCRAN', 'detail': 'Liste de priorités'},
-                        {'label': 'API', 'detail': 'Contrôle des valeurs'},
-                        {'label': 'BDD', 'detail': 'Stockage + historique'},
-                        {'label': 'HL7', 'detail': 'Mapping du champ'},
-                        {'label': 'ASTM', 'detail': 'Compatibilité'},
-                        {'label': 'IFT', 'detail': 'Affichage'}],
+             'points': ['ÉCRAN : Liste de priorités',
+                        'API : Contrôle des valeurs',
+                        'BDD : Stockage + historique',
+                        'HL7 : Mapping du champ',
+                        'ASTM : Compatibilité',
+                        'IFT : Affichage'],
              'speaker_notes': """\
 Cas réaliste : ajouter 'Priorité clinique' à Lab Composer.
 Front-End : saisie, affichage et traduction.
@@ -954,12 +955,12 @@ Libellés du schéma : 'UNE ÉVOLUTION PEUT TRAVERSER LES INTERFACES' ; 'LAB COM
             {
              'title': 'Synthèse visuelle',
              'message': 'Ordinateur → Programme → Architecture → Produit',
-             'points': [{'label': 'ORDINATEUR', 'detail': 'CPU • RAM • DISQUE'},
-                        {'label': 'PROGRAMME', 'detail': 'Données • règles'},
-                        {'label': 'LANGAGES', 'detail': 'C# • TS • SQL'},
-                        {'label': 'GIT', 'detail': 'Collaboration'},
-                        {'label': 'WEB', 'detail': 'Angular • API • BDD'},
-                        {'label': 'PRODUIT', 'detail': 'Lab Composer'}],
+             'points': ['ORDINATEUR : CPU • RAM • DISQUE',
+                        'PROGRAMME : Données • règles',
+                        'LANGAGES : C# • TS • SQL',
+                        'GIT : Collaboration',
+                        'WEB : Angular • API • BDD',
+                        'PRODUIT : Lab Composer'],
              'speaker_notes': """\
 Synthétiser le parcours complet.
 Un ordre est porté par des données stockées dans une mémoire persistante.
@@ -983,12 +984,12 @@ Libellés du schéma : 'DE LA MACHINE AU PRODUIT' ; 'ORDINATEUR · CPU / RAM' ; 
             {
              'title': '6 messages clés à retenir',
              'message': 'Les évolutions visibles peuvent cacher une grande complexité',
-             'points': [{'label': '1', 'detail': "Un logiciel est une suite d'instructions"},
-                        {'label': '2', 'detail': 'Les données sont centrales'},
-                        {'label': '3', 'detail': 'Une application moderne a plusieurs couches'},
-                        {'label': '4', 'detail': 'Git permet le travail collaboratif'},
-                        {'label': '5', 'detail': 'Une US peut toucher plusieurs couches'},
-                        {'label': '6', 'detail': "La complexité n'est pas visible"}],
+             'points': ["1 : Un logiciel est une suite d'instructions",
+                        '2 : Les données sont centrales',
+                        '3 : Une application moderne a plusieurs couches',
+                        '4 : Git permet le travail collaboratif',
+                        '5 : Une US peut toucher plusieurs couches',
+                        "6 : La complexité n'est pas visible"],
              'speaker_notes': """\
 Conclusion :
 1. Un logiciel exécute des instructions.
