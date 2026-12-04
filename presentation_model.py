@@ -64,19 +64,19 @@ Libellés du schéma : 'QUATRE REPÈRES DE L'HISTOIRE INFORMATIQUE' ; '1936' ; '
             {
              'title': 'Le modèle simplifié : une Machine de Turing',
              'message': "Un ordinateur exécute une séquence d'instructions",
-             'points': ['ENTRÉES : Ordre + examens',
+             'points': ['ENTRÉES : données connues',
                         'MACHINE : Lire • Décider • Calculer • Écrire',
-                        'SORTIE : Ordre confirmé'],
+                        "SORTIE : nouvelles données"],
              'speaker_notes': """\
 Le schéma simplifie volontairement. Une machine de Turing sait lire une instruction, agir selon son état, écrire ou modifier une donnée, puis passer à l'instruction suivante.
 """,
              'minutes': 4,
              'diagram': {'asset': 'resources/diagrams/turing-machine.svg',
                          'alt': 'Entrées, machine exécutant le programme et sortie confirmée',
-                         'state': 'to_update',
+                         'state': 'to_review',
                          'prompt': """\
 Intention : Entrées, machine exécutant le programme en boucle et sortie.
-Contexte : ENTRÉESs; MACHINE : boucle sur Lire • Décider • Calculer • Écrire; SORTIES.
+Contexte : ENTRÉES; MACHINE : boucle sur Lire • Décider • Calculer • Écrire; SORTIES.
 Libellés du schéma : 'UNE MACHINE LIT, AGIT ET PRODUIT' ; 'ENTRÉE' ; 'PROGRAMME' ; 'Lire' ; 'Décider · Écrire' ; 'instruction suivante' ; 'SORTIE' ; 'Le résultat dépend des instructions exécutées.'.
 """,
                          }},
@@ -95,10 +95,10 @@ Pour Lab Composer installé en interne : l'application peut s'exécuter sur des 
              'minutes': 5,
              'diagram': {'asset': 'resources/diagrams/computer.svg',
                          'alt': 'Rôles du processeur, de la mémoire, du disque et du réseau',
-                         'state': 'to_update',
+                         'state': 'to_review',
                          'prompt': """\
 Contexte : CPU : Exécute les instructions; RAM : Mémoire temporaire rapide; DISQUE : Données persistantes; RÉSEAU : Échange entre machines.
-le CPU est central accède aux autre composant, le réseaux permettatn de communiquer avec d'autre ordinateur
+le CPU est central accède aux autre composant, le réseaux permettant de communiquer avec d'autre ordinateur
 """,
                          }},
             {

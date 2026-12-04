@@ -1,1 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420"><rect width="640" height="420" rx="18" fill="#fff" stroke="#d7e1ef" stroke-width="2"/><text x="32" y="40" fill="#091c59" font-family="Arial" font-size="18" font-weight="700">QUATRE RÔLES COMPLÉMENTAIRES</text><rect x="45" y="92" width="248" height="110" rx="18" fill="#eaf0ff"/><circle cx="93" cy="147" r="27" fill="#1c4fd7"/><text x="93" y="153" text-anchor="middle" fill="#fff" font-family="Arial" font-size="16" font-weight="700">CPU</text><text x="132" y="140" fill="#091c59" font-family="Arial" font-size="18" font-weight="700">Calcule</text><text x="132" y="169" fill="#505050" font-family="Arial" font-size="14">exécute les instructions</text><rect x="347" y="92" width="248" height="110" rx="18" fill="#eef8e5"/><circle cx="395" cy="147" r="27" fill="#698e46"/><text x="395" y="153" text-anchor="middle" fill="#fff" font-family="Arial" font-size="16" font-weight="700">RAM</text><text x="434" y="140" fill="#091c59" font-family="Arial" font-size="18" font-weight="700">Travaille</text><text x="434" y="169" fill="#505050" font-family="Arial" font-size="14">mémoire temporaire</text><rect x="45" y="238" width="248" height="110" rx="18" fill="#f7eafa"/><circle cx="93" cy="293" r="27" fill="#963c8c"/><text x="93" y="299" text-anchor="middle" fill="#fff" font-family="Arial" font-size="15" font-weight="700">SSD</text><text x="132" y="286" fill="#091c59" font-family="Arial" font-size="18" font-weight="700">Conserve</text><text x="132" y="315" fill="#505050" font-family="Arial" font-size="14">données persistantes</text><rect x="347" y="238" width="248" height="110" rx="18" fill="#fff4e5"/><circle cx="395" cy="293" r="27" fill="#c77716"/><text x="395" y="299" text-anchor="middle" fill="#fff" font-family="Arial" font-size="14" font-weight="700">NET</text><text x="434" y="286" fill="#091c59" font-family="Arial" font-size="18" font-weight="700">Échange</text><text x="434" y="315" fill="#505050" font-family="Arial" font-size="14">liaison entre machines</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420">
+  <rect width="640" height="420" rx="18" fill="#fff" stroke="#d7e1ef" stroke-width="2"/>
+  <text x="32" y="42" fill="#091c59" font-family="Arial" font-size="18" font-weight="700">QUATRE RÔLES COMPLÉMENTAIRES</text>
+
+  <circle cx="320" cy="210" r="72" fill="#091c59"/>
+  <text x="320" y="198" text-anchor="middle" fill="#aae678" font-family="Arial" font-size="16" font-weight="700">CPU</text>
+  <text x="320" y="224" text-anchor="middle" fill="#fff" font-family="Arial" font-size="17" font-weight="700">Exécute</text>
+  <text x="320" y="248" text-anchor="middle" fill="#dce5ff" font-family="Arial" font-size="13">les instructions</text>
+
+  <line x1="248" y1="210" x2="166" y2="210" stroke="#1c4fd7" stroke-width="4"/>
+  <circle cx="166" cy="210" r="7" fill="#1c4fd7"/>
+  <rect x="28" y="145" width="138" height="130" rx="18" fill="#eaf0ff" stroke="#cbd9f7" stroke-width="2"/>
+  <text x="97" y="184" text-anchor="middle" fill="#1c4fd7" font-family="Arial" font-size="16" font-weight="700">RAM</text>
+  <text x="97" y="220" text-anchor="middle" fill="#091c59" font-family="Arial" font-size="17" font-weight="700">Travaille</text>
+  <text x="97" y="246" text-anchor="middle" fill="#505050" font-family="Arial" font-size="13">mémoire rapide</text>
+
+  <line x1="392" y1="210" x2="474" y2="210" stroke="#c77716" stroke-width="4"/>
+  <circle cx="474" cy="210" r="7" fill="#c77716"/>
+  <rect x="474" y="145" width="138" height="130" rx="18" fill="#fff4e5" stroke="#edcfaa" stroke-width="2"/>
+  <text x="543" y="184" text-anchor="middle" fill="#c77716" font-family="Arial" font-size="16" font-weight="700">RÉSEAU</text>
+  <text x="543" y="220" text-anchor="middle" fill="#091c59" font-family="Arial" font-size="17" font-weight="700">Échange</text>
+  <text x="543" y="246" text-anchor="middle" fill="#505050" font-family="Arial" font-size="13">entre machines</text>
+
+  <rect x="251" y="72" width="138" height="66" rx="18" fill="#eef8e5" stroke="#d1e5bd" stroke-width="2"/>
+  <text x="320" y="101" text-anchor="middle" fill="#698e46" font-family="Arial" font-size="15" font-weight="700">DISQUE</text>
+  <text x="320" y="124" text-anchor="middle" fill="#091c59" font-family="Arial" font-size="13">données persistantes</text>
+</svg>
