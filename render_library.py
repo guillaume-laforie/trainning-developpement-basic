@@ -54,7 +54,7 @@ def _validate_model(model):
         if not isinstance(prompt_defaults.get(field), str) or not prompt_defaults[field].strip():
             raise ValueError(f"Diagram prompt defaults need a non-empty {field}.")
 
-    content_numbers = []
+    content_number = 0
     section_count = 0
     for slide in model["slides"]:
         slide_type = slide.get("type")
@@ -65,38 +65,36 @@ def _validate_model(model):
             continue
         if slide_type not in {"cover", "content"}:
             raise ValueError(f"Unknown slide type: {slide_type}")
-        content_numbers.append(slide.get("number"))
+        content_number += 1
         for field in ("title", "points", "speaker_notes", "minutes"):
             if field not in slide:
-                raise ValueError(f"Slide {slide.get('number')} is missing field: {field}")
+                raise ValueError(f"Slide {content_number} is missing field: {field}")
         if any("label" not in point or "detail" not in point for point in slide["points"]):
-            raise ValueError(f"Slide {slide['number']} contains a malformed content point.")
+            raise ValueError(f"Slide {content_number} contains a malformed content point.")
         diagram = slide.get("diagram")
         if diagram is None:
             continue
         if not isinstance(diagram, dict):
-            raise ValueError(f"Slide {slide['number']} diagram reference must be an object.")
+            raise ValueError(f"Slide {content_number} diagram reference must be an object.")
         if not diagram.get("asset") or not diagram.get("alt"):
-            raise ValueError(f"Slide {slide['number']} has an incomplete diagram reference.")
+            raise ValueError(f"Slide {content_number} has an incomplete diagram reference.")
         state = diagram.get("state")
         if not isinstance(state, str) or state not in DIAGRAM_STATES:
-            raise ValueError(f"Slide {slide['number']} has an invalid diagram state.")
+            raise ValueError(f"Slide {content_number} has an invalid diagram state.")
         if not isinstance(diagram.get("prompt"), str) or not diagram["prompt"].strip():
-            raise ValueError(f"Slide {slide['number']} has no diagram regeneration prompt.")
+            raise ValueError(f"Slide {content_number} has no diagram regeneration prompt.")
         asset_path = (ROOT / diagram["asset"]).resolve()
         try:
             asset_path.relative_to(ROOT)
         except ValueError as exc:
-            raise ValueError(f"Slide {slide['number']} diagram must be inside the repository.") from exc
+            raise ValueError(f"Slide {content_number} diagram must be inside the repository.") from exc
         if not asset_path.is_file():
-            raise FileNotFoundError(f"Slide {slide['number']} diagram not found: {asset_path}")
+            raise FileNotFoundError(f"Slide {content_number} diagram not found: {asset_path}")
 
-    if not content_numbers or content_numbers[0] != 1 or model["slides"][0].get("type") != "cover":
-        raise ValueError("The first slide must be the cover with slide number 1.")
+    if not model["slides"] or model["slides"][0].get("type") != "cover":
+        raise ValueError("The first slide must be the cover.")
     if any(slide.get("type") == "cover" for slide in model["slides"][1:]):
         raise ValueError("Only the first content slide may use the cover type.")
-    if content_numbers != list(range(1, len(content_numbers) + 1)):
-        raise ValueError("Content slide numbers must be sequential and start at 1.")
     if not section_count or section_count > 9:
         raise ValueError("The Ascentry table-of-contents layout supports one to nine sections.")
 
@@ -565,7 +563,7 @@ def _add_takeaway(slide, message):
     _add_click_appear(slide, box)
 
 
-def _add_content_slide(presentation, layouts, slide_model):
+def _add_content_slide(presentation, layouts, slide_model, slide_number):
     bullets = _content_bullets(slide_model)
     diagram = slide_model.get("diagram")
     has_diagram = diagram is not None
@@ -584,7 +582,7 @@ def _add_content_slide(presentation, layouts, slide_model):
             for run in paragraph.runs:
                 run.font.size = Pt(15)
     if has_diagram:
-        _add_svg_diagram(slide, diagram, slide_model["number"])
+        _add_svg_diagram(slide, diagram, slide_number)
     _add_takeaway(slide, slide_model["message"])
 
     duration = slide_model["minutes"]
@@ -629,6 +627,7 @@ def render_presentation(model, template_path=DEFAULT_TEMPLATE, output_path=DEFAU
     )
 
     section_index = 0
+    content_number = 1
     for slide_model in model["slides"][1:]:
         if slide_model["type"] == "section_divider":
             section_index += 1
@@ -637,7 +636,8 @@ def render_presentation(model, template_path=DEFAULT_TEMPLATE, output_path=DEFAU
             _set_placeholder(divider, 11, f"{section_index:02d}")
             _set_notes(divider, f"Transition vers la partie : {slide_model['title']}.")
         else:
-            _add_content_slide(presentation, layouts, slide_model)
+            content_number += 1
+            _add_content_slide(presentation, layouts, slide_model, content_number)
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     presentation.save(str(output_path))

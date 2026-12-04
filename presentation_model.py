@@ -14,7 +14,7 @@ Retourne un SVG autonome en viewBox 0 0 640 420, avec des éléments enfants dir
 Pas d’image raster, de groupe, de chemin, de filtre, de dégradé ni de ressource externe.
 """,
  },
- 'slides': [{'number': 1,
+ 'slides': [{
              'title': 'Comprendre le développement informatique',
              'points': [{'label': '[LAB COMPOSER]', 'detail': "Ordre d'analyse"},
                         {'label': '[Biologiste]', 'detail': '[Équipe Produit]'}],
@@ -26,7 +26,7 @@ Cette formation ne vise pas l'apprentissage du code. Elle vise le vocabulaire, l
 """,
              'minutes': 8,
              'type': 'cover'},
-            {'number': 2,
+            {
              'title': 'Pourquoi cette formation ?',
              'message': 'Pour mieux décider, estimer et prioriser',
              'points': [{'label': 'VOCABULAIRE', 'detail': 'Identifier les concepts techniques'},
@@ -40,7 +40,7 @@ Exemple : 'Ajouter Priorité clinique à l'ordre' peut être décrit comme une d
 """,
              'minutes': 2,
              'type': 'content'},
-            {'number': 3,
+            {
              'title': 'Fil conducteur : que se passe-t-il réellement ?',
              'message': "Biologiste → Création d'un ordre → Ordre enregistré",
              'points': [{'label': 'BIOLOGISTE', 'detail': "Crée l'ordre"},
@@ -66,7 +66,7 @@ Libellés du schéma : 'DU BESOIN À L'ORDRE ENREGISTRÉ' ; '1' ; 'Biologiste' ;
 """,
                          }},
             {'type': 'section_divider', 'title': 'Comment fonctionne un ordinateur ?'},
-            {'number': 4,
+            {
              'title': "Une histoire simplifiée de l'informatique",
              'message': 'Des machines pour calculer aux applications métier connectées',
              'points': [{'label': '1936', 'detail': 'Machine de Turing'},
@@ -93,7 +93,7 @@ Contexte : 1936 : Machine de Turing; 1940-50 : Premiers ordinateurs; 1969 : Inte
 Libellés du schéma : 'QUATRE REPÈRES DE L'HISTOIRE INFORMATIQUE' ; '1936' ; 'Machine' ; 'de Turing' ; '1940–50' ; 'Premiers' ; 'ordinateurs' ; '1969' ; 'Internet' ; '1990+' ; 'Applications' ; 'Web' ; 'Du calcul théorique aux services accessibles par navigateur.'.
 """,
                          }},
-            {'number': 5,
+            {
              'title': 'Le modèle simplifié : une Machine de Turing',
              'message': "Un ordinateur exécute une séquence d'instructions",
              'points': [{'label': 'ENTRÉES', 'detail': 'Ordre + examens'},
@@ -116,7 +116,7 @@ Contexte : ENTRÉES : Ordre + examens; MACHINE : Lire • Décider • Calculer 
 Libellés du schéma : 'UNE MACHINE LIT, AGIT ET PRODUIT' ; 'ENTRÉE' ; 'Ordre +' ; 'examens' ; 'PROGRAMME' ; 'Lire' ; 'Décider · Écrire' ; 'instruction suivante' ; 'SORTIE' ; 'Ordre' ; 'confirmé' ; 'Le résultat dépend des instructions exécutées.'.
 """,
                          }},
-            {'number': 6,
+            {
              'title': 'Les quatre composants essentiels',
              'message': 'CPU, RAM, disque et réseau ont des rôles complémentaires',
              'points': [{'label': 'CPU', 'detail': 'Exécute les instructions'},
@@ -140,7 +140,7 @@ Contexte : CPU : Exécute les instructions; RAM : Mémoire temporaire rapide; DI
 Libellés du schéma : 'QUATRE RÔLES COMPLÉMENTAIRES' ; 'CPU' ; 'Calcule' ; 'exécute les instructions' ; 'RAM' ; 'Travaille' ; 'mémoire temporaire' ; 'SSD' ; 'Conserve' ; 'données persistantes' ; 'NET' ; 'Échange' ; 'liaison entre machines'.
 """,
                          }},
-            {'number': 7,
+            {
              'title': 'Créer un ordre dans Lab Composer',
              'message': 'Les données passent par plusieurs composants',
              'points': [{'label': 'Utilisateur', 'detail': 'Saisie'},
@@ -167,7 +167,7 @@ Libellés du schéma : 'DE LA SAISIE À LA CONFIRMATION' ; 'Saisie web' ; 'Véri
 """,
                          }},
             {'type': 'section_divider', 'title': "Qu'est-ce qu'un programme ?"},
-            {'number': 8,
+            {
              'title': "Qu'est-ce qu'un programme ?",
              'message': "Une suite d'instructions lisible par une machine",
              'points': [{'label': '1', 'detail': "Lire l'identifiant patient"},
@@ -183,7 +183,7 @@ Chaque étape peut échouer : patient inconnu, examen incompatible, base indispo
 """,
              'minutes': 4,
              'type': 'content'},
-            {'number': 9,
+            {
              'title': 'Les variables : des données nommées',
              'message': "Une variable conserve une valeur pendant l'exécution",
              'points': [{'label': 'PatientId', 'detail': 'P-10452'},
@@ -197,7 +197,7 @@ Dans le modèle de données, ces valeurs peuvent ensuite être enregistrées dan
 """,
              'minutes': 4,
              'type': 'content'},
-            {'number': 10,
+            {
              'title': 'Les conditions : suivre une règle',
              'message': 'Le programme choisit une voie selon le contexte',
              'points': [{'label': 'SI', 'detail': 'patient existe'},
@@ -221,7 +221,7 @@ Contexte : SI : patient existe; ALORS : Créer l'ordre; SINON : Afficher l'erreu
 Libellés du schéma : 'UNE CONDITION CHOISIT UNE VOIE' ; 'SI' ; 'patient existe ?' ; 'ALORS' ; 'Créer l'ordre' ; 'SINON' ; 'Afficher l'erreur' ; 'Chaque branche est un scénario à estimer et tester.'.
 """,
                          }},
-            {'number': 11,
+            {
              'title': 'Les boucles : répéter pour plusieurs examens',
              'message': 'Une boucle traite chaque élément de la liste',
              'points': [{'label': 'Pour chaque examen', 'detail': 'Exam. 1'},
@@ -244,7 +244,7 @@ Contexte : Pour chaque examen : Exam. 1; Exam. 2 : Exam. 3; résultat : Résulta
 Libellés du schéma : 'RÉPÉTER LE TRAITEMENT POUR CHAQUE EXAMEN' ; 'Liste' ; 'd'examens' ; 'POUR CHAQUE' ; 'Examiner' ; 'valider · ajouter' ; 'Ordre' ; 'complet' ; 'Répéter jusqu'au dernier examen'.
 """,
                          }},
-            {'number': 12,
+            {
              'title': 'Les fonctions : donner un nom à une action',
              'message': 'Une fonction rassemble des instructions réutilisables',
              'points': [{'label': 'VerifierPatient()', 'detail': 'Identité + dossier'},
@@ -268,7 +268,7 @@ Contexte : VerifierPatient() : Identité + dossier; CalculerAge() : Date de nais
 Libellés du schéma : 'UNE FONCTION NOMMÉE RÉUTILISE UNE ACTION' ; 'Entrées' ; 'patient + examens' ; 'FONCTION' ; 'CreerOrdre()' ; 'vérifier · enregistrer' ; 'Résultat' ; 'ordre confirmé' ; 'Un nom masque les étapes et facilite leur réutilisation.'.
 """,
                          }},
-            {'number': 13,
+            {
              'title': "L'abstraction : utiliser sans connaître l'intérieur",
              'message': 'Comme un analyseur : interface simple, mécanisme complexe',
              'points': [{'label': 'Appel simple', 'detail': 'VerifierPatient()'},
@@ -292,7 +292,7 @@ Contexte : Appel simple : VerifierPatient(); Boîte noire : Règles internes; R�
 Libellés du schéma : 'INTERFACE SIMPLE, MÉCANISME COMPLEXE' ; 'Appel simple' ; 'VerifierPatient()' ; 'BOÎTE NOIRE' ; 'règles · API' ; 'données · erreurs' ; 'Résultat' ; 'patient valide' ; 'L'abstraction cache les détails, pas les contraintes.'.
 """,
                          }},
-            {'number': 14,
+            {
              'title': 'Synthèse : quatre briques du programme',
              'message': 'Variables, conditions, boucles et fonctions',
              'points': [{'label': 'VARIABLE', 'detail': 'Conserve les données'},
@@ -320,7 +320,7 @@ Libellés du schéma : 'QUATRE BRIQUES POUR DÉCRIRE UN PROGRAMME' ; 'VARIABLE' 
 """,
                          }},
             {'type': 'section_divider', 'title': 'Les langages de programmation'},
-            {'number': 15,
+            {
              'title': 'Pourquoi existe-t-il plusieurs langages ?',
              'message': 'Chaque langage est adapté à une technologie ou un usage',
              'points': [{'label': 'C#', 'detail': 'Logique serveur'},
@@ -337,7 +337,7 @@ Un langage est donc un outil, choisi selon les contraintes du composant.
 """,
              'minutes': 3,
              'type': 'content'},
-            {'number': 16,
+            {
              'title': "Les langages utilisés dans l'entreprise",
              'message': 'Du navigateur au serveur, puis au système sur place',
              'points': [{'label': 'Navigateur', 'detail': 'TypeScript + Angular'},
@@ -362,7 +362,7 @@ Contexte : Navigateur : TypeScript + Angular; Serveur : C# + ASP.NET Core; BDD :
 Libellés du schéma : 'UN LANGAGE PAR ZONE DU PRODUIT' ; 'NAVIGATEUR' ; 'TypeScript · Angular' ; 'SERVEUR' ; 'C# · ASP.NET Core' ; 'BASE DE DONNÉES' ; 'SQL · MariaDB' ; ''.
 """,
                          }},
-            {'number': 17,
+            {
              'title': 'Code → compilation → application',
              'message': 'Le code est transformé avant exécution',
              'points': [{'label': 'CODE C#', 'detail': 'Instructions source'},
@@ -387,7 +387,7 @@ Libellés du schéma : 'DU CODE SOURCE À L'APPLICATION' ; 'CODE C#' ; 'instruct
 """,
                          }},
             {'type': 'section_divider', 'title': 'Développement collaboratif'},
-            {'number': 18,
+            {
              'title': 'Pourquoi Git existe ?',
              'message': "Garder l'historique et travailler à plusieurs",
              'points': [{'label': 'AVANT', 'detail': 'Fichiers écrasés'},
@@ -411,7 +411,7 @@ Contexte : AVANT : Fichiers écrasés; MAINTENANT : Historique partagé; RÉSOLU
 Libellés du schéma : 'DE FICHIERS ÉCRASÉS À L'HISTORIQUE PARTAGÉ' ; 'SANS HISTORIQUE' ; 'v1' ; 'v2?' ; 'AVEC GIT' ; 'commit' ; 'revue' ; 'fusion' ; 'Comparer, revenir en arrière et réunir les contributions.'.
 """,
                          }},
-            {'number': 19,
+            {
              'title': 'Repository et commits',
              'message': 'Le repository contient le projet ; le commit garde une modification',
              'points': [{'label': 'Repository', 'detail': 'Projet complet'},
@@ -436,7 +436,7 @@ Contexte : Repository : Projet complet; Commit 1 : Ajouter l'écran; Commit 2 : 
 Libellés du schéma : 'UN REPOSITORY CONTIENT UN HISTORIQUE DE COMMITS' ; 'REPOSITORY' ; 'projet complet' ; 'COMMIT 1' ; 'écran' ; 'd'ordre' ; 'COMMIT 2' ; 'API' ; 'métier' ; '3' ; 'BDD' ; 'Chaque commit décrit une étape vérifiable du changement.'.
 """,
                          }},
-            {'number': 20,
+            {
              'title': 'Les branches : isoler une évolution',
              'message': 'main reste stable pendant la création de la fonctionnalité',
              'points': [{'label': 'main', 'detail': 'Produit stable'},
@@ -461,7 +461,7 @@ Contexte : main : Produit stable; feature/order : Priorité clinique; merge : Ap
 Libellés du schéma : 'UNE BRANCHE ISOLE LE TRAVAIL AVANT FUSION' ; 'main' ; 'feature/order · priorité clinique' ; 'merge après revue' ; 'La branche principale reste stable pendant le développement.'.
 """,
                          }},
-            {'number': 21,
+            {
              'title': 'Pull Request et revue',
              'message': 'Une Pull Request demande une validation avant fusion',
              'points': [{'label': 'MODIFICATIONS', 'detail': 'Code proposé'},
@@ -486,7 +486,7 @@ Contexte : MODIFICATIONS : Code proposé; REVUE : Design + règles; TESTS : Qual
 Libellés du schéma : 'PROPOSER · RELIRE · TESTER · FUSIONNER' ; 'CHANGEMENTS' ; 'code proposé' ; 'REVUE' ; 'règles · design' ; 'TESTS' ; 'qualité' ; 'FUSION' ; 'les retours entraînent des corrections'.
 """,
                          }},
-            {'number': 22,
+            {
              'title': 'Release et versioning',
              'message': 'Une version produit assemble plusieurs évolutions',
              'points': [{'label': '25.04', 'detail': 'Release avril'},
@@ -513,7 +513,7 @@ Libellés du schéma : 'UNE RELEASE REGROUPE DES ÉVOLUTIONS LIVRABLES' ; '25.04
 """,
                          }},
             {'type': 'section_divider', 'title': "Les types d'applications"},
-            {'number': 23,
+            {
              'title': "Vue globale : trois types d'applications",
              'message': 'Scripts, services et applications web répondent à des besoins différents',
              'points': [{'label': 'SCRIPT', 'detail': 'Automatiser une tâche'},
@@ -539,7 +539,7 @@ Contexte : SCRIPT : Automatiser une tâche; SERVICE : Fonctionner en continu; WE
 Libellés du schéma : 'TROIS FORMES, TROIS USAGES' ; '01' ; 'SCRIPT' ; 'tâche ponctuelle' ; 'installation' ; '02' ; 'SERVICE' ; 'continu, sans écran' ; 'connecteur HL7' ; '03' ; 'WEB' ; 'interface métier' ; 'Lab Composer'.
 """,
                          }},
-            {'number': 24,
+            {
              'title': 'Les scripts : automatiser une tâche précise',
              'message': 'PowerShell peut préparer une installation ou un diagnostic',
              'points': [{'label': 'ÉTAPE 1', 'detail': 'Sauvegarde'},
@@ -564,7 +564,7 @@ Contexte : ÉTAPE 1 : Sauvegarde; ÉTAPE 2 : Configuration; ÉTAPE 3 : Contrôle
 Libellés du schéma : 'UN SCRIPT REND UNE TÂCHE RÉPÉTABLE' ; '1 · SAUVEGARDE' ; 'copie des fichiers' ; '2 · CONFIGURATION' ; 'paramètres système' ; '3 · CONTRÔLE' ; 'résultat vérifié' ; 'DÉPLOIEMENT RÉPÉTABLE'.
 """,
                          }},
-            {'number': 25,
+            {
              'title': 'Les services : travailler en arrière-plan',
              'message': 'Les connexions et protocoles tournent sans écran',
              'points': [{'label': 'INSTRUMENT', 'detail': 'ASTM'},
@@ -588,7 +588,7 @@ Contexte : INSTRUMENT : ASTM; CONNECTEUR : Service middleware; LAB COMPOSER : R�
 Libellés du schéma : 'UN SERVICE RELIE DES SYSTÈMES EN CONTINU' ; 'INSTRUMENT' ; 'ASTM' ; 'SERVICE' ; 'reçoit' ; 'valide · traduit' ; 'transmet' ; 'DESTINATION' ; 'Lab Composer' ; 'Le flux continue même sans utilisateur connecté.'.
 """,
                          }},
-            {'number': 26,
+            {
              'title': "Les applications Web : l'expérience utilisateur",
              'message': "Lab Composer et l'IFT ont des rôles complémentaires",
              'points': [{'label': 'LAB COMPOSER', 'detail': "Saisie de l'ordre"},
@@ -614,7 +614,7 @@ Libellés du schéma : 'PLUSIEURS INTERFACES, DES SERVICES PARTAGÉS' ; 'LAB COM
 """,
                          }},
             {'type': 'section_divider', 'title': 'Architecture Web moderne'},
-            {'number': 27,
+            {
              'title': 'Principe client / serveur',
              'message': 'Le client demande ; le serveur prépare et sécurise',
              'points': [{'label': 'CLIENT', 'detail': 'Navigateur Angular'},
@@ -638,7 +638,7 @@ Contexte : CLIENT : Navigateur Angular; REQUÊTE : Créer l'ordre; SERVEUR : API
 Libellés du schéma : 'LE CLIENT DEMANDE, LE SERVEUR DÉCIDE' ; 'CLIENT' ; 'Navigateur' ; 'saisie + affichage' ; 'SERVEUR' ; 'API métier' ; 'règles + données' ; 'REQUÊTE' ; 'RÉPONSE' ; 'Les règles sensibles sont vérifiées côté serveur.'.
 """,
                          }},
-            {'number': 28,
+            {
              'title': 'Architecture globale cible',
              'message': 'Trois couches principales et des intégrations métier',
              'points': [{'label': 'ANGULAR', 'detail': 'Front-End'},
@@ -664,7 +664,7 @@ Contexte : ANGULAR : Front-End; ASP.NET CORE : Back-End / API; MARIADB : Base de
 Libellés du schéma : 'ARCHITECTURE CIBLE DE LAB COMPOSER' ; 'Angular · Front-End' ; 'ASP.NET Core · API' ; 'MariaDB · Données' ; 'Intégrations : HL7 · ASTM · REST'.
 """,
                          }},
-            {'number': 29,
+            {
              'title': 'Responsabilités du Front-End',
              'message': "Angular rend l'action compréhensible et guide l'utilisateur",
              'points': [{'label': 'AFFICHER', 'detail': 'Écrans et données'},
@@ -679,7 +679,7 @@ Certaines validations sont répétées côté serveur pour éviter qu'une demand
 """,
              'minutes': 4,
              'type': 'content'},
-            {'number': 30,
+            {
              'title': 'Responsabilités du Back-End',
              'message': 'ASP.NET Core applique les règles et protège les données',
              'points': [{'label': 'RECEVOIR', 'detail': 'Requête HTTP'},
@@ -694,7 +694,7 @@ Il renvoie une réponse structurée : succès ou erreur, avec les informations u
 """,
              'minutes': 5,
              'type': 'content'},
-            {'number': 31,
+            {
              'title': 'Responsabilités de la base de données',
              'message': 'MariaDB conserve les données de façon organisée et durable',
              'points': [{'label': 'TABLES', 'detail': 'Patient • Ordre • Examen'},
@@ -719,7 +719,7 @@ Contexte : TABLES : Patient • Ordre • Examen; LIENS : Relations; CONTRAINTES
 Libellés du schéma : 'UNE BASE STRUCTURE, RELIE ET PROTÈGE' ; 'TABLES' ; 'Patient · Ordre · Examen' ; 'relations entre données' ; 'contraintes d'intégrité' ; 'TRANSACTIONS' ; 'modifications cohérentes' ; 'plusieurs utilisateurs' ; 'stockage durable' ; 'Les règles empêchent une donnée invalide ou incomplète.'.
 """,
                          }},
-            {'number': 32,
+            {
              'title': "Cycle complet d'une requête",
              'message': "Chaque couche transforme ou sécurise l'information",
              'points': [{'label': 'Utilisateur', 'detail': 'Clique'},
@@ -750,7 +750,7 @@ Contexte : Utilisateur : Clique; Angular : Prépare; API : Valide; BDD : Enregis
 Libellés du schéma : 'CYCLE D'UNE REQUÊTE WEB' ; 'ANGULAR' ; 'prépare / confirme' ; 'API' ; 'valide / répond' ; 'BASE' ; 'enregistre' ; 'UTILISATEUR' ; 'clique / voit' ; 'REQUÊTE' ; 'RÉPONSE'.
 """,
                          }},
-            {'number': 33,
+            {
              'title': "Exemple réel : création d'un ordre",
              'message': "Du clic utilisateur jusqu'à l'enregistrement durable",
              'points': [{'label': '1', 'detail': 'Saisie'},
@@ -781,7 +781,7 @@ Libellés du schéma : 'CRÉER UN ORDRE : DU CLIC À LA CONFIRMATION' ; '1 · SA
 """,
                          }},
             {'type': 'section_divider', 'title': 'Les bases de données'},
-            {'number': 34,
+            {
              'title': 'Pourquoi une base de données ?',
              'message': 'Une donnée durable doit survivre aux usages et aux redémarrages',
              'points': [{'label': 'Mémoire', 'detail': 'Temporaire'},
@@ -806,7 +806,7 @@ Contexte : Mémoire : Temporaire; Disque : Persistant; Base : Structuré + consu
 Libellés du schéma : 'DE LA MÉMOIRE VOLATILE AUX DONNÉES RESTAURABLES' ; 'RAM' ; 'temporaire' ; 'arrêt = perte' ; 'DISQUE' ; 'persistant' ; 'stockage durable' ; 'BASE' ; 'structurée' ; 'requêtable' ; 'COPIE' ; 'restauration' ; 'La sauvegarde protège contre la perte du support.'.
 """,
                          }},
-            {'number': 35,
+            {
              'title': 'Modèle relationnel : Patient → Ordre → Examen',
              'message': 'Les données sont reliées par des identifiants',
              'points': [{'label': 'PATIENT', 'detail': 'PatientId'},
@@ -831,7 +831,7 @@ Contexte : PATIENT : PatientId; ORDRE : PatientId + OrderId; EXAMEN : OrderId + 
 Libellés du schéma : 'LES IDENTIFIANTS RELIENT LES TABLES' ; 'PATIENT' ; 'PatientId · Nom' ; 'clé primaire' ; 'ORDRE' ; 'PatientId' ; 'OrderId' ; 'EXAMEN' ; 'OrderId · Code' ; 'clé étrangère' ; 'Patient 1 → plusieurs ordres → plusieurs examens.'.
 """,
                          }},
-            {'number': 36,
+            {
              'title': 'CRUD : les quatre opérations sur les données',
              'message': 'Toute fonctionnalité manipule des données',
              'points': [{'label': 'CREATE', 'detail': 'Créer'},
@@ -856,7 +856,7 @@ Contexte : CREATE : Créer; READ : Lire; UPDATE : Modifier; DELETE : Supprimer.
 Libellés du schéma : 'QUATRE OPÉRATIONS SUR UNE DONNÉE' ; 'DONNÉE' ; 'Patient · Ordre' ; 'CREATE · Créer' ; 'READ · Lire' ; 'UPDATE · Modifier' ; 'DELETE · Supprimer'.
 """,
                          }},
-            {'number': 37,
+            {
              'title': "ACID : fiabilité d'une transaction",
              'message': 'Atomicité, cohérence, isolation et durabilité',
              'points': [{'label': 'ATOMICITÉ', 'detail': 'Tout ou rien'},
@@ -883,7 +883,7 @@ Contexte : ATOMICITÉ : Tout ou rien; COHÉRENCE : Règles respectées; ISOLATIO
 Libellés du schéma : 'UNE TRANSACTION FIABLE : ACID' ; 'ATOMICITÉ' ; 'tout ou rien' ; 'COHÉRENCE' ; 'règles respectées' ; 'ISOLATION' ; 'usages séparés' ; 'DURABILITÉ' ; 'donnée conservée'.
 """,
                          }},
-            {'number': 38,
+            {
              'title': 'SQL simple : lire les données utiles',
              'message': 'SELECT, WHERE et une jointure maximum',
              'points': [{'label': 'SELECT', 'detail': 'Champs affichés'},
@@ -910,7 +910,7 @@ Libellés du schéma : 'UNE REQUÊTE SQL DÉCRIT LES DONNÉES À LIRE' ; 'SELECT
                          }},
             {'type': 'section_divider',
              'title': 'Pourquoi certaines User Stories coûtent cher ?'},
-            {'number': 39,
+            {
              'title': 'Changement simple : modifier un texte',
              'message': "Peu d'impacts techniques, faible risque",
              'points': [{'label': 'ÉCRAN', 'detail': 'Libellé changé'},
@@ -925,7 +925,7 @@ Cet exemple aide à distinguer une modification visible peu risquée d'une évol
 """,
              'minutes': 3,
              'type': 'content'},
-            {'number': 40,
+            {
              'title': "Ajout d'un champ : un impact en chaîne",
              'message': 'Le nouveau champ traverse plusieurs couches',
              'points': [{'label': 'ANGULAR', 'detail': 'Champ Priorité'},
@@ -952,7 +952,7 @@ Contexte : ANGULAR : Champ Priorité; API : Validation; MARIADB : Nouvelle colon
 Libellés du schéma : 'UN CHAMP TRAVERSE PLUSIEURS COUCHES' ; 'ANGULAR' ; 'champ UI' ; 'API' ; 'valide la valeur' ; 'MARIADB' ; 'colonne' ; 'TESTS · données · erreurs · affichage'.
 """,
                          }},
-            {'number': 41,
+            {
              'title': 'Modification de workflow : impacts transverses',
              'message': 'Front, back, base, tests, documentation et migration',
              'points': [{'label': 'FRONT', 'detail': 'Nouvel écran'},
@@ -981,7 +981,7 @@ Contexte : FRONT : Nouvel écran; BACK : Règles; BDD : Modèle; TEST : Scénari
 Libellés du schéma : 'UN WORKFLOW IMPACTE TOUT LE SYSTÈME' ; 'FRONT' ; 'BACK' ; 'BDD' ; 'NOUVEAU' ; 'workflow métier' ; 'TESTS' ; 'DOC · MIGRATION'.
 """,
                          }},
-            {'number': 42,
+            {
              'title': 'Cas réel middleware : ajouter « Priorité clinique »',
              'message': 'Une donnée métier peut impacter tout le système',
              'points': [{'label': 'ÉCRAN', 'detail': 'Liste de priorités'},
@@ -1014,7 +1014,7 @@ Libellés du schéma : 'UNE ÉVOLUTION PEUT TRAVERSER LES INTERFACES' ; 'LAB COM
 """,
                          }},
             {'type': 'section_divider', 'title': 'Conclusion'},
-            {'number': 43,
+            {
              'title': 'Synthèse visuelle',
              'message': 'Ordinateur → Programme → Architecture → Produit',
              'points': [{'label': 'ORDINATEUR', 'detail': 'CPU • RAM • DISQUE'},
@@ -1044,7 +1044,7 @@ Contexte : ORDINATEUR : CPU • RAM • DISQUE; PROGRAMME : Données • règles
 Libellés du schéma : 'DE LA MACHINE AU PRODUIT' ; 'ORDINATEUR · CPU / RAM' ; 'PROGRAMME · règles' ; 'C# · TypeScript · SQL' ; 'ARCHITECTURE · API / BDD' ; 'PRODUIT · Lab Composer'.
 """,
                          }},
-            {'number': 44,
+            {
              'title': '6 messages clés à retenir',
              'message': 'Les évolutions visibles peuvent cacher une grande complexité',
              'points': [{'label': '1', 'detail': "Un logiciel est une suite d'instructions"},

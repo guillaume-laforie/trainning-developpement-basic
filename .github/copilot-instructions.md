@@ -11,7 +11,7 @@ This repository contains a French-language, three-hour software-development trai
 
 ## Model and diagram conventions
 
-- `PRESENTATION_MODEL["slides"]` is an ordered list containing content slides and `section_divider` records. The renderer numbers section dividers sequentially from `01`; do not store section numbers in the model.
+- `PRESENTATION_MODEL["slides"]` is an ordered list containing content slides and `section_divider` records; its order is authoritative, so do not store slide numbers in the model. The renderer numbers content slides by their order and section dividers sequentially from `01`.
 - Shared diagram prompt context belongs in the model's `diagram_prompt_defaults` (`audience` and `rendering_instructions`). Each content slide's optional `diagram` object has `asset`, `alt`, `state`, and a slide-specific `prompt` fragment.
 - Valid diagram states are `updated`, `to_update`, and `to_review`. Diagrams currently start as `to_review`.
 - Build the complete regeneration prompt with `compose_diagram_prompt(PRESENTATION_MODEL, slide_model)`. Keep each diagram's `prompt` focused on its meaning, context, and labels; do not duplicate shared audience or rendering instructions there.
