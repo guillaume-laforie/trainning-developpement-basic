@@ -1,11 +1,9 @@
 # Presentation content model. Edit this data to change the deck.
 
-PRESENTATION_MODEL = {'title': 'Comprendre le développement informatique',
+PRESENTATION_MODEL = {
+ 'title': 'Comprendre le développement informatique',
  'subtitle': 'Formation Product Owner — 3 heures',
- 'date': 'Décembre 2026',
- 'cover_lines': ['Product Owners', 'Éditeur de middleware', 'Laboratoires de biologie médicale'],
- 'toc_speaker_notes': 'Présenter le parcours : comprendre la machine, les programmes, la '
-                      'collaboration, l’architecture et les impacts des évolutions.',
+ 'date': '10/12/2026',
  'diagram_prompt_defaults': {
      'audience': 'Product Owners francophones travaillant avec des logiciels de laboratoires médicaux.',
      'rendering_instructions': """\
@@ -18,7 +16,6 @@ Pas d’image raster, de groupe, de chemin, de filtre, de dégradé ni de ressou
  },
  'slides': [{'number': 1,
              'title': 'Comprendre le développement informatique',
-             'message': 'Formation Product Owner — 3 heures',
              'points': [{'label': '[LAB COMPOSER]', 'detail': "Ordre d'analyse"},
                         {'label': '[Biologiste]', 'detail': '[Équipe Produit]'}],
              'speaker_notes': """\

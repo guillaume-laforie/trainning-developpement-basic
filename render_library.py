@@ -42,7 +42,7 @@ def _set_notes(slide, text):
 
 
 def _validate_model(model):
-    required = {"title", "subtitle", "cover_lines", "diagram_prompt_defaults", "slides"}
+    required = {"title", "subtitle", "diagram_prompt_defaults", "slides"}
     missing = required.difference(model)
     if missing:
         raise ValueError(f"Presentation model is missing fields: {', '.join(sorted(missing))}")
@@ -66,7 +66,7 @@ def _validate_model(model):
         if slide_type not in {"cover", "content"}:
             raise ValueError(f"Unknown slide type: {slide_type}")
         content_numbers.append(slide.get("number"))
-        for field in ("title", "message", "points", "speaker_notes", "minutes"):
+        for field in ("title", "points", "speaker_notes", "minutes"):
             if field not in slide:
                 raise ValueError(f"Slide {slide.get('number')} is missing field: {field}")
         if any("label" not in point or "detail" not in point for point in slide["points"]):
@@ -617,17 +617,15 @@ def render_presentation(model, template_path=DEFAULT_TEMPLATE, output_path=DEFAU
     cover = presentation.slides[0]
     cover_model = model["slides"][0]
     _set_placeholder(cover, 10, model["title"])
-    _set_placeholder(cover, 11, model["subtitle"])
     _set_placeholder(cover, 12, model.get("date", ""))
-    _set_placeholder(cover, 13, "\n".join(model["cover_lines"]))
-    _add_takeaway(cover, cover_model["message"])
+    _set_placeholder(cover, 13, model["subtitle"])
     _set_notes(cover, cover_model["speaker_notes"])
 
     _add_toc_slide(
         presentation,
         layouts["toc"],
         sections,
-        model.get("toc_speaker_notes", "Table des matières de la formation."),
+        "Table des matières de la formation."
     )
 
     section_index = 0
