@@ -16,8 +16,6 @@ Pas d’image raster, de groupe, de chemin, de filtre, de dégradé ni de ressou
  },
  'slides': [{
              'title': 'Comprendre le développement informatique',
-             'points': [{'label': '[LAB COMPOSER]', 'detail': "Ordre d'analyse"},
-                        {'label': '[Biologiste]', 'detail': '[Équipe Produit]'}],
              'speaker_notes': """\
 Cette formation ne vise pas l'apprentissage du code. Elle vise le vocabulaire, les notions de base, la compréhension de l'architecture et le dialogue avec les équipes.
 """,
@@ -25,48 +23,25 @@ Cette formation ne vise pas l'apprentissage du code. Elle vise le vocabulaire, l
              'type': 'cover'},
             {
              'title': 'Pourquoi cette formation ?',
-             'points': [{'detail': 'Identifier les concepts techniques'},
-                        {'detail': 'Voir les dépendances cachées'},
-                        {'detail': 'Comprendre pourquoi une évolution coûte'}],
+             'points': ['comprendre les concepts techniques',
+                        'avoir des bases de programation',
+                        'être capable de dialoguer avec les développeurs',
+                        'être capable de requeter basiquemetn une base de données'],
              'speaker_notes': """\
 L'objectif est de rendre les échanges quotidiens plus précis.
-Exemple : 'Ajouter Priorité clinique à l'ordre' peut être décrit comme une demande simple, mais elle peut toucher l'écran, l'API, la base de données, HL7, les tests et les migrations.
+Exemple : 'Ajouter Priorité clinique à la demande' peut être décrit comme une demande simple, mais elle peut toucher l'écran, l'API, la base de données, les trames HL7/ASTM, les tests et les migrations.
 À la fin, les Product Owners pourront poser les bonnes questions : quelle couche est concernée ? quelles données sont modifiées ? quelle intégration est impactée ? quelle validation est nécessaire ?
 """,
              'minutes': 2,
              },
-            {
-             'title': 'Fil conducteur : que se passe-t-il réellement ?',
-             'message': "Biologiste → Création d'un ordre → Ordre enregistré",
-             'points': [{'label': 'BIOLOGISTE', 'detail': "Crée l'ordre"},
-                        {'label': 'LAB COMPOSER', 'detail': 'Interface utilisateur'},
-                        {'label': 'ORDRE ENREGISTRÉ', 'detail': 'Donnée durable'}],
-             'speaker_notes': """\
-Présenter une première vue globale, sans entrer dans les détails.
-Le biologiste saisit les examens dans Lab Composer. Entre l'action 'enregistrer' et la confirmation, plusieurs logiciels échangent des informations.
-Question à poser : que se passe-t-il entre ces deux moments ?
-La réponse sera construite progressivement : ordinateur, programme, langage, Git, architecture web, base de données et intégrations.
-""",
-             'minutes': 3,
-             'diagram': {'asset': 'resources/diagrams/order-flow.svg',
-                         'alt': 'Flux du biologiste à la création et à l’enregistrement d’un '
-                                'ordre',
-                         'state': 'to_review',
-                         'prompt': """\
-Diapositive : 'Fil conducteur : que se passe-t-il réellement ?'.
-Intention : Flux du biologiste à la création et à l’enregistrement d’un ordre.
-Contexte : BIOLOGISTE : Crée l'ordre; LAB COMPOSER : Interface utilisateur; ORDRE ENREGISTRÉ : Donnée durable.
-Libellés du schéma : 'DU BESOIN À L'ORDRE ENREGISTRÉ' ; '1' ; 'Biologiste' ; 'saisit la demande' ; '2' ; 'Lab Composer' ; 'valide et traite' ; '3' ; 'Ordre' ; 'enregistré' ; 'Un clic déclenche plusieurs traitements invisibles.'.
-""",
-                         }},
             {'type': 'section_divider', 'title': 'Comment fonctionne un ordinateur ?'},
             {
              'title': "Une histoire simplifiée de l'informatique",
              'message': 'Des machines pour calculer aux applications métier connectées',
-             'points': [{'label': '1936', 'detail': 'Machine de Turing'},
-                        {'label': '1940-50', 'detail': 'Premiers ordinateurs'},
-                        {'label': '1969', 'detail': 'Internet'},
-                        {'label': '1990+', 'detail': 'Applications Web'}],
+             'points': ['1936 :Machine de Turing',
+                        '1940-50 :Premiers ordinateurs',
+                        '1969 : Internet',
+                        '1990+ : Applications Web'],
              'speaker_notes': """\
 Turing propose un modèle théorique : une machine peut suivre des instructions sur des symboles.
 Les premiers ordinateurs rendent possible l'exécution mécanique de ces instructions.
@@ -86,6 +61,7 @@ Contexte : 1936 : Machine de Turing; 1940-50 : Premiers ordinateurs; 1969 : Inte
 Libellés du schéma : 'QUATRE REPÈRES DE L'HISTOIRE INFORMATIQUE' ; '1936' ; 'Machine' ; 'de Turing' ; '1940–50' ; 'Premiers' ; 'ordinateurs' ; '1969' ; 'Internet' ; '1990+' ; 'Applications' ; 'Web' ; 'Du calcul théorique aux services accessibles par navigateur.'.
 """,
                          }},
+             'pictures' : ['resources/Alan_Turing.jpg','resources/turing_Bombe.jpg','resources/eniac.jpg',]
             {
              'title': 'Le modèle simplifié : une Machine de Turing',
              'message': "Un ordinateur exécute une séquence d'instructions",
