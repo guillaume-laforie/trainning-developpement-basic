@@ -54,7 +54,7 @@ La réponse sera construite progressivement : ordinateur, programme, langage, Gi
 """,
              'minutes': 3,
              'type': 'content',
-             'diagram': {'asset': 'resources/diagrams/slide-03-order-flow.svg',
+             'diagram': {'asset': 'resources/diagrams/order-flow.svg',
                          'alt': 'Flux du biologiste à la création et à l’enregistrement d’un '
                                 'ordre',
                          'state': 'to_review',
@@ -82,7 +82,7 @@ Faire le lien avec Lab Composer : l'application ne remplace pas le laboratoire ;
 """,
              'minutes': 5,
              'type': 'content',
-             'diagram': {'asset': 'resources/diagrams/slide-04-history-timeline.svg',
+             'diagram': {'asset': 'resources/diagrams/history-timeline.svg',
                          'alt': 'Repères chronologiques de la machine théorique aux applications '
                                 'web',
                          'state': 'to_review',
@@ -106,7 +106,7 @@ Le concept important pour un PO : aucune interface ne produit seule le résultat
 """,
              'minutes': 4,
              'type': 'content',
-             'diagram': {'asset': 'resources/diagrams/slide-05-turing-machine.svg',
+             'diagram': {'asset': 'resources/diagrams/turing-machine.svg',
                          'alt': 'Entrées, machine exécutant le programme et sortie confirmée',
                          'state': 'to_review',
                          'prompt': """\
@@ -130,7 +130,7 @@ Pour Lab Composer installé en interne : l'application peut s'exécuter sur des 
 """,
              'minutes': 5,
              'type': 'content',
-             'diagram': {'asset': 'resources/diagrams/slide-06-computer.svg',
+             'diagram': {'asset': 'resources/diagrams/computer.svg',
                          'alt': 'Rôles du processeur, de la mémoire, du disque et du réseau',
                          'state': 'to_review',
                          'prompt': """\
@@ -156,7 +156,7 @@ La création d'ordre peut durer quelques centaines de millisecondes ou plusieurs
 """,
              'minutes': 5,
              'type': 'content',
-             'diagram': {'asset': 'resources/diagrams/slide-07-order-processing.svg',
+             'diagram': {'asset': 'resources/diagrams/order-processing.svg',
                          'alt': 'Parcours d’une saisie web par le serveur et le stockage',
                          'state': 'to_review',
                          'prompt': """\
@@ -211,7 +211,7 @@ Une User Story peut donc cacher plusieurs variantes : scénario nominal, erreur 
 """,
              'minutes': 4,
              'type': 'content',
-             'diagram': {'asset': 'resources/diagrams/slide-10-condition.svg',
+             'diagram': {'asset': 'resources/diagrams/condition.svg',
                          'alt': 'Branche SI, ALORS et SINON selon la présence du patient',
                          'state': 'to_review',
                          'prompt': """\
@@ -234,7 +234,7 @@ Plus la liste contient d'éléments, plus le traitement demande du temps. Le co�
 """,
              'minutes': 4,
              'type': 'content',
-             'diagram': {'asset': 'resources/diagrams/slide-11-loop.svg',
+             'diagram': {'asset': 'resources/diagrams/loop.svg',
                          'alt': 'Traitement répété de chaque examen avant de compléter l’ordre',
                          'state': 'to_review',
                          'prompt': """\
@@ -258,7 +258,7 @@ Pour un PO, une fonction correspond à une compétence métier identifiée. Elle
 """,
              'minutes': 4,
              'type': 'content',
-             'diagram': {'asset': 'resources/diagrams/slide-12-functions.svg',
+             'diagram': {'asset': 'resources/diagrams/functions.svg',
                          'alt': 'Entrées transmises à une fonction et résultat produit',
                          'state': 'to_review',
                          'prompt': """\
@@ -282,7 +282,7 @@ Cependant, l'abstraction ne supprime pas les contraintes : disponibilité, perfo
 """,
              'minutes': 4,
              'type': 'content',
-             'diagram': {'asset': 'resources/diagrams/slide-13-abstraction.svg',
+             'diagram': {'asset': 'resources/diagrams/abstraction.svg',
                          'alt': 'Interface simple autour d’un mécanisme logiciel complexe',
                          'state': 'to_review',
                          'prompt': """\
@@ -309,7 +309,7 @@ Ce vocabulaire permet déjà de comprendre une User Story comme une description 
 """,
              'minutes': 4,
              'type': 'content',
-             'diagram': {'asset': 'resources/diagrams/slide-14-concepts.svg',
+             'diagram': {'asset': 'resources/diagrams/concepts.svg',
                          'alt': 'Variables, conditions, boucles et fonctions',
                          'state': 'to_review',
                          'prompt': """\
@@ -351,7 +351,7 @@ Pour le PO, l'enjeu n'est pas d'écrire ces langages, mais de comprendre qu'une 
 """,
              'minutes': 4,
              'type': 'content',
-             'diagram': {'asset': 'resources/diagrams/slide-16-language-stack.svg',
+             'diagram': {'asset': 'resources/diagrams/language-stack.svg',
                          'alt': 'Langages employés dans le navigateur, le serveur, la base et '
                                 'l’installation',
                          'state': 'to_review',
@@ -376,7 +376,7 @@ Dans un environnement on premise, une nouvelle compilation correspond générale
 """,
              'minutes': 4,
              'type': 'content',
-             'diagram': {'asset': 'resources/diagrams/slide-17-compilation.svg',
+             'diagram': {'asset': 'resources/diagrams/compilation.svg',
                          'alt': 'Transformation du code source en application déployée',
                          'state': 'to_review',
                          'prompt': """\
@@ -400,7 +400,7 @@ Pour Lab Composer, plusieurs équipes peuvent travailler sur l'écran, l'API, le
 """,
              'minutes': 4,
              'type': 'content',
-             'diagram': {'asset': 'resources/diagrams/slide-18-git-history.svg',
+             'diagram': {'asset': 'resources/diagrams/git-history.svg',
                          'alt': 'Comparaison entre les fichiers écrasés et l’historique Git '
                                 'partagé',
                          'state': 'to_review',
@@ -426,7 +426,7 @@ L'historique permet aux développeurs de comprendre la progression et aux équip
 """,
              'minutes': 4,
              'type': 'content',
-             'diagram': {'asset': 'resources/diagrams/slide-19-commits.svg',
+             'diagram': {'asset': 'resources/diagrams/commits.svg',
                          'alt': 'Repository et progression du changement à travers trois commits',
                          'state': 'to_review',
                          'prompt': """\
@@ -451,7 +451,7 @@ Pour un PO : une branche n'est pas une livraison et une fonctionnalité peut êt
 """,
              'minutes': 4,
              'type': 'content',
-             'diagram': {'asset': 'resources/diagrams/slide-20-branches.svg',
+             'diagram': {'asset': 'resources/diagrams/branches.svg',
                          'alt': 'Branche de fonctionnalité fusionnée dans main après revue',
                          'state': 'to_review',
                          'prompt': """\
@@ -476,7 +476,7 @@ Une revue n'augmente pas seulement la qualité ; elle peut révéler une complex
 """,
              'minutes': 4,
              'type': 'content',
-             'diagram': {'asset': 'resources/diagrams/slide-21-pull-request.svg',
+             'diagram': {'asset': 'resources/diagrams/pull-request.svg',
                          'alt': 'Étapes de revue, tests et fusion d’une Pull Request',
                          'state': 'to_review',
                          'prompt': """\
@@ -501,7 +501,7 @@ Le PO doit distinguer 'développé' de 'livré'.
 """,
              'minutes': 4,
              'type': 'content',
-             'diagram': {'asset': 'resources/diagrams/slide-22-releases.svg',
+             'diagram': {'asset': 'resources/diagrams/releases.svg',
                          'alt': 'Chronologie de versions et distinction entre développement et '
                                 'livraison',
                          'state': 'to_review',
@@ -528,7 +528,7 @@ Dans Lab Composer : un script peut installer, un service peut recevoir HL7, une 
 """,
              'minutes': 3,
              'type': 'content',
-             'diagram': {'asset': 'resources/diagrams/slide-23-app-types.svg',
+             'diagram': {'asset': 'resources/diagrams/app-types.svg',
                          'alt': 'Comparaison des scripts, services en continu et applications '
                                 'web',
                          'state': 'to_review',
@@ -554,7 +554,7 @@ La limite est qu'un script ne constitue pas toujours une interface métier conti
 """,
              'minutes': 3,
              'type': 'content',
-             'diagram': {'asset': 'resources/diagrams/slide-24-script-steps.svg',
+             'diagram': {'asset': 'resources/diagrams/script-steps.svg',
                          'alt': 'Étapes de sauvegarde, configuration et contrôle d’un script',
                          'state': 'to_review',
                          'prompt': """\
@@ -578,7 +578,7 @@ Une évolution peut donc concerner un producteur, un service intermédiaire et p
 """,
              'minutes': 4,
              'type': 'content',
-             'diagram': {'asset': 'resources/diagrams/slide-25-middleware.svg',
+             'diagram': {'asset': 'resources/diagrams/middleware.svg',
                          'alt': 'Service middleware reliant un instrument ASTM à Lab Composer',
                          'state': 'to_review',
                          'prompt': """\
@@ -603,7 +603,7 @@ Les interfaces peuvent être différentes tout en partageant la même logique se
 """,
              'minutes': 5,
              'type': 'content',
-             'diagram': {'asset': 'resources/diagrams/slide-26-web-roles.svg',
+             'diagram': {'asset': 'resources/diagrams/web-roles.svg',
                          'alt': 'Lab Composer et IFT utilisent des services métier partagés',
                          'state': 'to_review',
                          'prompt': """\
@@ -628,7 +628,7 @@ Exemple : empêcher la création d'un ordre incomplet ou non autorisé.
 """,
              'minutes': 4,
              'type': 'content',
-             'diagram': {'asset': 'resources/diagrams/slide-27-client-server.svg',
+             'diagram': {'asset': 'resources/diagrams/client-server.svg',
                          'alt': 'Requête du client et réponse du serveur applicatif',
                          'state': 'to_review',
                          'prompt': """\
@@ -653,7 +653,7 @@ Cette vue doit devenir un réflexe lors de l'analyse d'une User Story.
 """,
              'minutes': 5,
              'type': 'content',
-             'diagram': {'asset': 'resources/diagrams/slide-28-architecture.svg',
+             'diagram': {'asset': 'resources/diagrams/architecture.svg',
                          'alt': 'Couches Angular, ASP.NET Core et MariaDB, avec intégrations '
                                 'métier',
                          'state': 'to_review',
@@ -709,7 +709,7 @@ Les transactions permettent de valider ensemble plusieurs écritures liées.
 """,
              'minutes': 4,
              'type': 'content',
-             'diagram': {'asset': 'resources/diagrams/slide-31-relational-db.svg',
+             'diagram': {'asset': 'resources/diagrams/relational-db.svg',
                          'alt': 'Tables reliées et transactions garantissant les données',
                          'state': 'to_review',
                          'prompt': """\
@@ -740,7 +740,7 @@ Chaque flèche peut échouer. Il faut donc prévoir les cas techniques et métie
 """,
              'minutes': 5,
              'type': 'content',
-             'diagram': {'asset': 'resources/diagrams/slide-32-request-cycle.svg',
+             'diagram': {'asset': 'resources/diagrams/request-cycle.svg',
                          'alt': 'Cycle entre utilisateur, Angular, API et base de données',
                          'state': 'to_review',
                          'prompt': """\
@@ -770,7 +770,7 @@ Si une étape échoue, l'utilisateur doit recevoir un message utile sans ordre p
 """,
              'minutes': 5,
              'type': 'content',
-             'diagram': {'asset': 'resources/diagrams/slide-33-order-creation.svg',
+             'diagram': {'asset': 'resources/diagrams/order-creation.svg',
                          'alt': 'Étapes de création d’un ordre entre saisie et confirmation',
                          'state': 'to_review',
                          'prompt': """\
@@ -796,7 +796,7 @@ Pour un laboratoire, cela permet de retrouver les ordres après redémarrage du 
 """,
              'minutes': 4,
              'type': 'content',
-             'diagram': {'asset': 'resources/diagrams/slide-34-storage.svg',
+             'diagram': {'asset': 'resources/diagrams/storage.svg',
                          'alt': 'Mémoire temporaire, disque, base structurée et sauvegarde',
                          'state': 'to_review',
                          'prompt': """\
@@ -821,7 +821,7 @@ Cette structure facilite les recherches : tous les examens d'un ordre ou tous le
 """,
              'minutes': 5,
              'type': 'content',
-             'diagram': {'asset': 'resources/diagrams/slide-35-data-model.svg',
+             'diagram': {'asset': 'resources/diagrams/data-model.svg',
                          'alt': 'Relations Patient, Ordre et Examen par leurs identifiants',
                          'state': 'to_review',
                          'prompt': """\
@@ -846,7 +846,7 @@ Une User Story peut être simple à l'écran mais modifier plusieurs opérations
 """,
              'minutes': 4,
              'type': 'content',
-             'diagram': {'asset': 'resources/diagrams/slide-36-crud.svg',
+             'diagram': {'asset': 'resources/diagrams/crud.svg',
                          'alt': 'Opérations Create, Read, Update et Delete sur une donnée',
                          'state': 'to_review',
                          'prompt': """\
@@ -873,7 +873,7 @@ Exemple : un ordre et ses examens sont enregistrés ensemble.
 """,
              'minutes': 5,
              'type': 'content',
-             'diagram': {'asset': 'resources/diagrams/slide-37-acid.svg',
+             'diagram': {'asset': 'resources/diagrams/acid.svg',
                          'alt': 'Quatre propriétés ACID d’une transaction fiable',
                          'state': 'to_review',
                          'prompt': """\
@@ -898,7 +898,7 @@ Pour un PO, il n'est pas nécessaire d'écrire SQL. Il faut comprendre qu'une re
 """,
              'minutes': 4,
              'type': 'content',
-             'diagram': {'asset': 'resources/diagrams/slide-38-sql-query.svg',
+             'diagram': {'asset': 'resources/diagrams/sql-query.svg',
                          'alt': 'Étapes SELECT, FROM, WHERE et JOIN pour lire les données',
                          'state': 'to_review',
                          'prompt': """\
@@ -942,7 +942,7 @@ Le coût augmente avec la complexité des données.
 """,
              'minutes': 4,
              'type': 'content',
-             'diagram': {'asset': 'resources/diagrams/slide-40-field-impact.svg',
+             'diagram': {'asset': 'resources/diagrams/field-impact.svg',
                          'alt': 'Propagation d’un nouveau champ à travers interface, API et base',
                          'state': 'to_review',
                          'prompt': """\
@@ -970,7 +970,7 @@ Le nombre de cas doit être estimé avec l'équipe.
 """,
              'minutes': 5,
              'type': 'content',
-             'diagram': {'asset': 'resources/diagrams/slide-41-workflow-impact.svg',
+             'diagram': {'asset': 'resources/diagrams/workflow-impact.svg',
                          'alt': 'Impacts d’un workflow sur le front, back, base, tests et '
                                 'documentation',
                          'state': 'to_review',
@@ -1003,7 +1003,7 @@ La complexité vient des contrats entre les systèmes.
 """,
              'minutes': 6,
              'type': 'content',
-             'diagram': {'asset': 'resources/diagrams/slide-42-middleware-integration.svg',
+             'diagram': {'asset': 'resources/diagrams/middleware-integration.svg',
                          'alt': 'Échanges du middleware avec Lab Composer, IFT et instruments',
                          'state': 'to_review',
                          'prompt': """\
@@ -1034,7 +1034,7 @@ Le produit délivre la fonctionnalité au biologiste.
 """,
              'minutes': 3,
              'type': 'content',
-             'diagram': {'asset': 'resources/diagrams/slide-43-synthesis.svg',
+             'diagram': {'asset': 'resources/diagrams/synthesis.svg',
                          'alt': 'Synthèse allant des composants machine au produit Lab Composer',
                          'state': 'to_review',
                          'prompt': """\
