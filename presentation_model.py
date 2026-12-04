@@ -37,7 +37,6 @@ Exemple : 'Ajouter Priorité clinique à la demande' peut être décrit comme un
             {'type': 'section_divider', 'title': 'Comment fonctionne un ordinateur ?'},
             {
              'title': "Une histoire simplifiée de l'informatique",
-             'message': 'Des machines pour calculer aux applications métier connectées',
              'points': ['1936 :Machine de Turing',
                         '1940-50 :Premiers ordinateurs',
                         '1969 : Internet',
@@ -47,7 +46,6 @@ Turing propose un modèle théorique : une machine peut suivre des instructions 
 Les premiers ordinateurs rendent possible l'exécution mécanique de ces instructions.
 Internet permet aux machines de communiquer.
 Les applications web rendent ces capacités utilisables depuis un navigateur ou une interface utilisateur.
-Faire le lien avec Lab Composer : l'application ne remplace pas le laboratoire ; elle automatise les calculs, validations, échanges et enregistrements.
 """,
              'minutes': 5,
              'diagram': {'asset': 'resources/diagrams/history-timeline.svg',
@@ -71,18 +69,15 @@ Libellés du schéma : 'QUATRE REPÈRES DE L'HISTOIRE INFORMATIQUE' ; '1936' ; '
                         'SORTIE : Ordre confirmé'],
              'speaker_notes': """\
 Le schéma simplifie volontairement. Une machine de Turing sait lire une instruction, agir selon son état, écrire ou modifier une donnée, puis passer à l'instruction suivante.
-Dans Lab Composer, les 'instructions' permettent de lire les informations saisies, vérifier le patient, ajouter les examens, enregistrer l'ordre et afficher la confirmation.
-Le concept important pour un PO : aucune interface ne produit seule le résultat ; elle déclenche des instructions exécutées par des composants logiciels.
 """,
              'minutes': 4,
              'diagram': {'asset': 'resources/diagrams/turing-machine.svg',
                          'alt': 'Entrées, machine exécutant le programme et sortie confirmée',
-                         'state': 'to_review',
+                         'state': 'to_update',
                          'prompt': """\
-Diapositive : 'Le modèle simplifié : une Machine de Turing'.
-Intention : Entrées, machine exécutant le programme et sortie confirmée.
-Contexte : ENTRÉES : Ordre + examens; MACHINE : Lire • Décider • Calculer • Écrire; SORTIE : Ordre confirmé.
-Libellés du schéma : 'UNE MACHINE LIT, AGIT ET PRODUIT' ; 'ENTRÉE' ; 'Ordre +' ; 'examens' ; 'PROGRAMME' ; 'Lire' ; 'Décider · Écrire' ; 'instruction suivante' ; 'SORTIE' ; 'Ordre' ; 'confirmé' ; 'Le résultat dépend des instructions exécutées.'.
+Intention : Entrées, machine exécutant le programme en boucle et sortie.
+Contexte : ENTRÉESs; MACHINE : boucle sur Lire • Décider • Calculer • Écrire; SORTIES.
+Libellés du schéma : 'UNE MACHINE LIT, AGIT ET PRODUIT' ; 'ENTRÉE' ; 'PROGRAMME' ; 'Lire' ; 'Décider · Écrire' ; 'instruction suivante' ; 'SORTIE' ; 'Le résultat dépend des instructions exécutées.'.
 """,
                          }},
             {
@@ -100,12 +95,10 @@ Pour Lab Composer installé en interne : l'application peut s'exécuter sur des 
              'minutes': 5,
              'diagram': {'asset': 'resources/diagrams/computer.svg',
                          'alt': 'Rôles du processeur, de la mémoire, du disque et du réseau',
-                         'state': 'to_review',
+                         'state': 'to_update',
                          'prompt': """\
-Diapositive : 'Les quatre composants essentiels'.
-Intention : Rôles du processeur, de la mémoire, du disque et du réseau.
 Contexte : CPU : Exécute les instructions; RAM : Mémoire temporaire rapide; DISQUE : Données persistantes; RÉSEAU : Échange entre machines.
-Libellés du schéma : 'QUATRE RÔLES COMPLÉMENTAIRES' ; 'CPU' ; 'Calcule' ; 'exécute les instructions' ; 'RAM' ; 'Travaille' ; 'mémoire temporaire' ; 'SSD' ; 'Conserve' ; 'données persistantes' ; 'NET' ; 'Échange' ; 'liaison entre machines'.
+le CPU est central accède aux autre composant, le réseaux permettatn de communiquer avec d'autre ordinateur
 """,
                          }},
             {
