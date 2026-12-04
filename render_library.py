@@ -36,36 +36,130 @@ def _set_notes(slide, text):
 
 
 def _validate_model(model):
-    required = {"title", "subtitle", "cover_lines", "toc", "slides", "section_dividers"}
+    required = {"title", "subtitle", "cover_lines", "slides"}
     missing = required.difference(model)
     if missing:
         raise ValueError(f"Presentation model is missing fields: {', '.join(sorted(missing))}")
-    if len(model["toc"]) > 6:
-        raise ValueError("The Ascentry table-of-contents layout supports up to six entries.")
-    numbers = [slide["number"] for slide in model["slides"]]
-    if numbers != list(range(1, len(numbers) + 1)):
-        raise ValueError("Slide numbers must be sequential and start at 1.")
+
+    content_numbers = []
+    section_count = 0
     for slide in model["slides"]:
+        slide_type = slide.get("type")
+        if slide_type == "section_divider":
+            if not slide.get("title"):
+                raise ValueError("Section divider slides need a title.")
+            section_count += 1
+            continue
+        if slide_type not in {"cover", "content"}:
+            raise ValueError(f"Unknown slide type: {slide_type}")
+        content_numbers.append(slide.get("number"))
         for field in ("title", "message", "points", "speaker_notes", "minutes"):
             if field not in slide:
-                raise ValueError(f"Slide {slide['number']} is missing field: {field}")
+                raise ValueError(f"Slide {slide.get('number')} is missing field: {field}")
         if any("label" not in point or "detail" not in point for point in slide["points"]):
             raise ValueError(f"Slide {slide['number']} contains a malformed content point.")
-    slide_numbers = set(numbers)
-    for slide_number, diagram in model.get("diagrams", {}).items():
-        if slide_number not in slide_numbers:
-            raise ValueError(f"Diagram references unknown slide: {slide_number}")
+        diagram = slide.get("diagram")
+        if diagram is None:
+            continue
         if not isinstance(diagram, dict):
-            raise ValueError(f"Slide {slide_number} diagram reference must be an object.")
+            raise ValueError(f"Slide {slide['number']} diagram reference must be an object.")
         if not diagram.get("asset") or not diagram.get("alt"):
-            raise ValueError(f"Slide {slide_number} has an incomplete diagram reference.")
+            raise ValueError(f"Slide {slide['number']} has an incomplete diagram reference.")
         asset_path = (ROOT / diagram["asset"]).resolve()
         try:
             asset_path.relative_to(ROOT)
         except ValueError as exc:
-            raise ValueError(f"Slide {slide_number} diagram must be inside the repository.") from exc
+            raise ValueError(f"Slide {slide['number']} diagram must be inside the repository.") from exc
         if not asset_path.is_file():
-            raise FileNotFoundError(f"Slide {slide_number} diagram not found: {asset_path}")
+            raise FileNotFoundError(f"Slide {slide['number']} diagram not found: {asset_path}")
+
+    if not content_numbers or content_numbers[0] != 1 or model["slides"][0].get("type") != "cover":
+        raise ValueError("The first slide must be the cover with slide number 1.")
+    if any(slide.get("type") == "cover" for slide in model["slides"][1:]):
+        raise ValueError("Only the first content slide may use the cover type.")
+    if content_numbers != list(range(1, len(content_numbers) + 1)):
+        raise ValueError("Content slide numbers must be sequential and start at 1.")
+    if not section_count or section_count > 9:
+        raise ValueError("The Ascentry table-of-contents layout supports one to nine sections.")
+
+
+def _numbered_sections(model):
+    return [
+        {"title": slide["title"], "section_number": f"{number:02d}"}
+        for number, slide in enumerate(
+            (slide for slide in model["slides"] if slide.get("type") == "section_divider"),
+            start=1,
+        )
+    ]
+
+
+def _set_shape_geometry(shape, left, top, width, height):
+    shape.left = left
+    shape.top = top
+    shape.width = width
+    shape.height = height
+
+
+def _style_toc_entry(shape, text, font_size, number=False):
+    shape.text = text
+    text_frame = shape.text_frame
+    text_frame.vertical_anchor = MSO_ANCHOR.MIDDLE
+    text_frame.margin_left = 0
+    text_frame.margin_right = 0
+    text_frame.margin_top = 0
+    text_frame.margin_bottom = 0
+    paragraph = text_frame.paragraphs[0]
+    paragraph.alignment = PP_ALIGN.LEFT
+    for run in paragraph.runs:
+        run.font.name = "Parabolica Text Regular"
+        run.font.size = font_size
+        run.font.bold = number
+        run.font.color.rgb = RGBColor(170, 230, 120) if number else RGBColor(255, 255, 255)
+
+
+def _add_toc_slide(presentation, toc_layout, sections, notes):
+    toc = presentation.slides.add_slide(toc_layout)
+    if len(sections) <= 6:
+        for index, section in enumerate(sections):
+            _set_placeholder(toc, 10 + index, section["section_number"])
+            _set_placeholder(toc, 16 + index, section["title"])
+    else:
+        number_layout = next(
+            shape for shape in toc_layout.shapes
+            if shape.is_placeholder and shape.placeholder_format.idx == 10
+        )
+        title_layout = next(
+            shape for shape in toc_layout.shapes
+            if shape.is_placeholder and shape.placeholder_format.idx == 16
+        )
+        row_top = Inches(2.4)
+        row_step = Inches(0.42)
+        row_height = Inches(0.38)
+        font_size = Pt(18)
+        for index, section in enumerate(sections):
+            top = row_top + index * row_step
+            if index < 6:
+                number_shape = toc.placeholders[10 + index]
+                title_shape = toc.placeholders[16 + index]
+                _set_shape_geometry(
+                    number_shape, number_layout.left, top, number_layout.width, row_height
+                )
+                _set_shape_geometry(
+                    title_shape, title_layout.left, top, title_layout.width, row_height
+                )
+            else:
+                number_shape = toc.shapes.add_textbox(
+                    number_layout.left, top, number_layout.width, row_height
+                )
+                title_shape = toc.shapes.add_textbox(
+                    title_layout.left, top, title_layout.width, row_height
+                )
+                number_shape.name = f"TOC section number {index + 1:02}"
+                title_shape.name = f"TOC section title {index + 1:02}"
+            _style_toc_entry(number_shape, section["section_number"], font_size, number=True)
+            _style_toc_entry(title_shape, section["title"], font_size)
+    _set_notes(toc, notes)
+    return toc
 
 
 def _content_bullets(slide_model):
@@ -435,9 +529,10 @@ def _add_takeaway(slide, message):
     _add_click_appear(slide, box)
 
 
-def _add_content_slide(presentation, layouts, slide_model, diagrams):
+def _add_content_slide(presentation, layouts, slide_model):
     bullets = _content_bullets(slide_model)
-    has_diagram = slide_model["number"] in diagrams
+    diagram = slide_model.get("diagram")
+    has_diagram = diagram is not None
     has_message = bool(str(slide_model["message"] or "").strip())
     if has_diagram or len(bullets) + has_message <= 4:
         layout_name = "content2"
@@ -453,7 +548,7 @@ def _add_content_slide(presentation, layouts, slide_model, diagrams):
             for run in paragraph.runs:
                 run.font.size = Pt(15)
     if has_diagram:
-        _add_svg_diagram(slide, diagrams[slide_model["number"]], slide_model["number"])
+        _add_svg_diagram(slide, diagram, slide_model["number"])
     _add_takeaway(slide, slide_model["message"])
 
     duration = slide_model["minutes"]
@@ -481,32 +576,34 @@ def render_presentation(model, template_path=DEFAULT_TEMPLATE, output_path=DEFAU
         name: _layout_by_name(presentation, name)
         for name in ("title", "toc", "part title", "content1", "content2")
     }
-    diagrams = model.get("diagrams", {})
+    sections = _numbered_sections(model)
 
     cover = presentation.slides[0]
+    cover_model = model["slides"][0]
     _set_placeholder(cover, 10, model["title"])
     _set_placeholder(cover, 11, model["subtitle"])
     _set_placeholder(cover, 12, model.get("date", ""))
     _set_placeholder(cover, 13, "\n".join(model["cover_lines"]))
-    _add_takeaway(cover, model["slides"][0]["message"])
-    _set_notes(cover, model["slides"][0]["speaker_notes"])
+    _add_takeaway(cover, cover_model["message"])
+    _set_notes(cover, cover_model["speaker_notes"])
 
-    toc = presentation.slides.add_slide(layouts["toc"])
-    for index, title in enumerate(model["toc"]):
-        _set_placeholder(toc, 10 + index, f"{index + 1:02}")
-        _set_placeholder(toc, 16 + index, title)
-    _set_notes(toc, model.get("toc_speaker_notes", "Table des matières de la formation."))
+    _add_toc_slide(
+        presentation,
+        layouts["toc"],
+        sections,
+        model.get("toc_speaker_notes", "Table des matières de la formation."),
+    )
 
-    section_dividers = model["section_dividers"]
+    section_index = 0
     for slide_model in model["slides"][1:]:
-        slide_number = slide_model["number"]
-        section = section_dividers.get(slide_number)
-        if section:
+        if slide_model["type"] == "section_divider":
+            section_index += 1
             divider = presentation.slides.add_slide(layouts["part title"])
-            _set_placeholder(divider, 10, section["title"])
-            _set_placeholder(divider, 11, section["number"])
-            _set_notes(divider, f"Transition vers la partie : {section['title']}.")
-        _add_content_slide(presentation, layouts, slide_model, diagrams)
+            _set_placeholder(divider, 10, slide_model["title"])
+            _set_placeholder(divider, 11, f"{section_index:02d}")
+            _set_notes(divider, f"Transition vers la partie : {slide_model['title']}.")
+        else:
+            _add_content_slide(presentation, layouts, slide_model)
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     presentation.save(str(output_path))
