@@ -85,6 +85,24 @@ def _validate_model(model):
                 raise ValueError(
                     f"Slide {content_number} contains a malformed content point."
                 )
+        pictures = slide.get("pictures", [])
+        if not isinstance(pictures, list) or any(
+            not isinstance(picture, str) or not picture.strip()
+            for picture in pictures
+        ):
+            raise ValueError(f"Slide {content_number} pictures must be a list of paths.")
+        for picture in pictures:
+            picture_path = (ROOT / picture).resolve()
+            try:
+                picture_path.relative_to(ROOT)
+            except ValueError as exc:
+                raise ValueError(
+                    f"Slide {content_number} pictures must be inside the repository."
+                ) from exc
+            if not picture_path.is_file():
+                raise FileNotFoundError(
+                    f"Slide {content_number} picture not found: {picture_path}"
+                )
         diagram = slide.get("diagram")
         if diagram is None:
             continue
@@ -253,6 +271,7 @@ def _add_svg_diagram(slide, diagram, slide_number):
     yfrm = lambda value: int(value * scale_y)
     drawing_ns = "{http://www.w3.org/2000/svg}"
     supported = {"rect", "circle", "line", "text"}
+    shapes = []
 
     for index, element in enumerate(svg_root):
         tag = element.tag.removeprefix(drawing_ns)
@@ -381,10 +400,46 @@ def _add_svg_diagram(slide, diagram, slide_number):
         shape.name = f"Schéma {slide_number} · {tag} {index + 1}"
         if index == 0:
             shape._element.nvSpPr.cNvPr.set("descr", diagram["alt"])
+        shapes.append(shape)
+    return shapes
+
+
+def _add_picture(slide, asset, slide_number, picture_number):
+    target_x, target_y = _cm(17.43), _cm(4.318)
+    target_width = _cm(15.875)
+    target_height = int(target_width * 420 / 640)
+
+    background = slide.shapes.add_shape(
+        MSO_SHAPE.RECTANGLE, target_x, target_y, target_width, target_height
+    )
+    background.fill.solid()
+    background.fill.fore_color.rgb = RGBColor(255, 255, 255)
+    background.line.fill.background()
+    background.name = f"Diaporama {slide_number} · fond {picture_number}"
+
+    picture = slide.shapes.add_picture(
+        str(ROOT / asset), target_x, target_y, width=target_width
+    )
+    aspect_ratio = picture.width / picture.height
+    if picture.height > target_height:
+        picture.height = target_height
+        picture.width = int(target_height * aspect_ratio)
+    picture.left = target_x + int((target_width - picture.width) / 2)
+    picture.top = target_y + int((target_height - picture.height) / 2)
+    picture.name = f"Diaporama {slide_number} · image {picture_number}"
+    return [background, picture]
 
 
 def _add_click_appear(slide, shape):
-    """Add PowerPoint's appear entrance effect, triggered by the next click."""
+    _add_click_appear_steps(slide, [[shape]])
+
+
+def _add_click_appear_steps(slide, shape_groups):
+    """Reveal each group together, advancing to the next group on each click."""
+    shape_groups = [group for group in shape_groups if group]
+    if not shape_groups:
+        return
+
     timing = OxmlElement("p:timing")
     time_node_list = OxmlElement("p:tnLst")
     timing.append(time_node_list)
@@ -413,82 +468,91 @@ def _add_click_appear(slide, shape):
     main_children = OxmlElement("p:childTnLst")
     main_sequence.append(main_children)
 
-    effect_group = OxmlElement("p:par")
-    main_children.append(effect_group)
-    effect_timing = OxmlElement("p:cTn")
-    effect_timing.set("id", "3")
-    effect_timing.set("fill", "hold")
-    effect_group.append(effect_timing)
-    start_conditions = OxmlElement("p:stCondLst")
-    effect_timing.append(start_conditions)
-    start_condition = OxmlElement("p:cond")
-    start_condition.set("delay", "indefinite")
-    start_conditions.append(start_condition)
-    effect_children = OxmlElement("p:childTnLst")
-    effect_timing.append(effect_children)
+    animation_id = 3
+    animated_shapes = []
+    for shapes in shape_groups:
+        effect_group = OxmlElement("p:par")
+        main_children.append(effect_group)
+        effect_timing = OxmlElement("p:cTn")
+        effect_timing.set("id", str(animation_id))
+        animation_id += 1
+        effect_timing.set("fill", "hold")
+        effect_group.append(effect_timing)
+        start_conditions = OxmlElement("p:stCondLst")
+        effect_timing.append(start_conditions)
+        start_condition = OxmlElement("p:cond")
+        start_condition.set("delay", "indefinite")
+        start_conditions.append(start_condition)
+        effect_children = OxmlElement("p:childTnLst")
+        effect_timing.append(effect_children)
 
-    click_group = OxmlElement("p:par")
-    effect_children.append(click_group)
-    click_timing = OxmlElement("p:cTn")
-    click_timing.set("id", "4")
-    click_timing.set("fill", "hold")
-    click_group.append(click_timing)
-    click_conditions = OxmlElement("p:stCondLst")
-    click_timing.append(click_conditions)
-    click_condition = OxmlElement("p:cond")
-    click_condition.set("delay", "0")
-    click_conditions.append(click_condition)
-    click_children = OxmlElement("p:childTnLst")
-    click_timing.append(click_children)
+        click_group = OxmlElement("p:par")
+        effect_children.append(click_group)
+        click_timing = OxmlElement("p:cTn")
+        click_timing.set("id", str(animation_id))
+        animation_id += 1
+        click_timing.set("fill", "hold")
+        click_group.append(click_timing)
+        click_conditions = OxmlElement("p:stCondLst")
+        click_timing.append(click_conditions)
+        click_condition = OxmlElement("p:cond")
+        click_condition.set("delay", "0")
+        click_conditions.append(click_condition)
+        click_children = OxmlElement("p:childTnLst")
+        click_timing.append(click_children)
 
-    click_effect = OxmlElement("p:par")
-    click_children.append(click_effect)
-    preset_timing = OxmlElement("p:cTn")
-    preset_timing.set("id", "5")
-    preset_timing.set("presetID", "1")
-    preset_timing.set("presetClass", "entr")
-    preset_timing.set("presetSubtype", "0")
-    preset_timing.set("fill", "hold")
-    preset_timing.set("grpId", "0")
-    preset_timing.set("nodeType", "clickEffect")
-    click_effect.append(preset_timing)
-    preset_conditions = OxmlElement("p:stCondLst")
-    preset_timing.append(preset_conditions)
-    preset_condition = OxmlElement("p:cond")
-    preset_condition.set("delay", "0")
-    preset_conditions.append(preset_condition)
-    preset_children = OxmlElement("p:childTnLst")
-    preset_timing.append(preset_children)
+        click_effect = OxmlElement("p:par")
+        click_children.append(click_effect)
+        preset_timing = OxmlElement("p:cTn")
+        preset_timing.set("id", str(animation_id))
+        animation_id += 1
+        preset_timing.set("presetID", "1")
+        preset_timing.set("presetClass", "entr")
+        preset_timing.set("presetSubtype", "0")
+        preset_timing.set("fill", "hold")
+        preset_timing.set("grpId", "0")
+        preset_timing.set("nodeType", "clickEffect")
+        click_effect.append(preset_timing)
+        preset_conditions = OxmlElement("p:stCondLst")
+        preset_timing.append(preset_conditions)
+        preset_condition = OxmlElement("p:cond")
+        preset_condition.set("delay", "0")
+        preset_conditions.append(preset_condition)
+        preset_children = OxmlElement("p:childTnLst")
+        preset_timing.append(preset_children)
 
-    set_visibility = OxmlElement("p:set")
-    preset_children.append(set_visibility)
-    set_behavior = OxmlElement("p:cBhvr")
-    set_visibility.append(set_behavior)
-    set_timing = OxmlElement("p:cTn")
-    set_timing.set("id", "6")
-    set_timing.set("dur", "1")
-    set_timing.set("fill", "hold")
-    set_conditions = OxmlElement("p:stCondLst")
-    set_timing.append(set_conditions)
-    set_condition = OxmlElement("p:cond")
-    set_condition.set("delay", "0")
-    set_conditions.append(set_condition)
-    set_behavior.append(set_timing)
-    set_target = OxmlElement("p:tgtEl")
-    set_behavior.append(set_target)
-    set_shape = OxmlElement("p:spTgt")
-    set_shape.set("spid", str(shape.shape_id))
-    set_target.append(set_shape)
-    set_attributes = OxmlElement("p:attrNameLst")
-    set_behavior.append(set_attributes)
-    visibility_attribute = OxmlElement("p:attrName")
-    visibility_attribute.text = "style.visibility"
-    set_attributes.append(visibility_attribute)
-    visible_value = OxmlElement("p:to")
-    set_visibility.append(visible_value)
-    visible_string = OxmlElement("p:strVal")
-    visible_string.set("val", "visible")
-    visible_value.append(visible_string)
+        for shape in shapes:
+            set_visibility = OxmlElement("p:set")
+            preset_children.append(set_visibility)
+            set_behavior = OxmlElement("p:cBhvr")
+            set_visibility.append(set_behavior)
+            set_timing = OxmlElement("p:cTn")
+            set_timing.set("id", str(animation_id))
+            animation_id += 1
+            set_timing.set("dur", "1")
+            set_timing.set("fill", "hold")
+            set_conditions = OxmlElement("p:stCondLst")
+            set_timing.append(set_conditions)
+            set_condition = OxmlElement("p:cond")
+            set_condition.set("delay", "0")
+            set_conditions.append(set_condition)
+            set_behavior.append(set_timing)
+            set_target = OxmlElement("p:tgtEl")
+            set_behavior.append(set_target)
+            set_shape = OxmlElement("p:spTgt")
+            set_shape.set("spid", str(shape.shape_id))
+            set_target.append(set_shape)
+            set_attributes = OxmlElement("p:attrNameLst")
+            set_behavior.append(set_attributes)
+            visibility_attribute = OxmlElement("p:attrName")
+            visibility_attribute.text = "style.visibility"
+            set_attributes.append(visibility_attribute)
+            visible_value = OxmlElement("p:to")
+            set_visibility.append(visible_value)
+            visible_string = OxmlElement("p:strVal")
+            visible_string.set("val", "visible")
+            visible_value.append(visible_string)
+            animated_shapes.append(shape)
 
     previous_conditions = OxmlElement("p:prevCondLst")
     sequence.append(previous_conditions)
@@ -515,7 +579,7 @@ def _add_click_appear(slide, shape):
     pause = OxmlElement("p:par")
     root_children.append(pause)
     pause_timing = OxmlElement("p:cTn")
-    pause_timing.set("id", "7")
+    pause_timing.set("id", str(animation_id))
     pause_timing.set("dur", "indefinite")
     pause_timing.set("fill", "hold")
     pause.append(pause_timing)
@@ -526,11 +590,12 @@ def _add_click_appear(slide, shape):
     pause_conditions.append(pause_condition)
 
     build_list = OxmlElement("p:bldLst")
-    build_paragraph = OxmlElement("p:bldP")
-    build_paragraph.set("spid", str(shape.shape_id))
-    build_paragraph.set("grpId", "0")
-    build_paragraph.set("animBg", "1")
-    build_list.append(build_paragraph)
+    for shape in animated_shapes:
+        build_paragraph = OxmlElement("p:bldP")
+        build_paragraph.set("spid", str(shape.shape_id))
+        build_paragraph.set("grpId", "0")
+        build_paragraph.set("animBg", "1")
+        build_list.append(build_paragraph)
     timing.append(build_list)
 
     slide_xml = slide._element
@@ -578,19 +643,20 @@ def _add_takeaway(slide, message):
     content.text = message
     content.font.color.rgb = RGBColor(255, 255, 255)
     content.font.size = Pt(14)
-
-    _add_click_appear(slide, box)
+    return box
 
 
 def _add_content_slide(presentation, layouts, slide_model, slide_number):
     bullets = _content_bullets(slide_model)
     body_text = slide_model.get("content", "\n".join(bullets))
     diagram = slide_model.get("diagram")
+    pictures = slide_model.get("pictures", [])
     has_diagram = diagram is not None
+    has_visuals = has_diagram or bool(pictures)
     has_message = False
     if "message" in slide_model:
         has_message = bool(str(slide_model["message"] or "").strip())
-    if has_diagram or len(body_text.splitlines()) + has_message <= 4:
+    if has_visuals or len(body_text.splitlines()) + has_message <= 4:
         layout_name = "content2"
     else:
         layout_name = "content1"
@@ -599,14 +665,27 @@ def _add_content_slide(presentation, layouts, slide_model, slide_number):
     body = _set_placeholder(slide, 12, body_text)
     for paragraph in body.text_frame.paragraphs:
         paragraph.level = 0
-        paragraph.space_after = Pt(5 if has_diagram else 0)
-        if has_diagram:
+        paragraph.space_after = Pt(5 if has_visuals else 0)
+        if has_visuals:
             for run in paragraph.runs:
                 run.font.size = Pt(15)
+
+    visual_steps = []
     if has_diagram:
-        _add_svg_diagram(slide, diagram, slide_number)
+        diagram_shapes = _add_svg_diagram(slide, diagram, slide_number)
+        if pictures:
+            visual_steps.append(diagram_shapes)
+    for picture_number, picture in enumerate(pictures, start=1):
+        visual_steps.append(_add_picture(slide, picture, slide_number, picture_number))
+
     if has_message:
-        _add_takeaway(slide, slide_model["message"])
+        takeaway = _add_takeaway(slide, slide_model["message"])
+        if visual_steps:
+            visual_steps.append([takeaway])
+        elif takeaway:
+            _add_click_appear(slide, takeaway)
+    if visual_steps:
+        _add_click_appear_steps(slide, visual_steps)
 
     duration = slide_model["minutes"]
     minute_label = "minute" if duration == 1 else "minutes"
