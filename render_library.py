@@ -4,6 +4,12 @@ import argparse
 from pathlib import Path
 
 from pptx import Presentation
+from pptx.dml.color import RGBColor
+from pptx.enum.shapes import MSO_SHAPE
+from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+from pptx.oxml.ns import qn
+from pptx.oxml.xmlchemy import OxmlElement
+from pptx.util import Inches, Pt
 
 
 ROOT = Path(__file__).resolve().parent
@@ -46,7 +52,7 @@ def _validate_model(model):
 
 
 def _content_bullets(slide_model):
-    bullets = [f"À retenir : {slide_model['message']}"]
+    bullets = []
     for point in slide_model["points"]:
         label = str(point["label"]).strip()
         detail = str(point["detail"]).strip()
@@ -59,14 +65,215 @@ def _content_bullets(slide_model):
     return bullets
 
 
+def _add_click_appear(slide, shape):
+    """Add PowerPoint's appear entrance effect, triggered by the next click."""
+    timing = OxmlElement("p:timing")
+    time_node_list = OxmlElement("p:tnLst")
+    timing.append(time_node_list)
+
+    root = OxmlElement("p:par")
+    time_node_list.append(root)
+    root_node = OxmlElement("p:cTn")
+    root_node.set("id", "1")
+    root_node.set("dur", "indefinite")
+    root_node.set("restart", "never")
+    root_node.set("nodeType", "tmRoot")
+    root.append(root_node)
+    root_children = OxmlElement("p:childTnLst")
+    root_node.append(root_children)
+
+    sequence = OxmlElement("p:seq")
+    sequence.set("concurrent", "1")
+    sequence.set("nextAc", "seek")
+    root_children.append(sequence)
+
+    main_sequence = OxmlElement("p:cTn")
+    main_sequence.set("id", "2")
+    main_sequence.set("dur", "indefinite")
+    main_sequence.set("nodeType", "mainSeq")
+    sequence.append(main_sequence)
+    main_children = OxmlElement("p:childTnLst")
+    main_sequence.append(main_children)
+
+    effect_group = OxmlElement("p:par")
+    main_children.append(effect_group)
+    effect_timing = OxmlElement("p:cTn")
+    effect_timing.set("id", "3")
+    effect_timing.set("fill", "hold")
+    effect_group.append(effect_timing)
+    start_conditions = OxmlElement("p:stCondLst")
+    effect_timing.append(start_conditions)
+    start_condition = OxmlElement("p:cond")
+    start_condition.set("delay", "indefinite")
+    start_conditions.append(start_condition)
+    effect_children = OxmlElement("p:childTnLst")
+    effect_timing.append(effect_children)
+
+    click_group = OxmlElement("p:par")
+    effect_children.append(click_group)
+    click_timing = OxmlElement("p:cTn")
+    click_timing.set("id", "4")
+    click_timing.set("fill", "hold")
+    click_group.append(click_timing)
+    click_conditions = OxmlElement("p:stCondLst")
+    click_timing.append(click_conditions)
+    click_condition = OxmlElement("p:cond")
+    click_condition.set("delay", "0")
+    click_conditions.append(click_condition)
+    click_children = OxmlElement("p:childTnLst")
+    click_timing.append(click_children)
+
+    click_effect = OxmlElement("p:par")
+    click_children.append(click_effect)
+    preset_timing = OxmlElement("p:cTn")
+    preset_timing.set("id", "5")
+    preset_timing.set("presetID", "1")
+    preset_timing.set("presetClass", "entr")
+    preset_timing.set("presetSubtype", "0")
+    preset_timing.set("fill", "hold")
+    preset_timing.set("grpId", "0")
+    preset_timing.set("nodeType", "clickEffect")
+    click_effect.append(preset_timing)
+    preset_conditions = OxmlElement("p:stCondLst")
+    preset_timing.append(preset_conditions)
+    preset_condition = OxmlElement("p:cond")
+    preset_condition.set("delay", "0")
+    preset_conditions.append(preset_condition)
+    preset_children = OxmlElement("p:childTnLst")
+    preset_timing.append(preset_children)
+
+    set_visibility = OxmlElement("p:set")
+    preset_children.append(set_visibility)
+    set_behavior = OxmlElement("p:cBhvr")
+    set_visibility.append(set_behavior)
+    set_timing = OxmlElement("p:cTn")
+    set_timing.set("id", "6")
+    set_timing.set("dur", "1")
+    set_timing.set("fill", "hold")
+    set_conditions = OxmlElement("p:stCondLst")
+    set_timing.append(set_conditions)
+    set_condition = OxmlElement("p:cond")
+    set_condition.set("delay", "0")
+    set_conditions.append(set_condition)
+    set_behavior.append(set_timing)
+    set_target = OxmlElement("p:tgtEl")
+    set_behavior.append(set_target)
+    set_shape = OxmlElement("p:spTgt")
+    set_shape.set("spid", str(shape.shape_id))
+    set_target.append(set_shape)
+    set_attributes = OxmlElement("p:attrNameLst")
+    set_behavior.append(set_attributes)
+    visibility_attribute = OxmlElement("p:attrName")
+    visibility_attribute.text = "style.visibility"
+    set_attributes.append(visibility_attribute)
+    visible_value = OxmlElement("p:to")
+    set_visibility.append(visible_value)
+    visible_string = OxmlElement("p:strVal")
+    visible_string.set("val", "visible")
+    visible_value.append(visible_string)
+
+    previous_conditions = OxmlElement("p:prevCondLst")
+    sequence.append(previous_conditions)
+    previous_condition = OxmlElement("p:cond")
+    previous_condition.set("evt", "onPrev")
+    previous_condition.set("delay", "0")
+    previous_conditions.append(previous_condition)
+    previous_target = OxmlElement("p:tgtEl")
+    previous_condition.append(previous_target)
+    previous_slide = OxmlElement("p:sldTgt")
+    previous_target.append(previous_slide)
+
+    next_conditions = OxmlElement("p:nextCondLst")
+    sequence.append(next_conditions)
+    next_condition = OxmlElement("p:cond")
+    next_condition.set("evt", "onNext")
+    next_condition.set("delay", "0")
+    next_conditions.append(next_condition)
+    next_target = OxmlElement("p:tgtEl")
+    next_condition.append(next_target)
+    next_slide = OxmlElement("p:sldTgt")
+    next_target.append(next_slide)
+
+    pause = OxmlElement("p:par")
+    root_children.append(pause)
+    pause_timing = OxmlElement("p:cTn")
+    pause_timing.set("id", "7")
+    pause_timing.set("dur", "indefinite")
+    pause_timing.set("fill", "hold")
+    pause.append(pause_timing)
+    pause_conditions = OxmlElement("p:stCondLst")
+    pause_timing.append(pause_conditions)
+    pause_condition = OxmlElement("p:cond")
+    pause_condition.set("delay", "indefinite")
+    pause_conditions.append(pause_condition)
+
+    build_list = OxmlElement("p:bldLst")
+    build_paragraph = OxmlElement("p:bldP")
+    build_paragraph.set("spid", str(shape.shape_id))
+    build_paragraph.set("grpId", "0")
+    build_paragraph.set("animBg", "1")
+    build_list.append(build_paragraph)
+    timing.append(build_list)
+
+    slide_xml = slide._element
+    extension_list = slide_xml.find(qn("p:extLst"))
+    if extension_list is None:
+        slide_xml.append(timing)
+    else:
+        slide_xml.insert(slide_xml.index(extension_list), timing)
+
+
+def _add_takeaway(slide, message):
+    message = " ".join(str(message or "").split())
+    if not message:
+        return
+
+    box = slide.shapes.add_shape(
+        MSO_SHAPE.ROUNDED_RECTANGLE,
+        Inches(1.8666666667),
+        Inches(6.2),
+        Inches(9.6),
+        Inches(0.62),
+    )
+    box.name = "À retenir"
+    box.fill.solid()
+    box.fill.fore_color.rgb = RGBColor(9, 28, 89)
+    box.line.color.rgb = RGBColor(9, 28, 89)
+
+    text_frame = box.text_frame
+    text_frame.clear()
+    text_frame.vertical_anchor = MSO_ANCHOR.MIDDLE
+    text_frame.margin_left = Inches(0.12)
+    text_frame.margin_right = Inches(0.12)
+    text_frame.margin_top = Inches(0.03)
+    text_frame.margin_bottom = Inches(0.03)
+    paragraph = text_frame.paragraphs[0]
+    paragraph.alignment = PP_ALIGN.CENTER
+
+    heading = paragraph.add_run()
+    heading.text = "À retenir : "
+    heading.font.bold = True
+    heading.font.color.rgb = RGBColor(255, 255, 255)
+    heading.font.size = Pt(14)
+
+    content = paragraph.add_run()
+    content.text = message
+    content.font.color.rgb = RGBColor(255, 255, 255)
+    content.font.size = Pt(14)
+
+    _add_click_appear(slide, box)
+
+
 def _add_content_slide(presentation, layouts, slide_model):
     bullets = _content_bullets(slide_model)
-    layout_name = "content2" if len(bullets) <= 4 else "content1"
+    has_message = bool(str(slide_model["message"] or "").strip())
+    layout_name = "content2" if len(bullets) + has_message <= 4 else "content1"
     slide = presentation.slides.add_slide(layouts[layout_name])
     _set_placeholder(slide, 10, slide_model["title"])
     body = _set_placeholder(slide, 12, "\n".join(bullets))
     for paragraph in body.text_frame.paragraphs:
         paragraph.level = 0
+    _add_takeaway(slide, slide_model["message"])
 
     duration = slide_model["minutes"]
     minute_label = "minute" if duration == 1 else "minutes"
@@ -99,6 +306,7 @@ def render_presentation(model, template_path=DEFAULT_TEMPLATE, output_path=DEFAU
     _set_placeholder(cover, 11, model["subtitle"])
     _set_placeholder(cover, 12, model.get("date", ""))
     _set_placeholder(cover, 13, "\n".join(model["cover_lines"]))
+    _add_takeaway(cover, model["slides"][0]["message"])
     _set_notes(cover, model["slides"][0]["speaker_notes"])
 
     toc = presentation.slides.add_slide(layouts["toc"])
