@@ -159,7 +159,7 @@ Libellés du schéma : 'UNE CONDITION CHOISIT UNE VOIE' ; 'SI' : 'patient existe
                         'résultat : Valider le résulat'],
              'speaker_notes': """\
 Une boucle répète une action pour chaque élément d'une liste.
-Plus la liste contient d'éléments, plus le traitement demande du temps. Le coût peut aussi augmenter si chaque examen déclenche une validation externe ou un appel réseau.
+Plus la liste contient d'éléments, plus le traitement demande du temps. Le coût peut aussi augmenter si chaque analyse déclenche une validation externe ou un appel réseau.
 """,
              'minutes': 4,
              'diagram': {'asset': 'resources/diagrams/loop.svg',
@@ -177,7 +177,7 @@ Libellés du schéma : 'RÉPÉTER LE TRAITEMENT POUR CHAQUE Analyse' ; 'Liste' ;
              'message': 'Une fonction rassemble des instructions réutilisables',
              'points': ['VerifierPatient() : Identité + dossier',
                         'CalculerAge() : Date de naissance',
-                        'CreerAnalyse() : Patient + examens'],
+                        'CreerAnalyse() : Patient + analyses'],
              'speaker_notes': """\
 Une fonction est un bloc d'instructions nommé.
 Elle rend le code plus lisible et évite de répéter les mêmes actions.
@@ -225,11 +225,11 @@ Libellés du schéma : 'INTERFACE SIMPLE, MÉCANISME COMPLEXE' ; 'Appel simple' 
                         'BOUCLE : Répète',
                         'FONCTION : Organise'],
              'speaker_notes': """\
-Reprendre les quatre concepts avec un exemple d'ordre.
+Reprendre les quatre concepts avec un exemple de demande.
 Variables : PatientId, Nom, Priorité.
 Conditions : le patient existe-t-il ?
-Boucles : traiter chaque examen.
-Fonctions : VérifierPatient(), CalculerAge(), CréerOrdre().
+Boucles : traiter chaque analyse.
+Fonctions : VérifierPatient(), CalculerAge(), CréerDemande().
 Ce vocabulaire permet déjà de comprendre une User Story comme une description des données, décisions, répétitions et actions attendues.
 """,
              'minutes': 4,
@@ -285,6 +285,48 @@ Contexte : Navigateur : TypeScript + Angular; Serveur : C# + ASP.NET Core; BDD :
 Libellés du schéma : 'UN LANGAGE PAR ZONE DU PRODUIT' ; 'NAVIGATEUR' ; 'TypeScript · Angular' ; 'SERVEUR' ; 'C# · ASP.NET Core' ; 'BASE DE DONNÉES' ; 'SQL · MariaDB' ; ''.
 """,
                          }},
+            {
+             'title': 'Mêmes concepts, deux syntaxes',
+             'message': 'La logique reste la même ; le langage change la manière de l’écrire',
+             'points': ['VARIABLE : PowerShell $analyses = @(...) · C# string[] analyses = {...}',
+                        'CONDITION : PowerShell if ($patientId) · C# if (!string.IsNullOrWhiteSpace(patientId))',
+                        'BOUCLE : PowerShell foreach ($analyse in $analyses) · C# foreach (var analyse in analyses)',
+                        'FONCTION : PowerShell function Afficher-Analyses · C# void AfficherAnalyses(...)'],
+             'speaker_notes': """\
+Repartir des quatre briques de la diapositive précédente : la variable conserve une donnée, la condition décide, la boucle répète et la fonction organise une action réutilisable.
+En PowerShell, on peut écrire :
+$patientId = "P-1042"
+$analyses = @("NFS", "CRP")
+if ($patientId) {
+    foreach ($analyse in $analyses) {
+        Write-Output "Préparer $analyse pour $patientId"
+    }
+}
+function Afficher-Analyses {
+    param([string[]]$Liste)
+    foreach ($analyse in $Liste) { Write-Output $analyse }
+}
+Afficher-Analyses -Liste $analyses
+
+En C#, les mêmes idées s'écrivent avec des types explicites et des accolades :
+string patientId = "P-1042";
+string[] analyses = { "NFS", "CRP" };
+if (!string.IsNullOrWhiteSpace(patientId))
+{
+    foreach (var analyse in analyses)
+    {
+        Console.WriteLine($"Préparer {analyse} pour {patientId}");
+    }
+}
+void AfficherAnalyses(string[] liste)
+{
+    foreach (var analyse in liste) { Console.WriteLine(analyse); }
+}
+AfficherAnalyses(analyses);
+Ces exemples illustrent la syntaxe, pas une règle métier ni une décision médicale. L'objectif est de reconnaître les mêmes concepts dans le code des équipes, pas d'apprendre à programmer.
+""",
+             'minutes': 3,
+             },
             {
              'title': 'Code → compilation → application',
              'message': 'Le code est transformé avant exécution',
@@ -353,7 +395,7 @@ L'historique permet aux développeurs de comprendre la progression et aux équip
 Diapositive : 'Repository et commits'.
 Intention : Repository et progression du changement à travers trois commits.
 Contexte : Repository : Projet complet; Commit 1 : Ajouter l'écran; Commit 2 : Ajouter l'API; Commit 3 : Enregistrer priorité.
-Libellés du schéma : 'UN REPOSITORY CONTIENT UN HISTORIQUE DE COMMITS' ; 'REPOSITORY' ; 'projet complet' ; 'COMMIT 1' ; 'écran' ; 'd'ordre' ; 'COMMIT 2' ; 'API' ; 'métier' ; '3' ; 'BDD' ; 'Chaque commit décrit une étape vérifiable du changement.'.
+Libellés du schéma : 'UN REPOSITORY CONTIENT UN HISTORIQUE DE COMMITS' ; 'REPOSITORY' ; 'projet complet' ; 'COMMIT 1' ; 'écran' ; 'de demande' ; 'COMMIT 2' ; 'API' ; 'métier' ; '3' ; 'BDD' ; 'Chaque commit décrit une étape vérifiable du changement.'.
 """,
                          }},
             {
@@ -441,7 +483,7 @@ Les logiciels ne se présentent pas tous sous la forme d'une application visible
 Un script exécute une séquence limitée.
 Un service tourne en permanence et écoute ou traite.
 Une application web présente une interface et dialogue avec des services.
-Dans Lab Composer : un script peut installer, un service peut recevoir HL7, une application web permet au biologiste de créer l'ordre.
+Dans Lab Composer : un script peut installer, un service peut recevoir HL7, une application web permet au biologiste de créer la demande.
 """,
              'minutes': 3,
              'diagram': {'asset': 'resources/diagrams/app-types.svg',
@@ -505,12 +547,12 @@ Libellés du schéma : 'UN SERVICE RELIE DES SYSTÈMES EN CONTINU' ; 'INSTRUMENT
             {
              'title': "Les applications Web : l'expérience utilisateur",
              'message': "Lab Composer et l'IFT ont des rôles complémentaires",
-             'points': ["LAB COMPOSER : Saisie de l'ordre",
+             'points': ["LAB COMPOSER : Saisie de la demande",
                         'IFT : Consultation / suivi',
                         'ANGULAR : Interface web',
                         'API : Échanges métier'],
              'speaker_notes': """\
-Lab Composer permet au biologiste de créer l'ordre.
+Lab Composer permet au biologiste de créer la demande.
 L'IFT peut en afficher les données ou suivre le flux.
 Dans une architecture web moderne, Angular affiche l'écran et appelle des API.
 Les interfaces peuvent être différentes tout en partageant la même logique serveur et les mêmes données.
@@ -522,8 +564,8 @@ Les interfaces peuvent être différentes tout en partageant la même logique se
                          'prompt': """\
 Diapositive : 'Les applications Web : l'expérience utilisateur'.
 Intention : Lab Composer et IFT utilisent des services métier partagés.
-Contexte : LAB COMPOSER : Saisie de l'ordre; IFT : Consultation / suivi; ANGULAR : Interface web; API : Échanges métier.
-Libellés du schéma : 'PLUSIEURS INTERFACES, DES SERVICES PARTAGÉS' ; 'LAB COMPOSER' ; 'créer un ordre' ; 'IFT' ; 'suivre le flux' ; 'API MÉTIER' ; 'échanges partagés' ; 'DONNÉES + RÈGLES'.
+Contexte : LAB COMPOSER : Saisie de la demande; IFT : Consultation / suivi; ANGULAR : Interface web; API : Échanges métier.
+Libellés du schéma : 'PLUSIEURS INTERFACES, DES SERVICES PARTAGÉS' ; 'LAB COMPOSER' ; 'créer une demande' ; 'IFT' ; 'suivre le flux' ; 'API MÉTIER' ; 'échanges partagés' ; 'DONNÉES + RÈGLES'.
 """,
                          }},
             {'type': 'section_divider', 'title': 'Architecture Web moderne'},
@@ -531,13 +573,13 @@ Libellés du schéma : 'PLUSIEURS INTERFACES, DES SERVICES PARTAGÉS' ; 'LAB COM
              'title': 'Principe client / serveur',
              'message': 'Le client demande ; le serveur prépare et sécurise',
              'points': ['CLIENT : Navigateur Angular',
-                        "REQUÊTE : Créer l'ordre",
+                        "REQUÊTE : Créer la demande",
                         'SERVEUR : API ASP.NET Core',
                         'RÉPONSE : Résultat'],
              'speaker_notes': """\
 Le client est l'application utilisée par l'utilisateur. Le serveur reçoit une demande, applique les règles, accède aux données et renvoie une réponse.
 Le navigateur ne doit pas être considéré comme la seule source de vérité : une règle sensible doit être vérifiée côté serveur.
-Exemple : empêcher la création d'un ordre incomplet ou non autorisé.
+Exemple : empêcher la création d'une demande incomplète ou non autorisée.
 """,
              'minutes': 4,
              'diagram': {'asset': 'resources/diagrams/client-server.svg',
@@ -546,7 +588,7 @@ Exemple : empêcher la création d'un ordre incomplet ou non autorisé.
                          'prompt': """\
 Diapositive : 'Principe client / serveur'.
 Intention : Requête du client et réponse du serveur applicatif.
-Contexte : CLIENT : Navigateur Angular; REQUÊTE : Créer l'ordre; SERVEUR : API ASP.NET Core; RÉPONSE : Résultat.
+Contexte : CLIENT : Navigateur Angular; REQUÊTE : Créer la demande; SERVEUR : API ASP.NET Core; RÉPONSE : Résultat.
 Libellés du schéma : 'LE CLIENT DEMANDE, LE SERVEUR DÉCIDE' ; 'CLIENT' ; 'Navigateur' ; 'saisie + affichage' ; 'SERVEUR' ; 'API métier' ; 'règles + données' ; 'REQUÊTE' ; 'RÉPONSE' ; 'Les règles sensibles sont vérifiées côté serveur.'.
 """,
                          }},
@@ -579,7 +621,7 @@ Libellés du schéma : 'ARCHITECTURE CIBLE DE LAB COMPOSER' ; 'Angular · Front-
              'title': 'Responsabilités du Front-End',
              'message': "Angular rend l'action compréhensible et guide l'utilisateur",
              'points': ['AFFICHER : Écrans et données',
-                        'SAISIR : Patient + examens',
+                        'SAISIR : Patient + analyses',
                         'VALIDER : Champs obligatoires',
                         'APPELER : API REST'],
              'speaker_notes': """\
@@ -599,7 +641,7 @@ Certaines validations sont répétées côté serveur pour éviter qu'une demand
                         'PERSISTER : Base de données'],
              'speaker_notes': """\
 Le Back-End reçoit les demandes via des API.
-Il vérifie les règles métier : patient valide, examens compatibles, priorité autorisée.
+Il vérifie les règles métier : patient valide, analyses compatibles, priorité autorisée.
 Il appelle les composants nécessaires puis accède à MariaDB.
 Il renvoie une réponse structurée : succès ou erreur, avec les informations utiles à l'interface.
 """,
@@ -608,13 +650,13 @@ Il renvoie une réponse structurée : succès ou erreur, avec les informations u
             {
              'title': 'Responsabilités de la base de données',
              'message': 'MariaDB conserve les données de façon organisée et durable',
-             'points': ['TABLES : Patient • Ordre • Examen',
+             'points': ['TABLES : Patient • Demande • Analyse',
                         'LIENS : Relations',
                         'CONTRAINTES : Doublons • intégrité',
                         'TRANSACTIONS : Tout ou rien'],
              'speaker_notes': """\
 MariaDB stocke les données structurées et garantit des relations cohérentes.
-Une Patient peut être liée à plusieurs Ordres ; un Ordre peut contenir plusieurs Examens.
+Un patient peut être lié à plusieurs demandes ; une demande peut contenir plusieurs analyses.
 Les contraintes empêchent certaines erreurs : identifiant absent, relation invalide, doublon.
 Les transactions permettent de valider ensemble plusieurs écritures liées.
 """,
@@ -625,8 +667,8 @@ Les transactions permettent de valider ensemble plusieurs écritures liées.
                          'prompt': """\
 Diapositive : 'Responsabilités de la base de données'.
 Intention : Tables reliées et transactions garantissant les données.
-Contexte : TABLES : Patient • Ordre • Examen; LIENS : Relations; CONTRAINTES : Doublons • intégrité; TRANSACTIONS : Tout ou rien.
-Libellés du schéma : 'UNE BASE STRUCTURE, RELIE ET PROTÈGE' ; 'TABLES' ; 'Patient · Ordre · Examen' ; 'relations entre données' ; 'contraintes d'intégrité' ; 'TRANSACTIONS' ; 'modifications cohérentes' ; 'plusieurs utilisateurs' ; 'stockage durable' ; 'Les règles empêchent une donnée invalide ou incomplète.'.
+Contexte : TABLES : Patient • Demande • Analyse; LIENS : Relations; CONTRAINTES : Doublons • intégrité; TRANSACTIONS : Tout ou rien.
+Libellés du schéma : 'UNE BASE STRUCTURE, RELIE ET PROTÈGE' ; 'TABLES' ; 'Patient · Demande · Analyse' ; 'relations entre données' ; 'contraintes d'intégrité' ; 'TRANSACTIONS' ; 'modifications cohérentes' ; 'plusieurs utilisateurs' ; 'stockage durable' ; 'Les règles empêchent une donnée invalide ou incomplète.'.
 """,
                          }},
             {
@@ -660,7 +702,7 @@ Libellés du schéma : 'CYCLE D'UNE REQUÊTE WEB' ; 'ANGULAR' ; 'prépare / conf
 """,
                          }},
             {
-             'title': "Exemple réel : création d'un ordre",
+             'title': "Exemple réel : création d'une demande",
              'message': "Du clic utilisateur jusqu'à l'enregistrement durable",
              'points': ['1 : Saisie',
                         '2 : POST /orders',
@@ -669,23 +711,23 @@ Libellés du schéma : 'CYCLE D'UNE REQUÊTE WEB' ; 'ANGULAR' ; 'prépare / conf
                         '5 : 202 + ID',
                         '6 : Confirmation'],
              'speaker_notes': """\
-Le biologiste saisit un patient et les examens.
-Angular envoie une requête API pour créer l'ordre.
+Le biologiste saisit un patient et les analyses.
+Angular envoie une requête API pour créer la demande.
 ASP.NET Core vérifie les données et les règles métier.
-MariaDB enregistre l'ordre et ses examens.
+MariaDB enregistre la demande et ses analyses.
 La réponse contient l'identifiant ou les informations nécessaires.
-Angular affiche enfin que l'ordre est enregistré.
-Si une étape échoue, l'utilisateur doit recevoir un message utile sans ordre partiellement créé.
+Angular affiche enfin que la demande est enregistrée.
+Si une étape échoue, l'utilisateur doit recevoir un message utile sans demande partiellement créée.
 """,
              'minutes': 5,
              'diagram': {'asset': 'resources/diagrams/order-creation.svg',
-                         'alt': 'Étapes de création d’un ordre entre saisie et confirmation',
+                         'alt': 'Étapes de création d’une demande entre saisie et confirmation',
                          'state': 'to_review',
                          'prompt': """\
-Diapositive : 'Exemple réel : création d'un ordre'.
-Intention : Étapes de création d’un ordre entre saisie et confirmation.
+Diapositive : 'Exemple réel : création d'une demande'.
+Intention : Étapes de création d’une demande entre saisie et confirmation.
 Contexte : 1 : Saisie; 2 : POST /orders; 3 : Vérification; 4 : INSERT; 5 : 202 + ID; 6 : Confirmation.
-Libellés du schéma : 'CRÉER UN ORDRE : DU CLIC À LA CONFIRMATION' ; '1 · SAISIE' ; 'examens' ; '2 · POST /orders' ; 'requête API' ; '3–4 · VALIDER' ; 'puis INSERT' ; '5–6 · RÉPONSE' ; '202 + ID · écran' ; 'Chaque étape peut échouer et doit être testée.'.
+Libellés du schéma : 'CRÉER UNE DEMANDE : DU CLIC À LA CONFIRMATION' ; '1 · SAISIE' ; 'analyses' ; '2 · POST /orders' ; 'requête API' ; '3–4 · VALIDER' ; 'puis INSERT' ; '5–6 · RÉPONSE' ; '202 + ID · écran' ; 'Chaque étape peut échouer et doit être testée.'.
 """,
                          }},
             {'type': 'section_divider', 'title': 'Les bases de données'},
@@ -697,10 +739,10 @@ Libellés du schéma : 'CRÉER UN ORDRE : DU CLIC À LA CONFIRMATION' ; '1 · SA
                         'Base : Structuré + consultable',
                         'Sauvegarde : Récupération'],
              'speaker_notes': """\
-Une variable disparaît quand le programme s'arrête. MariaDB conserve les ordres, patients et examens sur disque.
+Une variable disparaît quand le programme s'arrête. MariaDB conserve les demandes, patients et analyses sur disque.
 La base permet aussi de rechercher, relier et contrôler les données.
 Une sauvegarde ajoute une stratégie de récupération.
-Pour un laboratoire, cela permet de retrouver les ordres après redémarrage du serveur ou incident.
+Pour un laboratoire, cela permet de retrouver les demandes après redémarrage du serveur ou incident.
 """,
              'minutes': 4,
              'diagram': {'asset': 'resources/diagrams/storage.svg',
@@ -714,27 +756,27 @@ Libellés du schéma : 'DE LA MÉMOIRE VOLATILE AUX DONNÉES RESTAURABLES' ; 'RA
 """,
                          }},
             {
-             'title': 'Modèle relationnel : Patient → Ordre → Examen',
+             'title': 'Modèle relationnel : Patient → Demande → Analyse',
              'message': 'Les données sont reliées par des identifiants',
              'points': ['PATIENT : PatientId',
-                        'ORDRE : PatientId + OrderId',
-                        'EXAMEN : OrderId + ExamCode'],
+                        'DEMANDE : PatientId + OrderId',
+                        'ANALYSE : OrderId + ExamCode'],
              'speaker_notes': """\
 Le modèle relationnel organise les données en tables reliées.
-Un patient possède plusieurs ordres.
-Un ordre contient plusieurs examens.
+Un patient possède plusieurs demandes.
+Une demande contient plusieurs analyses.
 Des identifiants permettent de retrouver les relations sans dupliquer toutes les informations.
-Cette structure facilite les recherches : tous les examens d'un ordre ou tous les ordres d'un patient.
+Cette structure facilite les recherches : toutes les analyses d'une demande ou toutes les demandes d'un patient.
 """,
              'minutes': 5,
              'diagram': {'asset': 'resources/diagrams/data-model.svg',
-                         'alt': 'Relations Patient, Ordre et Examen par leurs identifiants',
+                         'alt': 'Relations Patient, Demande et Analyse par leurs identifiants',
                          'state': 'to_review',
                          'prompt': """\
-Diapositive : 'Modèle relationnel : Patient → Ordre → Examen'.
-Intention : Relations Patient, Ordre et Examen par leurs identifiants.
-Contexte : PATIENT : PatientId; ORDRE : PatientId + OrderId; EXAMEN : OrderId + ExamCode.
-Libellés du schéma : 'LES IDENTIFIANTS RELIENT LES TABLES' ; 'PATIENT' ; 'PatientId · Nom' ; 'clé primaire' ; 'ORDRE' ; 'PatientId' ; 'OrderId' ; 'EXAMEN' ; 'OrderId · Code' ; 'clé étrangère' ; 'Patient 1 → plusieurs ordres → plusieurs examens.'.
+Diapositive : 'Modèle relationnel : Patient → Demande → Analyse'.
+Intention : Relations Patient, Demande et Analyse par leurs identifiants.
+Contexte : PATIENT : PatientId; DEMANDE : PatientId + OrderId; ANALYSE : OrderId + ExamCode.
+Libellés du schéma : 'LES IDENTIFIANTS RELIENT LES TABLES' ; 'PATIENT' ; 'PatientId · Nom' ; 'clé primaire' ; 'DEMANDE' ; 'PatientId' ; 'OrderId' ; 'ANALYSE' ; 'OrderId · Code' ; 'clé étrangère' ; 'Patient 1 → plusieurs demandes → plusieurs analyses.'.
 """,
                          }},
             {
@@ -746,7 +788,7 @@ Libellés du schéma : 'LES IDENTIFIANTS RELIENT LES TABLES' ; 'PATIENT' ; 'Pati
                         'DELETE : Supprimer'],
              'speaker_notes': """\
 CRUD décrit les quatre opérations principales.
-Créer un ordre, lire un ordre, modifier sa priorité, supprimer ou annuler selon les règles.
+Créer une demande, lire une demande, modifier sa priorité, supprimer ou annuler selon les règles.
 Dans un produit middleware, 'supprimer' est souvent remplacé par une annulation ou un état, pour conserver la traçabilité.
 Une User Story peut être simple à l'écran mais modifier plusieurs opérations CRUD.
 """,
@@ -758,7 +800,7 @@ Une User Story peut être simple à l'écran mais modifier plusieurs opérations
 Diapositive : 'CRUD : les quatre opérations sur les données'.
 Intention : Opérations Create, Read, Update et Delete sur une donnée.
 Contexte : CREATE : Créer; READ : Lire; UPDATE : Modifier; DELETE : Supprimer.
-Libellés du schéma : 'QUATRE OPÉRATIONS SUR UNE DONNÉE' ; 'DONNÉE' ; 'Patient · Ordre' ; 'CREATE · Créer' ; 'READ · Lire' ; 'UPDATE · Modifier' ; 'DELETE · Supprimer'.
+Libellés du schéma : 'QUATRE OPÉRATIONS SUR UNE DONNÉE' ; 'DONNÉE' ; 'Patient · Demande' ; 'CREATE · Créer' ; 'READ · Lire' ; 'UPDATE · Modifier' ; 'DELETE · Supprimer'.
 """,
                          }},
             {
@@ -774,7 +816,7 @@ Atomicité : l'opération complète réussit ou rien n'est enregistré.
 Cohérence : les règles sont respectées.
 Isolation : deux utilisateurs ne perturbent pas mutuellement la même donnée.
 Durabilité : une donnée validée reste conservée.
-Exemple : un ordre et ses examens sont enregistrés ensemble.
+Exemple : une demande et ses analyses sont enregistrées ensemble.
 """,
              'minutes': 5,
              'diagram': {'asset': 'resources/diagrams/acid.svg',
@@ -797,7 +839,7 @@ Libellés du schéma : 'UNE TRANSACTION FIABLE : ACID' ; 'ATOMICITÉ' ; 'tout ou
              'speaker_notes': """\
 Une requête SQL recherche des données.
 SELECT indique les colonnes. FROM indique la table principale. WHERE filtre les lignes. JOIN relie une autre table.
-Exemple métier : afficher les examens d'un ordre. Une jointure entre l'ordre et ses examens suffit.
+Exemple métier : afficher les analyses d'une demande. Une jointure entre la demande et ses analyses suffit.
 Pour un PO, il n'est pas nécessaire d'écrire SQL. Il faut comprendre qu'une recherche peut être rapide ou coûteuse selon les données et les filtres.
 """,
              'minutes': 4,
@@ -821,7 +863,7 @@ Libellés du schéma : 'UNE REQUÊTE SQL DÉCRIT LES DONNÉES À LIRE' ; 'SELECT
                         'BDD : Inchangée',
                         'TEST : Visuel'],
              'speaker_notes': """\
-Exemple : remplacer 'Créer' par 'Enregistrer l'ordre'.
+Exemple : remplacer 'Créer' par 'Enregistrer la demande'.
 Une modification de libellé peut être limitée au Front-End.
 Il faut tout de même vérifier la localisation, les tests d'écran et le contexte d'accessibilité.
 Cet exemple aide à distinguer une modification visible peu risquée d'une évolution métier.
@@ -867,7 +909,7 @@ Libellés du schéma : 'UN CHAMP TRAVERSE PLUSIEURS COUCHES' ; 'ANGULAR' ; 'cham
 Modifier un workflow peut changer l'ordre des étapes, les validations ou les décisions.
 Chaque couche peut être concernée.
 Il faut mettre à jour les tests, la documentation et une migration si des données existantes doivent être adaptées.
-Exemple : rendre la priorité obligatoire pour certains types d'ordres.
+Exemple : rendre la priorité obligatoire pour certains types de demandes.
 Le nombre de cas doit être estimé avec l'équipe.
 """,
              'minutes': 5,
@@ -899,7 +941,7 @@ BDD : stockage, migration et historique.
 HL7 : mapping vers un segment ou champ compatible.
 ASTM : prise en charge selon les équipements.
 IFT : affichage dans les interfaces.
-Tests : erreurs, priorités multiples, anciens ordres et intégrations.
+Tests : erreurs, priorités multiples, anciennes demandes et intégrations.
 La complexité vient des contrats entre les systèmes.
 """,
              'minutes': 6,
@@ -925,7 +967,7 @@ Libellés du schéma : 'UNE ÉVOLUTION PEUT TRAVERSER LES INTERFACES' ; 'LAB COM
                         'PRODUIT : Lab Composer'],
              'speaker_notes': """\
 Synthétiser le parcours complet.
-Un ordre est porté par des données stockées dans une mémoire persistante.
+Une demande est portée par des données stockées dans une mémoire persistante.
 Des programmes exécutent les règles.
 Plusieurs langages interviennent.
 Git permet de construire et revoir les changements.

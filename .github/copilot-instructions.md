@@ -1,6 +1,6 @@
 # Copilot project instructions
 
-This repository contains a French-language, three-hour software-development training presentation for Product Owners in medical laboratories.
+This repository contains a French-language, three-hour software-development training presentation for Product Owners in a software editor for medical laboratories.
 
 ## Project structure
 
@@ -12,8 +12,10 @@ This repository contains a French-language, three-hour software-development trai
 ## Model and diagram conventions
 
 - `PRESENTATION_MODEL["slides"]` is an ordered list containing content slides and `section_divider` records; its order is authoritative, so do not store slide numbers in the model. The renderer numbers content slides by their order and section dividers sequentially from `01`.
+- Use `demande` rather than `ordre`, and `analyse` rather than `examen`, for learner-facing medical-laboratory content. Preserve technical identifiers and API routes where they are part of an interface contract.
 - Shared diagram prompt context belongs in the model's `diagram_prompt_defaults` (`audience` and `rendering_instructions`). Each content slide's optional `diagram` object has `asset`, `alt`, `state`, and a slide-specific `prompt` fragment.
-- Valid diagram states are `updated`, `to_update`, and `to_review`. Diagrams currently start as `to_review`.
+- Valid diagram states are `reviewed`, `to_update`, and `to_review`. Diagrams currently start as `to_review`.
+- Preserve diagrams marked `reviewed`; do not change their assets or slide-specific prompts during terminology updates unless explicitly requested.
 - Build the complete regeneration prompt with `compose_diagram_prompt(PRESENTATION_MODEL, slide_model)`. Keep each diagram's `prompt` focused on its meaning, context, and labels; do not duplicate shared audience or rendering instructions there.
 - Keep prompts focused on meaning and relationships; avoid fixed coordinates or pixel-level layout so regenerated diagrams can be rearranged.
 - `to_update` is a regeneration queue, not an instruction to regenerate automatically. Only regenerate queued diagrams when the user explicitly requests it. Follow `.github/skills/diagram-regeneration/SKILL.md`.

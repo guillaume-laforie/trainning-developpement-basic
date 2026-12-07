@@ -13,7 +13,8 @@ Use this skill when the user explicitly asks to regenerate presentation diagrams
 - The script outputs the slide title, asset path, composed prompt, alt text, and current SVG content.
 - It validates `_validate_model(PRESENTATION_MODEL)` and fails if an asset is missing.
 - If asset arguments are omitted, it exports every diagram whose state is `to_update`; pass one or more relative asset paths to restrict the export.
-- Never regenerate `to_review` or `updated` diagrams just because they exist. A queued diagram is not permission to regenerate until the user asks.
+- Never regenerate `to_review` or `reviewed` diagrams just because they exist. A queued diagram is not permission to regenerate until the user asks.
+- Preserve `reviewed` diagram assets and their slide-specific prompts during terminology updates unless the user explicitly requests changes to those diagrams.
 - If no requested diagram is queued, do not edit assets; report that none are eligible.
 - Treat `diagram_prompt_defaults` as the shared audience and rendering brief, and the diagram's `prompt` as its slide-specific brief. Combine them with `compose_diagram_prompt(PRESENTATION_MODEL, slide_model)` before generation; do not repeat shared instructions in each diagram's prompt.
 - The slide title, `alt`, existing SVG, and neighboring slide content provide context, but do not silently override the composed prompt.
@@ -26,6 +27,6 @@ Use this skill when the user explicitly asks to regenerate presentation diagrams
 4. Validate that each SVG parses, contains only supported elements, and that `_validate_model(PRESENTATION_MODEL)` succeeds.
 5. Render the PowerPoint with `python render_library.py`. Verify slide count/order, changed diagram rendering, speaker notes, and preserved click animations.
 6. After successful regeneration, run `python scripts/mark_diagrams_to_review.py <asset1> [asset2 ...]` for exactly the regenerated SVGs. The script validates the SVG and model, then sets those diagram states from `to_update` to `to_review`. If generation or validation fails, leave the state at `to_update` and report the failure.
-7. Change a diagram to `updated` only after the user explicitly accepts or approves the regenerated result.
+7. Change a diagram to `reviewed` only after the user explicitly accepts or approves the regenerated result.
 
 Report the slides and assets regenerated, the state transitions, and the validation performed. If rendering or inspection is incomplete, say so plainly.
