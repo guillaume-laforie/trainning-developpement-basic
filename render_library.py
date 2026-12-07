@@ -18,7 +18,7 @@ from pptx.util import Cm, Pt
 ROOT = Path(__file__).resolve().parent
 DEFAULT_TEMPLATE = ROOT / "Ascentry_template.pptx"
 DEFAULT_OUTPUT = ROOT / "PO_Comprendre_le_developpement_Lab_Middleware_Ascentry.pptx"
-DIAGRAM_STATES = frozenset({"updated", "to_update", "to_review"})
+DIAGRAM_STATES = frozenset({"reviewed", "to_update", "to_review"})
 
 
 def _cm(value):

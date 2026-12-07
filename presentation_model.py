@@ -52,7 +52,7 @@ Les applications web rendent ces capacités utilisables depuis un navigateur ou 
              'diagram': {'asset': 'resources/diagrams/history-timeline.svg',
                          'alt': 'Repères chronologiques de la machine théorique aux applications '
                                 'web',
-                         'state': 'to_review',
+                         'state': 'reviewed',
                          'prompt': """\
 Diapositive : 'Une histoire simplifiée de l'informatique'.
 Intention : Repères chronologiques de la machine théorique aux applications web.
@@ -74,7 +74,7 @@ Le schéma simplifie volontairement. Une machine de Turing sait lire une instruc
              'minutes': 4,
              'diagram': {'asset': 'resources/diagrams/turing-machine.svg',
                          'alt': 'Entrées, machine exécutant le programme et sortie confirmée',
-                         'state': 'to_review',
+                         'state': 'reviewed',
                          'prompt': """\
 Intention : Entrées, machine exécutant le programme en boucle et sortie.
 Contexte : ENTRÉES; MACHINE : boucle sur Lire • Décider • Calculer • Écrire; SORTIES.
@@ -96,7 +96,7 @@ Pour Lab Composer installé en interne : l'application peut s'exécuter sur des 
              'minutes': 5,
              'diagram': {'asset': 'resources/diagrams/computer.svg',
                          'alt': 'Rôles du processeur, de la mémoire, du disque et du réseau',
-                         'state': 'to_review',
+                         'state': 'reviewed',
                          'prompt': """\
 Contexte : CPU : Exécute les instructions; RAM : Mémoire temporaire rapide; DISQUE : Données persistantes; RÉSEAU : Échange entre machines.
 le CPU est central accède aux autre composant, le réseaux permettant de communiquer avec d'autre ordinateur
@@ -144,7 +144,7 @@ Une condition permet d'appliquer une règle et de conditionner une action en foc
              'minutes': 4,
              'diagram': {'asset': 'resources/diagrams/condition.svg',
                          'alt': 'Branche SI, ALORS et SINON selon la présence du patient',
-                         'state': 'to_review',
+                         'state': 'reviewed',
                          'prompt': """\
 Diapositive : 'Les conditions : suivre une règle'.
 Intention : Branche SI, ALORS et SINON selon la présence du patient.
@@ -164,7 +164,7 @@ Plus la liste contient d'éléments, plus le traitement demande du temps. Le co�
              'minutes': 4,
              'diagram': {'asset': 'resources/diagrams/loop.svg',
                          'alt': 'Traitement répété de chaque analyse',
-                         'state': 'to_review',
+                         'state': 'reviewed',
                          'prompt': """\
 Diapositive : 'Les boucles : répéter les instructions'.
 Intention : Traitement répété de chaque analyse.
@@ -186,7 +186,7 @@ VerifierPatient() peut vérifier plusieurs informations ; CalculerAge() peut pre
              'minutes': 4,
              'diagram': {'asset': 'resources/diagrams/functions.svg',
                          'alt': 'Entrées transmises à une fonction et résultat produit',
-                         'state': 'to_review',
+                         'state': 'reviewed',
                          'prompt': """\
 Diapositive : 'Les fonctions : donner un nom à une action'.
 Intention : Entrées transmises à une fonction et résultat produit.
@@ -209,7 +209,7 @@ Cependant, l'abstraction ne supprime pas les contraintes : disponibilité, perfo
              'minutes': 4,
              'diagram': {'asset': 'resources/diagrams/abstraction.svg',
                          'alt': 'Interface simple autour d’un mécanisme logiciel complexe',
-                         'state': 'to_review',
+                         'state': 'reviewed',
                          'prompt': """\
 Diapositive : 'L'abstraction : utiliser sans connaître l'intérieur'.
 Intention : Interface simple autour d’un mécanisme logiciel complexe.
@@ -235,7 +235,7 @@ Ce vocabulaire permet déjà de comprendre une User Story comme une description 
              'minutes': 4,
              'diagram': {'asset': 'resources/diagrams/concepts.svg',
                          'alt': 'Variables, conditions, boucles et fonctions',
-                         'state': 'to_review',
+                         'state': 'reviewed',
                          'prompt': """\
 Diapositive : 'Synthèse : quatre briques du programme'.
 Intention : Variables, conditions, boucles et fonctions.
