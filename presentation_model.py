@@ -45,6 +45,7 @@ Exemple : 'Ajouter Priorité clinique à la demande' peut être décrit comme un
 Turing propose un modèle théorique : une machine peut suivre des instructions sur des symboles.
 Les premiers ordinateurs rendent possible l'exécution mécanique de ces instructions.
 Internet permet aux machines de communiquer.
+voici les ordres de grandeur: 1936 (bombe britaique) : 100-300 rotation/s, eniac (5000 addition/s, 200 octet); ibm system/360 1946 (1-3 Millions Istruction per second, 1Mo ram, ~20Mo); pc moderne (>100 milliard d'op/s, 256 Go ram, 3To)
 Les applications web rendent ces capacités utilisables depuis un navigateur ou une interface utilisateur.
 """,
              'minutes': 5,
@@ -101,54 +102,28 @@ Contexte : CPU : Exécute les instructions; RAM : Mémoire temporaire rapide; DI
 le CPU est central accède aux autre composant, le réseaux permettant de communiquer avec d'autre ordinateur
 """,
                          }},
-            {
-             'title': 'Créer un ordre dans Lab Composer',
-             'message': 'Les données passent par plusieurs composants',
-             'points': ['Utilisateur : Saisie',
-                        'RAM : Valeurs en mémoire',
-                        'CPU : Vérifications',
-                        'DISQUE : Ordre enregistré',
-                        "RÉSEAU : Réponse à l'interface"],
-             'speaker_notes': """\
-Dans une architecture locale, l'écran collecte les données. Elles sont envoyées au serveur, chargées en mémoire pour être vérifiées, puis traitées par le programme.
-Si toutes les règles sont satisfaites, l'ordre est écrit sur le disque dans MariaDB.
-Le résultat revient au navigateur via le réseau pour afficher 'ordre enregistré'.
-La création d'ordre peut durer quelques centaines de millisecondes ou plusieurs secondes selon les validations, les intégrations et la charge.
-""",
-             'minutes': 5,
-             'diagram': {'asset': 'resources/diagrams/order-processing.svg',
-                         'alt': 'Parcours d’une saisie web par le serveur et le stockage',
-                         'state': 'to_review',
-                         'prompt': """\
-Diapositive : 'Créer un ordre dans Lab Composer'.
-Intention : Parcours d’une saisie web par le serveur et le stockage.
-Contexte : Utilisateur : Saisie; RAM : Valeurs en mémoire; CPU : Vérifications; DISQUE : Ordre enregistré; RÉSEAU : Réponse à l'interface.
-Libellés du schéma : 'DE LA SAISIE À LA CONFIRMATION' ; 'Saisie web' ; 'Vérifications' ; 'Réponse UI' ; 'Serveur' ; 'CPU · RAM' ; 'Disque' ; 'MariaDB' ; 'Les composants s'enchaînent avant l'accusé de réception.'.
-""",
-                         }},
             {'type': 'section_divider', 'title': "Qu'est-ce qu'un programme ?"},
             {
              'title': "Qu'est-ce qu'un programme ?",
              'message': "Une suite d'instructions lisible par une machine",
-             'points': ["1 : Lire l'identifiant patient",
-                        "2 : Vérifier l'existence",
-                        '3 : Ajouter les examens',
-                        "4 : Enregistrer l'ordre",
-                        '5 : Afficher la confirmation'],
+             'points': ["Un programme est une suite d'instructions ordonnée.",
+                        "Lire une donnée",
+                        "Modifier une données",
+                        "Enregistrer une donnée",
+                        "Afficher une donnée",
+                        "etc..."],
              'speaker_notes': """\
 Un programme est une suite d'instructions ordonnée.
 Le langage humain et le code sont différents : le code décrit précisément les actions que l'application doit réaliser.
-Exemple métier : pour l'ordre, l'application lit l'identifiant patient, vérifie son existence, ajoute les examens demandés, enregistre l'ordre puis confirme au biologiste.
-Chaque étape peut échouer : patient inconnu, examen incompatible, base indisponible. Ces cas sont donc eux-mêmes prévus par les instructions.
 """,
              'minutes': 4,
              },
             {
              'title': 'Les variables : des données nommées',
-             'message': "Une variable conserve une valeur pendant l'exécution",
-             'points': ['PatientId : P-10452',
-                        'Nom : Dupont',
-                        'Priorité : Urgente'],
+             'message': "Une variable nomme une zone mémoire et conserve une valeur pendant l'exécution",
+             'points': ['Id =P-10452',
+                        'Nom = "Dupont"',
+                        'Priorité = "Urgente"'],
              'speaker_notes': """\
 Une variable est une zone où le programme conserve une donnée. Elle possède un nom lisible et une valeur.
 PatientId contient l'identifiant du patient. Nom contient le nom. Priorité contient 'urgente' ou une autre valeur métier.
@@ -159,47 +134,42 @@ Dans le modèle de données, ces valeurs peuvent ensuite être enregistrées dan
              },
             {
              'title': 'Les conditions : suivre une règle',
-             'message': 'Le programme choisit une voie selon le contexte',
-             'points': ['SI : patient existe',
-                        "ALORS : Créer l'ordre",
+             'points': ["Une condition permet d'appliquer une règle et de conditionner une action en fonction du résutalt.",
+                        'SI : patient existe',
+                        'ALORS : Passer la priorité en "Urgent"',
                         "SINON : Afficher l'erreur"],
              'speaker_notes': """\
-Une condition permet d'appliquer une règle.
-Si le patient existe, l'application peut poursuivre ; sinon elle affiche une erreur et ne crée pas d'ordre.
-Autres exemples : laboratoire absent, examen interdit pour le patient, priorité obligatoire. Les conditions sont des règles explicites.
-Une User Story peut donc cacher plusieurs variantes : scénario nominal, erreur métier, données manquantes, timeout ou doublon.
+Une condition permet d'appliquer une règle et de conditionner une action en focntion du résutalt.
 """,
              'minutes': 4,
              'diagram': {'asset': 'resources/diagrams/condition.svg',
                          'alt': 'Branche SI, ALORS et SINON selon la présence du patient',
-                         'state': 'to_review',
+                         'state': 'to_update',
                          'prompt': """\
 Diapositive : 'Les conditions : suivre une règle'.
 Intention : Branche SI, ALORS et SINON selon la présence du patient.
-Contexte : SI : patient existe; ALORS : Créer l'ordre; SINON : Afficher l'erreur.
-Libellés du schéma : 'UNE CONDITION CHOISIT UNE VOIE' ; 'SI' ; 'patient existe ?' ; 'ALORS' ; 'Créer l'ordre' ; 'SINON' ; 'Afficher l'erreur' ; 'Chaque branche est un scénario à estimer et tester.'.
+Contexte : SI : patient existe; ALORS : Passer la priorité en "Urgent"; SINON : Afficher l'erreur.
+Libellés du schéma : 'UNE CONDITION CHOISIT UNE VOIE' ; 'SI' : 'patient existe ?' ; 'ALORS' : 'Passer la priorité en "Urgent"' ; 'SINON' : 'Afficher l'erreur'.
 """,
                          }},
             {
-             'title': 'Les boucles : répéter pour plusieurs examens',
+             'title': 'Les boucles : répéter les instructions',
              'message': 'Une boucle traite chaque élément de la liste',
-             'points': ['Pour chaque examen : Exam. 1',
-                        'Exam. 2 : Exam. 3',
-                        'résultat : Résultats validés'],
+             'points': ['Pour chaque analyse : NA, TP, Rh',
+                        'résultat : Valider le résulat'],
              'speaker_notes': """\
 Une boucle répète une action pour chaque élément d'une liste.
-Dans Lab Composer, pour chaque examen demandé, l'application peut vérifier le code, vérifier la compatibilité, ajouter l'examen à l'ordre et déclencher les règles associées.
 Plus la liste contient d'éléments, plus le traitement demande du temps. Le coût peut aussi augmenter si chaque examen déclenche une validation externe ou un appel réseau.
 """,
              'minutes': 4,
              'diagram': {'asset': 'resources/diagrams/loop.svg',
-                         'alt': 'Traitement répété de chaque examen avant de compléter l’ordre',
-                         'state': 'to_review',
+                         'alt': 'Traitement répété de chaque analyse',
+                         'state': 'to_update',
                          'prompt': """\
-Diapositive : 'Les boucles : répéter pour plusieurs examens'.
-Intention : Traitement répété de chaque examen avant de compléter l’ordre.
-Contexte : Pour chaque examen : Exam. 1; Exam. 2 : Exam. 3; résultat : Résultats validés.
-Libellés du schéma : 'RÉPÉTER LE TRAITEMENT POUR CHAQUE EXAMEN' ; 'Liste' ; 'd'examens' ; 'POUR CHAQUE' ; 'Examiner' ; 'valider · ajouter' ; 'Ordre' ; 'complet' ; 'Répéter jusqu'au dernier examen'.
+Diapositive : 'Les boucles : répéter les instructions'.
+Intention : Traitement répété de chaque analyse.
+Contexte : Pour chaque analyse : NA, TP, Rh; résultat : Valider le résulat.
+Libellés du schéma : 'RÉPÉTER LE TRAITEMENT POUR CHAQUE Analyse' ; 'Liste' ; 'd'analyse' -> 'POUR CHAQUE' ('Vérifier' ; 'valider') ['Répéter jusqu'a la dernière analyse'].
 """,
                          }},
             {
@@ -207,33 +177,32 @@ Libellés du schéma : 'RÉPÉTER LE TRAITEMENT POUR CHAQUE EXAMEN' ; 'Liste' ; 
              'message': 'Une fonction rassemble des instructions réutilisables',
              'points': ['VerifierPatient() : Identité + dossier',
                         'CalculerAge() : Date de naissance',
-                        'CreerOrdre() : Patient + examens'],
+                        'CreerAnalyse() : Patient + examens'],
              'speaker_notes': """\
 Une fonction est un bloc d'instructions nommé.
 Elle rend le code plus lisible et évite de répéter les mêmes actions.
-VerifierPatient() peut vérifier plusieurs informations ; CalculerAge() peut prendre une date de naissance et produire un âge ; CreerOrdre() peut centraliser les validations.
-Pour un PO, une fonction correspond à une compétence métier identifiée. Elle peut toutefois cacher plusieurs systèmes ou beaucoup de règles.
+VerifierPatient() peut vérifier plusieurs informations ; CalculerAge() peut prendre une date de naissance et produire un âge ; CreerAnalyse() peut centraliser les validations.
 """,
              'minutes': 4,
              'diagram': {'asset': 'resources/diagrams/functions.svg',
                          'alt': 'Entrées transmises à une fonction et résultat produit',
-                         'state': 'to_review',
+                         'state': 'to_update',
                          'prompt': """\
 Diapositive : 'Les fonctions : donner un nom à une action'.
 Intention : Entrées transmises à une fonction et résultat produit.
 Contexte : VerifierPatient() : Identité + dossier; CalculerAge() : Date de naissance; CreerOrdre() : Patient + examens.
-Libellés du schéma : 'UNE FONCTION NOMMÉE RÉUTILISE UNE ACTION' ; 'Entrées' ; 'patient + examens' ; 'FONCTION' ; 'CreerOrdre()' ; 'vérifier · enregistrer' ; 'Résultat' ; 'ordre confirmé' ; 'Un nom masque les étapes et facilite leur réutilisation.'.
+Libellés du schéma : 'UNE FONCTION NOMMÉE RÉUTILISE UNE ACTION' ; 'Entrées' ; 'patient + analyses' ; 'FONCTION' ; 'CreerDamnde()' ; 'vérifier · enregistrer' ; 'Résultat' ; 'demande confirmé' ; 'Un nom masque les étapes et facilite leur réutilisation.'.
 """,
                          }},
             {
              'title': "L'abstraction : utiliser sans connaître l'intérieur",
-             'message': 'Comme un analyseur : interface simple, mécanisme complexe',
-             'points': ['Appel simple : VerifierPatient()',
+             'message': 'interface simple, intérieur complexe',
+             'points': ['Appel simple : ValiderPatient()',
                         'Boîte noire : Règles internes',
-                        'Résultat : Patient valide'],
+                        'Résultat : Patient validé'],
              'speaker_notes': """\
 L'abstraction cache les détails complexes derrière une interface simple.
-L'utilisateur utilise Lab Composer sans connaître les requêtes SQL, les appels API ou les validations.
+L'utilisateur utilise le produit sans connaître les requêtes SQL, les appels API ou les validations.
 Une équipe peut aussi utiliser une fonction sans connaître toutes ses instructions.
 Cependant, l'abstraction ne supprime pas les contraintes : disponibilité, performance, erreurs et données restent nécessaires.
 """,
@@ -244,8 +213,8 @@ Cependant, l'abstraction ne supprime pas les contraintes : disponibilité, perfo
                          'prompt': """\
 Diapositive : 'L'abstraction : utiliser sans connaître l'intérieur'.
 Intention : Interface simple autour d’un mécanisme logiciel complexe.
-Contexte : Appel simple : VerifierPatient(); Boîte noire : Règles internes; Résultat : Patient valide.
-Libellés du schéma : 'INTERFACE SIMPLE, MÉCANISME COMPLEXE' ; 'Appel simple' ; 'VerifierPatient()' ; 'BOÎTE NOIRE' ; 'règles · API' ; 'données · erreurs' ; 'Résultat' ; 'patient valide' ; 'L'abstraction cache les détails, pas les contraintes.'.
+Contexte : Appel simple : ValiderPatient(); Boîte noire : REX-droits-traçabilté-etc...; Résultat : Patient validé.
+Libellés du schéma : 'INTERFACE SIMPLE, MÉCANISME COMPLEXE' ; 'Appel simple' ; 'ValiderPatient()' ; 'BOÎTE NOIRE' ; 'REX-droits-traçabilté-etc...' ; 'Résultat' ; 'patient validé' ; 'L'abstraction cache les détails, pas les contraintes.'.
 """,
                          }},
             {
