@@ -274,8 +274,10 @@ def _add_svg_diagram(slide, diagram, slide_number):
     shapes = []
 
     for index, element in enumerate(svg_root):
-        tag = element.tag.removeprefix(drawing_ns)
-        if tag in {"defs", "title", "desc"}:
+        tag = element.tag.rsplit("}", 1)[-1]
+        if tag in {"defs", "title", "desc"} or element.tag == (
+            "{http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd}namedview"
+        ):
             continue
         if tag not in supported:
             raise ValueError(f"Unsupported SVG element <{tag}> in {asset_path}.")

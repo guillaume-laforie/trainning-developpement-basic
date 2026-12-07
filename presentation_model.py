@@ -5,7 +5,7 @@ PRESENTATION_MODEL = {
  'subtitle': 'Formation Product Owner — 3 heures',
  'date': '10/12/2026',
  'diagram_prompt_defaults': {
-     'audience': 'Product Owners francophones travaillant avec des logiciels de laboratoires médicaux.',
+     'audience': 'Product Owners francophones travaillant sur des logiciels de gestion de laboratoires médicaux.',
      'rendering_instructions': """\
 Crée un schéma pédagogique vectoriel éditable en français.
 Style plat cohérent avec le deck : fond clair, bleu marine et bleu, accents sobres, bon contraste.
@@ -144,7 +144,7 @@ Une condition permet d'appliquer une règle et de conditionner une action en foc
              'minutes': 4,
              'diagram': {'asset': 'resources/diagrams/condition.svg',
                          'alt': 'Branche SI, ALORS et SINON selon la présence du patient',
-                         'state': 'to_update',
+                         'state': 'to_review',
                          'prompt': """\
 Diapositive : 'Les conditions : suivre une règle'.
 Intention : Branche SI, ALORS et SINON selon la présence du patient.
@@ -164,7 +164,7 @@ Plus la liste contient d'éléments, plus le traitement demande du temps. Le co�
              'minutes': 4,
              'diagram': {'asset': 'resources/diagrams/loop.svg',
                          'alt': 'Traitement répété de chaque analyse',
-                         'state': 'to_update',
+                         'state': 'to_review',
                          'prompt': """\
 Diapositive : 'Les boucles : répéter les instructions'.
 Intention : Traitement répété de chaque analyse.
@@ -186,7 +186,7 @@ VerifierPatient() peut vérifier plusieurs informations ; CalculerAge() peut pre
              'minutes': 4,
              'diagram': {'asset': 'resources/diagrams/functions.svg',
                          'alt': 'Entrées transmises à une fonction et résultat produit',
-                         'state': 'to_update',
+                         'state': 'to_review',
                          'prompt': """\
 Diapositive : 'Les fonctions : donner un nom à une action'.
 Intention : Entrées transmises à une fonction et résultat produit.
