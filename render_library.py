@@ -2,10 +2,15 @@
 
 import argparse
 import re
+import textwrap
 import xml.etree.ElementTree as ET
 from decimal import Decimal
 from pathlib import Path
 
+from pygments import lex
+from pygments.lexers import get_lexer_by_name
+from pygments.token import Comment, Error, Keyword, Name, Number, Operator, String
+from pygments.util import ClassNotFound
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
@@ -85,6 +90,30 @@ def _validate_model(model):
                 raise ValueError(
                     f"Slide {content_number} contains a malformed content point."
                 )
+        code = slide.get("code")
+        if code is not None:
+            if not isinstance(code, dict):
+                raise ValueError(f"Slide {content_number} code must be an object.")
+            if "points" in slide or "content" in slide:
+                raise ValueError(
+                    f"Slide {content_number} cannot combine code with points or content."
+                )
+            if slide.get("diagram") or slide.get("pictures"):
+                raise ValueError(
+                    f"Slide {content_number} cannot combine code with diagrams or pictures."
+                )
+            language = code.get("language")
+            source = code.get("content")
+            if not isinstance(language, str) or not language.strip():
+                raise ValueError(f"Slide {content_number} code needs a language.")
+            if not isinstance(source, str) or not source.strip():
+                raise ValueError(f"Slide {content_number} code needs non-empty content.")
+            try:
+                get_lexer_by_name(language)
+            except ClassNotFound as exc:
+                raise ValueError(
+                    f"Slide {content_number} uses an unsupported code language: {language}"
+                ) from exc
         pictures = slide.get("pictures", [])
         if not isinstance(pictures, list) or any(
             not isinstance(picture, str) or not picture.strip()
@@ -245,6 +274,69 @@ def _content_bullets(slide_model):
         elif detail:
             bullets.append(detail)
     return bullets
+
+
+def _code_token_color(token_type):
+    if token_type in Error:
+        return RGBColor(255, 135, 135)
+    if token_type in Comment:
+        return RGBColor(145, 177, 154)
+    if token_type in Keyword:
+        return RGBColor(116, 190, 255)
+    if token_type in String:
+        return RGBColor(174, 230, 152)
+    if token_type in Number:
+        return RGBColor(255, 190, 120)
+    if token_type in Name.Function:
+        return RGBColor(255, 220, 130)
+    if token_type in Name.Builtin:
+        return RGBColor(190, 210, 255)
+    if token_type in Operator:
+        return RGBColor(220, 190, 255)
+    return RGBColor(235, 239, 245)
+
+
+def _add_code_block(body, code):
+    source = textwrap.dedent(code["content"]).replace("\r\n", "\n").replace("\r", "\n")
+    source = source.strip("\n")
+    if not source.strip():
+        raise ValueError("Code content must not be empty.")
+
+    lexer = get_lexer_by_name(code["language"], stripnl=False, ensurenl=False)
+    text_frame = body.text_frame
+    text_frame.clear()
+    text_frame.vertical_anchor = MSO_ANCHOR.TOP
+    text_frame.word_wrap = False
+    text_frame.margin_left = 0
+    text_frame.margin_right = 0
+    text_frame.margin_top = 0
+    text_frame.margin_bottom = 0
+
+    paragraphs = [text_frame.paragraphs[0]]
+    for _ in source.splitlines()[1:]:
+        paragraphs.append(text_frame.add_paragraph())
+    for paragraph in paragraphs:
+        paragraph.level = 0
+        paragraph.space_before = Pt(0)
+        paragraph.space_after = Pt(0)
+        paragraph.line_spacing = Pt(16)
+        properties = paragraph._p.get_or_add_pPr()
+        properties.append(OxmlElement("a:buNone"))
+
+    line_index = 0
+    for token_type, token_value in lex(source, lexer):
+        for piece in token_value.splitlines(keepends=True):
+            has_line_break = piece.endswith("\n")
+            value = piece[:-1] if has_line_break else piece
+            if value:
+                run = paragraphs[line_index].add_run()
+                run.text = value
+                run.font.name = "Consolas"
+                run.font.size = Pt(14)
+                run.font.color.rgb = _code_token_color(token_type)
+                run.font.bold = token_type in Keyword or token_type in Name.Function
+            if has_line_break:
+                line_index += 1
 
 
 def _svg_color(value, default):
@@ -651,6 +743,7 @@ def _add_takeaway(slide, message):
 def _add_content_slide(presentation, layouts, slide_model, slide_number):
     bullets = _content_bullets(slide_model)
     body_text = slide_model.get("content", "\n".join(bullets))
+    code = slide_model.get("code")
     diagram = slide_model.get("diagram")
     pictures = slide_model.get("pictures", [])
     has_diagram = diagram is not None
@@ -658,19 +751,24 @@ def _add_content_slide(presentation, layouts, slide_model, slide_number):
     has_message = False
     if "message" in slide_model:
         has_message = bool(str(slide_model["message"] or "").strip())
-    if has_visuals or len(body_text.splitlines()) + has_message <= 4:
+    if code:
+        layout_name = "content1"
+    elif has_visuals or len(body_text.splitlines()) + has_message <= 4:
         layout_name = "content2"
     else:
         layout_name = "content1"
     slide = presentation.slides.add_slide(layouts[layout_name])
     _set_placeholder(slide, 10, slide_model["title"])
-    body = _set_placeholder(slide, 12, body_text)
-    for paragraph in body.text_frame.paragraphs:
-        paragraph.level = 0
-        paragraph.space_after = Pt(5 if has_visuals else 0)
-        if has_visuals:
-            for run in paragraph.runs:
-                run.font.size = Pt(15)
+    body = _set_placeholder(slide, 12, "" if code else body_text)
+    if code:
+        _add_code_block(body, code)
+    else:
+        for paragraph in body.text_frame.paragraphs:
+            paragraph.level = 0
+            paragraph.space_after = Pt(5 if has_visuals else 0)
+            if has_visuals:
+                for run in paragraph.runs:
+                    run.font.size = Pt(15)
 
     visual_steps = []
     if has_diagram:

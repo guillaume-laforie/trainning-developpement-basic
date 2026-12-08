@@ -259,7 +259,7 @@ SQL interroge ou modifie MariaDB.
 PowerShell automatise des tâches d'exploitation.
 Un langage est donc un outil, choisi selon les contraintes du composant.
 """,
-             'minutes': 3,
+             'minutes': 2,
              },
             {
              'title': "Les langages utilisés dans l'entreprise",
@@ -286,46 +286,68 @@ Libellés du schéma : 'UN LANGAGE PAR ZONE DU PRODUIT' ; 'NAVIGATEUR' ; 'TypeSc
 """,
                          }},
             {
-             'title': 'Mêmes concepts, deux syntaxes',
-             'message': 'La logique reste la même ; le langage change la manière de l’écrire',
-             'points': ['VARIABLE : PowerShell $analyses = @(...) · C# string[] analyses = {...}',
-                        'CONDITION : PowerShell if ($patientId) · C# if (!string.IsNullOrWhiteSpace(patientId))',
-                        'BOUCLE : PowerShell foreach ($analyse in $analyses) · C# foreach (var analyse in analyses)',
-                        'FONCTION : PowerShell function Afficher-Analyses · C# void AfficherAnalyses(...)'],
-             'speaker_notes': """\
-Repartir des quatre briques de la diapositive précédente : la variable conserve une donnée, la condition décide, la boucle répète et la fonction organise une action réutilisable.
-En PowerShell, on peut écrire :
-$patientId = "P-1042"
-$analyses = @("NFS", "CRP")
-if ($patientId) {
-    foreach ($analyse in $analyses) {
-        Write-Output "Préparer $analyse pour $patientId"
-    }
-}
-function Afficher-Analyses {
-    param([string[]]$Liste)
-    foreach ($analyse in $Liste) { Write-Output $analyse }
-}
-Afficher-Analyses -Liste $analyses
+             'title': 'PowerShell : préparer les analyses d’une demande',
+             'message': 'Un script enchaîne les contrôles et les tâches répétables',
+             'code': {
+                 'language': 'powershell',
+                 'content': """\
+                 $patientId = "P-1042"
+                 $analyses = @("NFS", "CRP")
 
-En C#, les mêmes idées s'écrivent avec des types explicites et des accolades :
-string patientId = "P-1042";
-string[] analyses = { "NFS", "CRP" };
-if (!string.IsNullOrWhiteSpace(patientId))
-{
-    foreach (var analyse in analyses)
-    {
-        Console.WriteLine($"Préparer {analyse} pour {patientId}");
-    }
-}
-void AfficherAnalyses(string[] liste)
-{
-    foreach (var analyse in liste) { Console.WriteLine(analyse); }
-}
-AfficherAnalyses(analyses);
-Ces exemples illustrent la syntaxe, pas une règle métier ni une décision médicale. L'objectif est de reconnaître les mêmes concepts dans le code des équipes, pas d'apprendre à programmer.
+                 function Afficher-Analyse {
+                     param([string]$Nom, [string]$PatientId)
+                     Write-Output "Préparer $Nom pour $PatientId"
+                 }
+
+                 if ($patientId) {
+                     foreach ($analyse in $analyses) {
+                         Afficher-Analyse -Nom $analyse -PatientId $patientId
+                     }
+                 }
+                 """,
+             },
+             'speaker_notes': """\
+Ce script reprend les quatre concepts :
+- Variables : $patientId et $analyses conservent les valeurs à traiter.
+- Condition : if ($patientId) n'exécute la suite que si l'identifiant est renseigné.
+- Boucle : foreach répète l'action pour chaque analyse.
+- Fonction : Afficher-Analyse regroupe une action réutilisable.
+PowerShell est souvent utilisé pour automatiser l'installation, la configuration ou le diagnostic d'un environnement. Cet exemple illustre la syntaxe, pas une règle métier ni une décision médicale.
 """,
-             'minutes': 3,
+             'minutes': 2,
+             },
+            {
+             'title': 'C# : appliquer la même logique côté serveur',
+             'message': 'Les mêmes briques s’écrivent avec des types et une méthode',
+             'code': {
+                 'language': 'csharp',
+                 'content': """\
+                 string patientId = "P-1042";
+                 string[] analyses = { "NFS", "CRP" };
+
+                 void AfficherAnalyse(string nom, string idPatient)
+                 {
+                     Console.WriteLine($"Préparer {nom} pour {idPatient}");
+                 }
+
+                 if (!string.IsNullOrWhiteSpace(patientId))
+                 {
+                     foreach (var analyse in analyses)
+                     {
+                         AfficherAnalyse(analyse, patientId);
+                     }
+                 }
+                 """,
+             },
+             'speaker_notes': """\
+Le même besoin est décrit en C# :
+- Variables : patientId est une chaîne et analyses est un tableau de chaînes.
+- Condition : if vérifie que l'identifiant n'est ni vide ni composé d'espaces.
+- Boucle : foreach parcourt les analyses disponibles.
+- Fonction : AfficherAnalyse rassemble l'affichage dans une méthode réutilisable.
+Dans l'application, une règle métier côté serveur doit être contrôlée par le Back-End, même si l'interface effectue aussi une validation. Cet exemple illustre la syntaxe, pas une règle métier ni une décision médicale.
+""",
+             'minutes': 2,
              },
             {
              'title': 'Code → compilation → application',
