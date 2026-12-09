@@ -245,6 +245,20 @@ Libellés du schéma : 'QUATRE BRIQUES POUR DÉCRIRE UN PROGRAMME' ; 'VARIABLE' 
                          }},
             {'type': 'section_divider', 'title': 'Les langages de programmation'},
             {
+             'title': "Qu'est ce qu'un langage de programmation?",
+             'points': ["Un langage de programmation est une abstraction qui permet à un humain de décrire un traitement complexe à partir d'un nombre limité de concepts (variables, conditions, boucles, fonctions), sans avoir à manipuler directement les instructions élémentaires de la machine."],
+             'speaker_notes': """\
+""",
+             'minutes': 2,
+             },
+            {
+             'title': "Qu'est ce qu'un langage de programmation?",
+             'content': "Un langage de programmation est une abstraction qui permet à un humain de décrire un traitement complexe à partir d'un nombre limité de concepts (variables, conditions, boucles, fonctions), sans avoir à manipuler directement les instructions élémentaires de la machine.",
+             'speaker_notes': """\
+""",
+             'minutes': 2,
+             },
+            {
              'title': 'Pourquoi existe-t-il plusieurs langages ?',
              'message': 'Chaque langage est adapté à une technologie ou un usage',
              'points': ['C# : Logique serveur',

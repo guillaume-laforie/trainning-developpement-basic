@@ -74,9 +74,13 @@ def _validate_model(model):
         for field in ("title", "speaker_notes", "minutes"):
             if field not in slide:
                 raise ValueError(f"Slide {content_number} is missing field: {field}")
-        if "points" in slide and "content" in slide:
+        content_modes = [
+            field for field in ("points", "content", "code") if field in slide
+        ]
+        if len(content_modes) > 1:
             raise ValueError(
-                f"Slide {content_number} cannot define both points and content."
+                f"Slide {content_number} must choose one content mode: "
+                f"points, content, or code."
             )
         if "content" in slide and not isinstance(slide["content"], str):
             raise ValueError(f"Slide {content_number} content must be a string.")
@@ -766,7 +770,11 @@ def _add_content_slide(presentation, layouts, slide_model, slide_number):
         for paragraph in body.text_frame.paragraphs:
             paragraph.level = 0
             paragraph.space_after = Pt(5 if has_visuals else 0)
-            if has_visuals:
+            if "content" in slide_model:
+                paragraph._p.get_or_add_pPr().append(OxmlElement("a:buNone"))
+                for run in paragraph.runs:
+                    run.font.size = Pt(18)
+            elif has_visuals:
                 for run in paragraph.runs:
                     run.font.size = Pt(15)
 
