@@ -11,6 +11,7 @@ This repository contains a French-language, three-hour software-development trai
 
 ## Model and diagram conventions
 
+- After every modification to `presentation_model.py`, immediately apply `.github/skills/presentation-model-format/SKILL.md` before editing the model again.
 - `PRESENTATION_MODEL["slides"]` is an ordered list containing content slides and `section_divider` records; its order is authoritative, so do not store slide numbers in the model. The renderer numbers content slides by their order and section dividers sequentially from `01`.
 - Content slides may use exactly one of `points` (bullets), `content` (plain text, with lines beginning `-` rendered as bullets), or `code` (syntax-highlighted source).
 - Use `demande` rather than `ordre`, and `analyse` rather than `examen`, for learner-facing medical-laboratory content. Preserve technical identifiers and API routes where they are part of an interface contract.
