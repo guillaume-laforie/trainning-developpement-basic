@@ -10,16 +10,16 @@
   <line x1="170" y1="211" x2="218" y2="211" stroke="#7c8fb3" stroke-width="4"/>
   <circle cx="238" cy="211" r="22" fill="#1c4fd7"/>
   <text x="238" y="217" text-anchor="middle" fill="#fff" font-family="Arial" font-size="14" font-weight="700">1</text>
-  <text x="238" y="260" text-anchor="middle" fill="#091c59" font-family="Arial" font-size="14" font-weight="700">commit1</text>
+  <text x="238" y="260" text-anchor="middle" fill="#091c59" font-family="Arial" font-size="14" font-weight="700">commit 1</text>
   <line x1="260" y1="211" x2="342" y2="211" stroke="#7c8fb3" stroke-width="4"/>
   <circle cx="364" cy="211" r="22" fill="#698e46"/>
   <text x="364" y="217" text-anchor="middle" fill="#fff" font-family="Arial" font-size="14" font-weight="700">2</text>
-  <text x="364" y="260" text-anchor="middle" fill="#091c59" font-family="Arial" font-size="14" font-weight="700">commit2</text>
+  <text x="364" y="260" text-anchor="middle" fill="#091c59" font-family="Arial" font-size="14" font-weight="700">commit 2</text>
   <rect x="404" y="144" width="62" height="34" rx="10" fill="#963c8c"/>
   <text x="435" y="166" text-anchor="middle" fill="#fff" font-family="Arial" font-size="13" font-weight="700">v1</text>
   <line x1="386" y1="211" x2="466" y2="211" stroke="#7c8fb3" stroke-width="4"/>
   <circle cx="488" cy="211" r="22" fill="#963c8c"/>
   <text x="488" y="217" text-anchor="middle" fill="#fff" font-family="Arial" font-size="14" font-weight="700">3</text>
-  <text x="488" y="260" text-anchor="middle" fill="#091c59" font-family="Arial" font-size="14" font-weight="700">commit3</text>
+  <text x="488" y="260" text-anchor="middle" fill="#091c59" font-family="Arial" font-size="14" font-weight="700">commit 3</text>
   <text x="320" y="342" text-anchor="middle" fill="#505050" font-family="Arial" font-size="14">Chaque commit décrit une étape vérifiable du changement.</text>
 </svg>

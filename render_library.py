@@ -5,6 +5,7 @@ import math
 import re
 import textwrap
 import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta
 from decimal import Decimal
 from pathlib import Path
 
@@ -1100,11 +1101,33 @@ def _add_content_slide(presentation, layouts, slide_model, slide_number):
     )
 
 
-def render_presentation(model, template_path=DEFAULT_TEMPLATE, output_path=DEFAULT_OUTPUT):
+def render_presentation(
+    model,
+    template_path=DEFAULT_TEMPLATE,
+    output_path=DEFAULT_OUTPUT,
+    *,
+    date=None,
+    start_time=None,
+):
     """Render a presentation model with the title, toc, part-title and content layouts."""
     _validate_model(model)
     template_path = Path(template_path)
     output_path = Path(output_path)
+    render_datetime = datetime.now()
+    date = date if date is not None else render_datetime.strftime("%d/%m/%Y")
+    start_time = (
+        start_time if start_time is not None else render_datetime.strftime("%H:%M")
+    )
+    if not isinstance(date, str) or not re.fullmatch(r"\d{2}/\d{2}/\d{4}", date):
+        raise ValueError("Render date must use DD/MM/YYYY format.")
+    try:
+        datetime.strptime(date, "%d/%m/%Y")
+    except ValueError as exc:
+        raise ValueError("Render date must be a valid calendar date in DD/MM/YYYY format.") from exc
+    if not isinstance(start_time, str) or not re.fullmatch(
+        r"(?:[01]\d|2[0-3]):[0-5]\d", start_time
+    ):
+        raise ValueError("Render start_time must use HH:MM (24-hour) format.")
     if not template_path.is_file():
         raise FileNotFoundError(f"PowerPoint template not found: {template_path}")
 
@@ -1121,12 +1144,14 @@ def render_presentation(model, template_path=DEFAULT_TEMPLATE, output_path=DEFAU
     cover = presentation.slides[0]
     cover_model = model["slides"][0]
     _set_placeholder(cover, 10, model["title"])
-    _set_placeholder(cover, 12, model.get("date", ""))
+    _set_placeholder(cover, 12, date)
     _set_placeholder(cover, 13, model["subtitle"])
     cover_notes = cover_model["speaker_notes"].strip()
     cover_notes += f"\n\nTemps suggéré : {cover_model['minutes']:g} min."
     _set_notes(cover, cover_notes)
 
+    presentation_start = datetime.strptime(start_time, "%H:%M")
+    elapsed_minutes = cover_model["minutes"]
     _add_toc_slide(
         presentation,
         layouts["toc"],
@@ -1142,13 +1167,19 @@ def render_presentation(model, template_path=DEFAULT_TEMPLATE, output_path=DEFAU
             divider = presentation.slides.add_slide(layouts["part title"])
             _set_placeholder(divider, 10, slide_model["title"])
             _set_placeholder(divider, 11, f"{section_index:02d}")
-            _set_notes(divider, f"Transition vers la partie : {slide_model['title']}.")
+            section_start = presentation_start + timedelta(minutes=elapsed_minutes)
+            _set_notes(
+                divider,
+                f"Heure prévue : {section_start:%H h %M}.\n"
+                f"Transition vers la partie : {slide_model['title']}.",
+            )
         elif slide_model.get("type") == "interlude":
             content_number += 1
             _add_interlude_slide(presentation, layouts["part title"], slide_model)
         else:
             content_number += 1
             _add_content_slide(presentation, layouts, slide_model, content_number)
+        elapsed_minutes += slide_model.get("minutes", 0)
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     presentation.save(str(output_path))
@@ -1161,8 +1192,24 @@ def main():
     parser = argparse.ArgumentParser(description="Render the Product Owner training presentation.")
     parser.add_argument("--template", type=Path, default=DEFAULT_TEMPLATE)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument(
+        "--date",
+        help="Cover date in DD/MM/YYYY format (defaults to the current local date).",
+    )
+    parser.add_argument(
+        "--start-time",
+        help="Presentation start time in HH:MM format (defaults to the current local time).",
+    )
     args = parser.parse_args()
-    print(render_presentation(PRESENTATION_MODEL, args.template, args.output))
+    print(
+        render_presentation(
+            PRESENTATION_MODEL,
+            args.template,
+            args.output,
+            date=args.date,
+            start_time=args.start_time,
+        )
+    )
 
 
 if __name__ == "__main__":

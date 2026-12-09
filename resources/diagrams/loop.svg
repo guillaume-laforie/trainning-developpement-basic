@@ -32,7 +32,7 @@
      inkscape:window-maximized="1"
      inkscape:current-layer="svg11" />
   <title
-     id="title1">RÉPÉTER LE TRAITEMENT POUR CHAQUE Analyse</title>
+     id="title1">RÉPÉTER LE TRAITEMENT POUR CHAQUE ANALYSE</title>
   <desc
      id="desc1">Traitement répété de chaque analyse</desc>
   <rect
@@ -50,7 +50,7 @@
      font-family="Arial"
      font-size="18"
      font-weight="700"
-     id="text1">RÉPÉTER LE TRAITEMENT POUR CHAQUE Analyse</text>
+     id="text1">RÉPÉTER LE TRAITEMENT POUR CHAQUE ANALYSE</text>
   <rect
      x="44"
      y="150"
@@ -75,7 +75,7 @@
      fill="#505050"
      font-family="Arial"
      font-size="14"
-     id="text3">d'analyse</text>
+     id="text3">d'analyses</text>
   <text
      x="109"
      y="238"
@@ -158,7 +158,7 @@
      fill="#505050"
      font-family="Arial"
      font-size="14"
-     id="text9">Valider le résulat</text>
+     id="text9">valider le résultat</text>
   <line
      x1="340.75903"
      y1="275.25861"
@@ -191,5 +191,5 @@
      font-family="Arial"
      font-size="15"
      font-weight="700"
-     id="text11">Répéter jusqu'a la dernière analyse</text>
+     id="text11">Répéter jusqu'à la dernière analyse</text>
 </svg>

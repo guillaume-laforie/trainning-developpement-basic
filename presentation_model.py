@@ -3,7 +3,6 @@
 PRESENTATION_MODEL = {
     "title": "Comprendre le développement informatique",
     "subtitle": "Formation Product Owner — 3 heures",
-    "date": "10/12/2026",
     "diagram_prompt_defaults": {
         "audience": "Product Owners francophones travaillant sur des logiciels de gestion de laboratoires médicaux.",
         "rendering_instructions": """\
@@ -26,15 +25,15 @@ Cette formation ne vise pas l'apprentissage du code. Elle vise le vocabulaire, l
         {
             "title": "Pourquoi cette formation ?",
             "points": [
-                "comprendre les concepts techniques",
-                "avoir des bases de programation",
-                "être capable de dialoguer avec les développeurs",
-                "être capable de requeter basiquemetn une base de données",
+                "Comprendre les concepts techniques",
+                "Avoir des bases de programmation",
+                "Être capable de dialoguer avec les développeurs",
+                "Être capable de requêter simplement une base de données",
             ],
             "speaker_notes": """\
 L'objectif est de rendre les échanges quotidiens plus précis.
-Exemple : 'Ajouter Priorité clinique à la demande' peut être décrit comme une demande simple, mais elle peut toucher l'écran, l'API, la base de données, les trames HL7/ASTM, les tests et les migrations.
-À la fin, les Product Owners pourront poser les bonnes questions : quelle couche est concernée ? quelles données sont modifiées ? quelle intégration est impactée ? quelle validation est nécessaire ?
+Exemple : demander l'ajout du champ « Priorité clinique » peut sembler simple, mais cette évolution peut toucher l'écran, l'API, la base de données, les trames HL7/ASTM, les tests et les migrations.
+À la fin, les Product Owners pourront poser les bonnes questions : quelles couches sont concernées ? Quelles données sont modifiées ? Quelle intégration est impactée ? Quelle validation est nécessaire ?
 """,
             "minutes": 2,
         },
@@ -51,7 +50,7 @@ Exemple : 'Ajouter Priorité clinique à la demande' peut être décrit comme un
 Turing propose un modèle théorique : une machine peut suivre des instructions sur des symboles.
 Les premiers ordinateurs rendent possible l'exécution mécanique de ces instructions.
 Internet permet aux machines de communiquer.
-voici les ordres de grandeur: 1936 (bombe britaique) : 100-300 rotation/s, eniac (5000 addition/s, 200 octet); ibm system/360 1946 (1-3 Millions Istruction per second, 1Mo ram, ~20Mo); pc moderne (>100 milliard d'op/s, 256 Go ram, 3To)
+Voici quelques ordres de grandeur : la Bombe britannique (1936) effectuait 100 à 300 rotations/s ; l'ENIAC (1940-50) réalisait 5 000 additions/s avec 200 octets de mémoire ; l'IBM System/360 (1946) exécutait 1 à 3 millions d'instructions par seconde, avec 1 Mo de RAM et environ 20 Mo de stockage ; un PC moderne dépasse 100 milliards d'opérations/s et dispose de 256 Go de RAM et de 3 To de stockage.
 Les applications web rendent ces capacités utilisables depuis un navigateur ou une interface utilisateur.
 """,
             "minutes": 2,
@@ -125,10 +124,10 @@ le CPU est central accède aux autre composant, le réseaux permettant de commun
             "points": [
                 "Un programme est une suite d'instructions ordonnée.",
                 "Lire une donnée",
-                "Modifier une données",
+                "Modifier une donnée",
                 "Enregistrer une donnée",
                 "Afficher une donnée",
-                "etc...",
+                "etc.",
             ],
             "speaker_notes": """\
 Un programme est une suite d'instructions ordonnée.
@@ -139,7 +138,7 @@ Le langage humain et le code sont différents : le code décrit précisément le
         {
             "title": "Les variables : des données nommées",
             "points": [
-                "Id =P-10452",
+                'Id = "P-10452"',
                 'Nom = "Dupont"',
                 'Priorité = "Urgente"',
                 "Nom_Naissance = Nom",
@@ -155,13 +154,13 @@ Dans le modèle de données, ces valeurs peuvent ensuite être enregistrées dan
         {
             "title": "Les conditions : suivre une règle",
             "points": [
-                "Une condition permet d'appliquer une règle et de conditionner une action en fonction du résutalt.",
+                "Une condition permet d'appliquer une règle et de conditionner une action en fonction du résultat.",
                 "SI : patient existe",
                 'ALORS : Passer la priorité en "Urgent"',
                 "SINON : Afficher l'erreur",
             ],
             "speaker_notes": """\
-Une condition permet d'appliquer une règle et de conditionner une action en focntion du résutalt.
+Une condition permet d'appliquer une règle et de conditionner une action en fonction du résultat.
 """,
             "minutes": 2,
             "diagram": {
@@ -180,7 +179,7 @@ Libellés du schéma : 'UNE CONDITION CHOISIT UNE VOIE' ; 'SI' : 'patient existe
             "title": "Les boucles : répéter les instructions",
             "points": [
                 "Pour chaque analyse : NA, TP, Rh",
-                "résultat : Valider le résulat",
+                "Résultat : valider le résultat",
             ],
             "speaker_notes": """\
 Une boucle répète une action pour chaque élément d'une liste.
@@ -194,8 +193,8 @@ Plus la liste contient d'éléments, plus le traitement demande du temps. Le co�
                 "prompt": """\
 Diapositive : 'Les boucles : répéter les instructions'.
 Intention : Traitement répété de chaque analyse.
-Contexte : Pour chaque analyse : NA, TP, Rh; résultat : Valider le résulat.
-Libellés du schéma : 'RÉPÉTER LE TRAITEMENT POUR CHAQUE Analyse' ; 'Liste' ; 'd'analyse' -> 'POUR CHAQUE' ('Vérifier' ; 'valider') ['Répéter jusqu'a la dernière analyse'].
+Contexte : pour chaque analyse (NA, TP, Rh) ; résultat : valider le résultat.
+Libellés du schéma : 'RÉPÉTER LE TRAITEMENT POUR CHAQUE ANALYSE' ; 'Liste' ; 'd'analyses' ; 'POUR CHAQUE' ; 'Vérifier' ; 'valider' ; 'Répéter jusqu'à la dernière analyse'.
 """,
             },
         },
@@ -219,8 +218,8 @@ VerifierPatient() peut vérifier plusieurs informations ; CalculerAge() peut pre
                 "prompt": """\
 Diapositive : 'Les fonctions : donner un nom à une action'.
 Intention : Entrées transmises à une fonction et résultat produit.
-Contexte : VerifierPatient() : Identité + dossier; CalculerAge() : Date de naissance; CreerOrdre() : Patient + examens.
-Libellés du schéma : 'UNE FONCTION NOMMÉE RÉUTILISE UNE ACTION' ; 'Entrées' ; 'patient + analyses' ; 'FONCTION' ; 'CreerDamnde()' ; 'vérifier · enregistrer' ; 'Résultat' ; 'demande confirmé' ; 'Un nom masque les étapes et facilite leur réutilisation.'.
+Contexte : VerifierPatient() : identité + dossier ; CalculerAge() : date de naissance ; CreerDemande() : patient + analyses.
+Libellés du schéma : 'UNE FONCTION NOMMÉE RÉUTILISE UNE ACTION' ; 'Entrées' ; 'patient + analyses' ; 'FONCTION' ; 'CreerDemande()' ; 'vérifier · enregistrer' ; 'Résultat' ; 'demande confirmée' ; 'Un nom masque les étapes et facilite leur réutilisation.'.
 """,
             },
         },
@@ -281,7 +280,7 @@ Libellés du schéma : 'QUATRE BRIQUES POUR DÉCRIRE UN PROGRAMME' ; 'VARIABLE' 
         },
         {"type": "section_divider", "title": "Les langages de programmation"},
         {
-            "title": "Qu'est ce qu'un langage de programmation?",
+            "title": "Qu'est-ce qu'un langage de programmation ?",
             "content": "Un langage de programmation est une abstraction qui permet à un humain de décrire un traitement complexe à partir d'un nombre limité de concepts (variables, conditions, boucles, fonctions), sans avoir à manipuler directement les instructions élémentaires de la machine.",
             "speaker_notes": """\
 """,
@@ -323,17 +322,17 @@ Base de données : plusieurs Go
             "minutes": 1,
         },
         {
-            "title": "Pourquoi l'hexadécimal?",
+            "title": "Pourquoi l'hexadécimal ?",
             "content": """\
 Le binaire devient vite difficile à lire :
 - 1100101010111110
 
-Les informaticiens utilisent alors l'hexadécimal (base 16):
+Les informaticiens utilisent alors l'hexadécimal (base 16) :
 - 0123456789ABCDEF
 
 Exemple :
 - 0b11001010
-- 0xCA = 12*16+10
+- 0xCA = 12 × 16 + 10
 - 202
 """,
             "speaker_notes": """\
@@ -343,9 +342,9 @@ Exemple :
         {
             "title": "Pourquoi existe-t-il plusieurs langages ?",
             "points": [
-                "C# : Logique serveur",
-                "TypeScript : Interface Angular",
-                "SQL : Données",
+                "C# : logique serveur",
+                "TypeScript : interface Angular",
+                "SQL : données",
                 "PowerShell : Automatisation",
             ],
             "speaker_notes": """\
@@ -444,7 +443,7 @@ Expliquer que beaucoup de technologies modernes utilisent une solution interméd
                 "Navigateur : TypeScript + Angular",
                 "Serveur : C# + ASP.NET Core",
                 "BDD : SQL + MariaDB",
-                "Installation et support: PowerShell",
+                "Installation et support : PowerShell",
             ],
             "speaker_notes": """\
 Présenter le trajet d'une donnée pour introduire les technologies.
@@ -540,25 +539,25 @@ Dans l'application, une règle métier côté serveur doit être contrôlée par
             "minutes": 3,
         },
         {
-            "title": "environement de développement",
+            "title": "Environnement de développement",
             "content": """\
-                Il est possible de développer avec notepad et de lancer les outils en ligne de commande.
-                Il est généralement plus simpe d'utiliser des IDE
+Il est possible de développer avec Notepad et de lancer les outils en ligne de commande.
+Il est généralement plus simple d'utiliser un IDE.
                  """,
             "speaker_notes": """\
-            IDE = Integrated development environment
+IDE signifie « environnement de développement intégré » (Integrated Development Environment).
 """,
             "minutes": 1,
         },
         {"type": "section_divider", "title": "Développement collaboratif"},
         {
-            "title": "Pourquoi Git/TFS/SVN/CVS existent ?",
+            "title": "Pourquoi Git, TFS, SVN et CVS existent-ils ?",
             "content": """\
-                plusieurs besoins:
-                - Conservation de l'hitorique
-                - Traçabilité
-                - Travail colaboratif
-                 """,
+Plusieurs besoins :
+- Conservation de l'historique
+- Traçabilité
+- Travail collaboratif
+""",
             "speaker_notes": """\
 Avant Git, partager un fichier pouvait écraser le travail d'un autre développeur.
 Git conserve les modifications sous forme d'historique. Il permet de savoir qui a changé quoi, de revenir à une version et de fusionner les contributions.
@@ -580,9 +579,9 @@ Libellés du schéma : 'DE FICHIERS ÉCRASÉS À L'HISTORIQUE PARTAGÉ' ; 'SANS 
         {
             "title": "Repository, commits, branches, tags",
             "points": [
-                "Repository : il sagit du rojet complet",
-                "Commit : c'est un changement de un ou plusieurs fichiers",
-                "Tags : étiquette figeant un état de tous les fichiers",
+                "Repository : le projet complet",
+                "Commit : une modification d'un ou de plusieurs fichiers",
+                "Tag : étiquette associée à un état du repository",
             ],
             "speaker_notes": """\
 Un repository est un espace de stockage du code.
@@ -599,15 +598,15 @@ L'historique permet aux développeurs de comprendre la progression et aux équip
 Diapositive : 'Repository, commits, branches, tags'.
 Intention : Repository et progression du changement à travers des commits et tags (sans branches).
 Contexte : Repository : Projet complet; 3 Commits et un tag sur le commit 2.
-Libellés du schéma : 'UN REPOSITORY CONTIENT UN HISTORIQUE DE COMMITS' ; 'REPOSITORY' ; 'projet complet' ; 'COMMITS' ; 'commit1' 'commit2'/tag 'v1' - 'commit3' ; 'Chaque commit décrit une étape vérifiable du changement.'.
+Libellés du schéma : 'UN REPOSITORY CONTIENT UN HISTORIQUE DE COMMITS' ; 'REPOSITORY' ; 'projet complet' ; 'COMMITS' ; 'commit 1' ; 'commit 2' / tag 'v1' ; 'commit 3' ; 'Chaque commit décrit une étape vérifiable du changement.'.
 """,
             },
         },
         {
             "title": "Les branches : isoler une évolution",
             "points": [
-                "Branch : divergence/copie du repository à un isntant donné",
-                "Merge : fusion d'une branche (copiée) dans une autre",
+                "Branch : ligne de travail issue du repository",
+                "Merge : fusion d'une branche dans une autre",
             ],
             "speaker_notes": """\
 Une branche crée une ligne de travail indépendante.
@@ -769,13 +768,13 @@ C'est pourquoi certains développeurs préfèrent effectuer un FETCH avant de d�
         },
         {"type": "interlude", "content": "Démonstration", "minutes": 10},
         {"type": "interlude", "content": "Exercice", "minutes": 10},
-        {"type": "section_divider", "title": "Architecture Web moderne"},
+        {"type": "section_divider", "title": "Architecture web moderne"},
         {
-            "title": "Principe client / serveur / Base de Données",
+            "title": "Principe client / serveur / base de données",
             "points": [
-                "CLIENT : Navigateur- Angular",
-                "SERVEUR : API - ASP.NET Core",
-                "BDD : Données - MariaDB",
+                "CLIENT : navigateur et Angular",
+                "SERVEUR : API et ASP.NET Core",
+                "BASE DE DONNÉES : MariaDB",
             ],
             "speaker_notes": """\
 Le client est l'application utilisée par l'utilisateur. Le serveur reçoit une demande, applique les règles, accède aux données et renvoie une réponse.
@@ -788,8 +787,8 @@ Le navigateur ne doit pas être considéré comme la seule source de vérité : 
                 "state": "to_review",
                 "prompt": """\
 Diapositive : 'Principe client / serveur / Base de Données'.
-Intention : Architecture simplfiée d'une application web avec un client laptop/navigateur un serveur et une bdd ces deux dernier dans un espace 'serveur'
-Contexte : CLIENT : Navigateur; SERVEUR : API WEB; DATAs : Base de données SQL.
+Intention : Architecture simplifiée d'une application web composée d'un client (navigateur), d'un serveur (API métier) et d'une base de données.
+Contexte : CLIENT : navigateur; SERVEUR : API web; BASE DE DONNÉES : SQL.
 Libellés du schéma : 'LE CLIENT DEMANDE, LE SERVEUR DÉCIDE, LA BASE PERSISTE' ; 'CLIENT' ; 'Navigateur' ; 'saisie + affichage' ; 'SERVEUR' ; 'API métier' ; 'règles + données' ; 'DATA' ; 'Persistance'.
 """,
             },
@@ -798,8 +797,8 @@ Libellés du schéma : 'LE CLIENT DEMANDE, LE SERVEUR DÉCIDE, LA BASE PERSISTE'
             "title": "Responsabilités du Front-End",
             "points": [
                 "AFFICHER : Écrans et données",
-                "SAISIR : Capter les intéractions utilisateur",
-                "PRE-VALIDER : pré validier les saisies utilisateur pour un rendu rapide",
+                "SAISIR : Capturer les interactions avec l'utilisateur",
+                "PRÉVALIDER : Vérifier les saisies pour un retour immédiat",
                 "APPELER : contacter le serveur et traiter les réponses",
             ],
             "speaker_notes": """\
@@ -813,7 +812,7 @@ Certaines validations sont répétées côté serveur pour éviter qu'une demand
         {
             "title": "Responsabilités du Back-End",
             "points": [
-                "RECEVOIR : recevoir les demande du Front-End",
+                "RECEVOIR : les demandes du Front-End",
                 "VALIDER : Appliquer les règles métier",
                 "ORCHESTRER : organiser le traitement par fonction/module",
                 "PERSISTER : Appeler la base de données",
@@ -830,8 +829,8 @@ Il renvoie une réponse structurée : succès ou erreur, avec les informations u
             "title": "Responsabilités de la base de données",
             "points": [
                 "PERSISTANCE : garantir la sauvegarde",
-                "CROISER : Utilisier les relations pour croiser les données",
-                "CONTRAINTES : Vérifier 'intégrité",
+                "CROISER : utiliser les relations pour croiser les données",
+                "CONTRAINTES : vérifier l'intégrité",
             ],
             "speaker_notes": """\
 MariaDB stocke les données structurées et garantit des relations cohérentes.
@@ -986,10 +985,10 @@ La différence fondamentale est la notion de relation entre les tables, qui perm
                 "Sample : échantillon lié à la demande",
             ],
             "speaker_notes": """\
-Dans notre application laboratoire, les informations sont réparties par domaine métier.
+Dans notre application de laboratoire, les informations sont réparties par domaine métier.
 
 Les patients sont stockés dans la table Patient.
-Les ordres sont stockés dans PatientOrder.
+Les demandes sont stockées dans PatientOrder.
 Les échantillons sont stockés dans Sample.
 
 Cette organisation évite les répétitions inutiles.
@@ -1017,13 +1016,13 @@ Libellés du schéma : 'UN MODÈLE DE DONNÉES RELIE DES TABLES' ; 'PATIENT' ; '
 Une relation relie deux tables de la base de données.
 La cardinalité décrit combien d'objets peuvent être associés de chaque côté de la relation.
 Dans notre modèle :
-- Un patient peut avoir plusieurs ordres au cours du temps.
-- Un ordre appartient toujours à un seul patient.
+- Un patient peut avoir plusieurs demandes au cours du temps.
+- Une demande appartient toujours à un seul patient.
 
 On parle d'une relation 1 vers N (un à plusieurs).
 De même :
-- Un ordre peut contenir plusieurs échantillons.
-- Un échantillon appartient toujours à un seul ordre.
+- Une demande peut contenir plusieurs échantillons.
+- Un échantillon appartient toujours à une seule demande.
 
 Les cardinalités représentent en réalité les règles métier du système.
 En regardant uniquement ce diagramme, on comprend déjà une partie importante du fonctionnement métier d'un laboratoire.
