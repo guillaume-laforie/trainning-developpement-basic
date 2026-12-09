@@ -246,21 +246,65 @@ Libellés du schéma : 'QUATRE BRIQUES POUR DÉCRIRE UN PROGRAMME' ; 'VARIABLE' 
             {'type': 'section_divider', 'title': 'Les langages de programmation'},
             {
              'title': "Qu'est ce qu'un langage de programmation?",
-             'points': ["Un langage de programmation est une abstraction qui permet à un humain de décrire un traitement complexe à partir d'un nombre limité de concepts (variables, conditions, boucles, fonctions), sans avoir à manipuler directement les instructions élémentaires de la machine."],
-             'speaker_notes': """\
-""",
-             'minutes': 2,
-             },
-            {
-             'title': "Qu'est ce qu'un langage de programmation?",
              'content': "Un langage de programmation est une abstraction qui permet à un humain de décrire un traitement complexe à partir d'un nombre limité de concepts (variables, conditions, boucles, fonctions), sans avoir à manipuler directement les instructions élémentaires de la machine.",
              'speaker_notes': """\
 """,
              'minutes': 2,
              },
             {
+             'title': "Le langage de la machine",
+             'content': """\
+Un ordinateur ne comprend que deux états :
+- 0 (OFF)
+- 1 (ON)
+Toute l'information est donc représentée en binaire (base 2):
+- 11001010
+- 1*128 1*64 0*32 0*16 1*8 0*4 1*2 0*1
+- 128 + 64 + 8 +2 = 202
+""",
+             'speaker_notes': """\
+""",
+             'minutes': 2,
+             },
+{
+             'title': "Les unités en binaire",
+             'content': """\
+- 1 bit = 0 ou 1
+- 8 bits = 1 octet (byte)
+
+Unités principales :
+- 1 Ko = 1 024 octets
+- 1 Mo = 1 024 Ko
+- 1 Go = 1 024 Mo
+- 1 To = 1 024 Go
+""",
+             'speaker_notes': """\
+Lettre : ~1 octet
+Document : quelques Ko
+Image : quelques Mo
+Base de données : plusieurs Go
+""",
+             'minutes': 2,
+             },
+{
+             'title': "Pourquoi l'hexadécimal?",
+             'content': """\
+Le binaire devient vite difficile à lire :
+- 1100101010111110
+
+Les informaticiens utilisent alors l'hexadécimal (base 16):
+- 0123456789ABCDEF
+
+Exemple :
+- 0b11001010
+- 0xCA = 12*16+10
+- 202
+""",
+             'speaker_notes': """\
+""",
+             'minutes': 2,
+             },            {
              'title': 'Pourquoi existe-t-il plusieurs langages ?',
-             'message': 'Chaque langage est adapté à une technologie ou un usage',
              'points': ['C# : Logique serveur',
                         'TypeScript : Interface Angular',
                         'SQL : Données',
@@ -275,6 +319,91 @@ Un langage est donc un outil, choisi selon les contraintes du composant.
 """,
              'minutes': 2,
              },
+{
+ 'title': "Pourquoi existe-t-il plusieurs types de langages ?",
+ 'content': """\
+Un langage de programmation permet de décrire des traitements exécutés par une machine.
+
+Le processeur ne comprend que le langage machine.
+
+Les programmes doivent donc être traduits avant exécution.
+
+Deux grandes approches :
+- Langages compilés
+- Langages interprétés
+""",
+ 'speaker_notes': """\
+Cette slide introduit le problème fondamental. Les développeurs écrivent du code dans un langage compréhensible par les humains, mais le processeur ne comprend que des instructions machine. Il faut donc une étape de traduction. Historiquement deux approches sont apparues : la compilation et l'interprétation. L'objectif de cette partie est de comprendre ces concepts sans entrer dans les détails techniques.
+""",
+ 'minutes': 2.0,
+},
+{
+ 'title': "Les langages compilés",
+ 'content': """\
+Principe :
+Code source → Compilation → Exécutable → Exécution
+
+Exemples :
+- C
+- C++
+
+Avantages :
+- Très rapide
+- Pas d'interpréteur nécessaire pendant l'exécution
+Inconvénient :
+- Nécessite une phase de compilation
+""",
+ 'speaker_notes': """\
+Comparer la compilation à la traduction complète d'un livre avant sa publication. Une fois le travail effectué, le résultat peut être lu directement. Le programme compilé est déjà traduit pour la machine. C'est souvent l'approche privilégiée pour les applications nécessitant les meilleures performances.
+""",
+ 'minutes': 3.0,
+},
+{
+ 'title': "Les langages interprétés",
+ 'content': """\
+Principe :
+Code source → Interpréteur → Exécution
+
+Exemples :
+- Python
+- PowerShell
+
+Avantages :
+- Développement rapide
+- Pas de compilation préalable
+Inconvénient :
+- Exécution généralement plus lente
+- Dépendance à l'interpréteur
+""",
+ 'speaker_notes': """\
+Comparer cette approche à un interprète humain qui traduit une conversation en temps réel. Chaque instruction est lue puis exécutée au fur et à mesure. Cette approche facilite le développement et l'administration système. PowerShell est un bon exemple connu dans les environnements Windows.
+""",
+ 'minutes': 3.0,
+},
+{
+ 'title': "Le modèle moderne : le bytecode",
+ 'content': """\
+Approche hybride :
+
+Code source
+→ Compilation
+→ Bytecode
+→ Runtime
+→ Machine
+
+Exemples :
+- Java → JVM
+- C# → .NET Runtime
+
+Avantages :
+- Portable
+- Bon compromis entre performance et flexibilité
+""",
+ 'speaker_notes': """\
+Expliquer que beaucoup de technologies modernes utilisent une solution intermédiaire. Le code n'est pas traduit directement en langage machine mais dans un langage intermédiaire appelé bytecode. Celui-ci est ensuite exécuté par un runtime. C'est le modèle utilisé par Java et .NET, deux technologies très répandues en entreprise.
+""",
+ 'minutes': 4.0,
+},
             {
              'title': "Les langages utilisés dans l'entreprise",
              'message': 'Du navigateur au serveur, puis au système sur place',

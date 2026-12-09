@@ -300,6 +300,15 @@ def _code_token_color(token_type):
     return RGBColor(235, 239, 245)
 
 
+def _plain_content_lines(content):
+    lines = []
+    content = content.replace("\r\n", "\n").replace("\r", "\n")
+    for line in content.split("\n"):
+        match = re.match(r"^\s*-\s?(.*)$", line)
+        lines.append((match.group(1) if match else line, match is not None))
+    return lines
+
+
 def _add_code_block(body, code):
     source = textwrap.dedent(code["content"]).replace("\r\n", "\n").replace("\r", "\n")
     source = source.strip("\n")
@@ -747,6 +756,11 @@ def _add_takeaway(slide, message):
 def _add_content_slide(presentation, layouts, slide_model, slide_number):
     bullets = _content_bullets(slide_model)
     body_text = slide_model.get("content", "\n".join(bullets))
+    content_lines = (
+        _plain_content_lines(body_text) if "content" in slide_model else None
+    )
+    if content_lines is not None:
+        body_text = "\n".join(text for text, _ in content_lines)
     code = slide_model.get("code")
     diagram = slide_model.get("diagram")
     pictures = slide_model.get("pictures", [])
@@ -767,11 +781,13 @@ def _add_content_slide(presentation, layouts, slide_model, slide_number):
     if code:
         _add_code_block(body, code)
     else:
-        for paragraph in body.text_frame.paragraphs:
+        for paragraph_index, paragraph in enumerate(body.text_frame.paragraphs):
             paragraph.level = 0
             paragraph.space_after = Pt(5 if has_visuals else 0)
             if "content" in slide_model:
-                paragraph._p.get_or_add_pPr().append(OxmlElement("a:buNone"))
+                properties = paragraph._p.get_or_add_pPr()
+                if not content_lines[paragraph_index][1]:
+                    properties.append(OxmlElement("a:buNone"))
                 for run in paragraph.runs:
                     run.font.size = Pt(18)
             elif has_visuals:

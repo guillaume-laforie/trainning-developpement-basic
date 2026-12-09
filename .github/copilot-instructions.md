@@ -12,7 +12,7 @@ This repository contains a French-language, three-hour software-development trai
 ## Model and diagram conventions
 
 - `PRESENTATION_MODEL["slides"]` is an ordered list containing content slides and `section_divider` records; its order is authoritative, so do not store slide numbers in the model. The renderer numbers content slides by their order and section dividers sequentially from `01`.
-- Content slides may use exactly one of `points` (bullets), `content` (plain text without bullets), or `code` (syntax-highlighted source).
+- Content slides may use exactly one of `points` (bullets), `content` (plain text, with lines beginning `-` rendered as bullets), or `code` (syntax-highlighted source).
 - Use `demande` rather than `ordre`, and `analyse` rather than `examen`, for learner-facing medical-laboratory content. Preserve technical identifiers and API routes where they are part of an interface contract.
 - Shared diagram prompt context belongs in the model's `diagram_prompt_defaults` (`audience` and `rendering_instructions`). Each content slide's optional `diagram` object has `asset`, `alt`, `state`, and a slide-specific `prompt` fragment.
 - Valid diagram states are `reviewed`, `to_update`, and `to_review`. Diagrams currently start as `to_review`.
