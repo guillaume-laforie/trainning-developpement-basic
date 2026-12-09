@@ -506,6 +506,7 @@ PowerShell est souvent utilisé pour automatiser l'installation, la configuratio
 """,
             "minutes": 2,
         },
+        {"type": "interlude", "content": "Exercice", "minutes": 10},
         {
             "title": "C# : exemple en C#",
             "code": {
@@ -766,6 +767,8 @@ C'est pourquoi certains développeurs préfèrent effectuer un FETCH avant de d�
 """,
             "minutes": 2.0,
         },
+        {"type": "interlude", "content": "Démonstration", "minutes": 10},
+        {"type": "interlude", "content": "Exercice", "minutes": 10},
         {"type": "section_divider", "title": "Architecture Web moderne"},
         {
             "title": "Principe client / serveur / Base de Données",
@@ -870,6 +873,7 @@ Libellés du schéma : 'CYCLE D'UNE REQUÊTE WEB' ; 'ANGULAR' ; 'prépare / conf
 """,
             },
         },
+        {"type": "interlude", "content": "Démonstration", "minutes": 10},
         {"type": "section_divider", "title": "Les bases de données"},
         {
             "title": "Pourquoi une base de données ?",
@@ -1177,6 +1181,8 @@ Retenir simplement que les données sont réparties dans plusieurs tables et que
 """,
             "minutes": 2.0,
         },
+        {"type": "interlude", "content": "Démonstration", "minutes": 10},
+        {"type": "interlude", "content": "Exercice", "minutes": 10},
         {
             "type": "section_divider",
             "title": "Pourquoi certaines User Stories coûtent cher ?",

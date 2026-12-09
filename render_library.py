@@ -1,6 +1,7 @@
 """Reusable PowerPoint renderer for the Ascentry presentation model."""
 
 import argparse
+import math
 import re
 import textwrap
 import xml.etree.ElementTree as ET
@@ -67,6 +68,30 @@ def _validate_model(model):
             if not slide.get("title"):
                 raise ValueError("Section divider slides need a title.")
             section_count += 1
+            continue
+        if slide_type == "interlude":
+            content_number += 1
+            content = slide.get("content")
+            if not isinstance(content, str) or len(content.strip().split()) != 1:
+                raise ValueError(
+                    f"Interlude slide {content_number} content must be exactly one word."
+                )
+            minutes = slide.get("minutes")
+            if (
+                isinstance(minutes, bool)
+                or not isinstance(minutes, (int, float))
+                or not math.isfinite(minutes)
+                or minutes <= 0
+            ):
+                raise ValueError(
+                    f"Interlude slide {content_number} minutes must be a positive number."
+                )
+            if "speaker_notes" in slide and not isinstance(
+                slide["speaker_notes"], str
+            ):
+                raise ValueError(
+                    f"Interlude slide {content_number} speaker_notes must be a string."
+                )
             continue
         if slide_type not in {"cover", "content"}:
             raise ValueError(f"Unknown slide type: {slide_type}")
@@ -947,6 +972,31 @@ def _add_takeaway(slide, message):
     return box
 
 
+def _add_interlude_slide(presentation, layout, slide_model):
+    slide = presentation.slides.add_slide(layout)
+    content = slide_model["content"].strip()
+    minutes = slide_model["minutes"]
+    content_placeholder = _set_placeholder(slide, 10, content)
+    duration_placeholder = _set_placeholder(slide, 11, f"({minutes:g} min)")
+
+    for placeholder, font_size in (
+        (content_placeholder, 44),
+        (duration_placeholder, 24),
+    ):
+        placeholder.text_frame.vertical_anchor = MSO_ANCHOR.MIDDLE
+        for paragraph in placeholder.text_frame.paragraphs:
+            paragraph.alignment = PP_ALIGN.CENTER
+            for run in paragraph.runs:
+                run.font.size = Pt(font_size)
+                run.font.bold = placeholder is content_placeholder
+
+    notes = slide_model.get("speaker_notes", "").strip()
+    notes_parts = [notes] if notes else [f"Interlude : {content}."]
+    notes_parts.append(f"Temps suggéré : {minutes:g} min.")
+    _set_notes(slide, "\n\n".join(notes_parts))
+    return slide
+
+
 def _add_content_slide(presentation, layouts, slide_model, slide_number):
     bullets = _content_bullets(slide_model)
     body_text = slide_model.get("content", "\n".join(bullets))
@@ -1071,6 +1121,9 @@ def render_presentation(model, template_path=DEFAULT_TEMPLATE, output_path=DEFAU
             _set_placeholder(divider, 10, slide_model["title"])
             _set_placeholder(divider, 11, f"{section_index:02d}")
             _set_notes(divider, f"Transition vers la partie : {slide_model['title']}.")
+        elif slide_model.get("type") == "interlude":
+            content_number += 1
+            _add_interlude_slide(presentation, layouts["part title"], slide_model)
         else:
             content_number += 1
             _add_content_slide(presentation, layouts, slide_model, content_number)
