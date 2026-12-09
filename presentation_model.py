@@ -656,8 +656,8 @@ Libellés du schéma : 'PROPOSER · RELIRE · TESTER · FUSIONNER' ; 'CHANGEMENT
             },
         },
         {
- 'title': "Les particularités de Git",
- 'content': """\
+            "title": "Les particularités de Git",
+            "content": """\
 Git a été conçu pour faciliter le travail collaboratif.
 
 Ses principales caractéristiques :
@@ -671,15 +671,15 @@ Ses principales caractéristiques :
 Conséquence :
 Les équipes peuvent travailler en parallèle sur de nombreuses fonctionnalités.
 """,
- 'speaker_notes': """\
+            "speaker_notes": """\
 Avant Git, de nombreux systèmes de gestion de source reposaient sur un serveur central contenant l'unique copie complète du projet.
 Git adopte une autre approche : chaque développeur possède une copie intégrale du dépôt, y compris tout l'historique.
 Cette architecture favorise le travail en parallèle. Dans Git, créer une branche est une opération très légère. Les développeurs créent donc fréquemment une branche par User Story, bug ou fonctionnalité.
 L'autre différence importante est que la plupart des opérations sont réalisées localement, ce qui améliore les performances et permet de continuer à travailler même en cas d'indisponibilité du serveur central.
 Cette philosophie explique pourquoi aujourd'hui les workflows modernes reposent largement sur les branches, les Pull Requests et les revues de code.
 """,
- 'minutes': 3.0,
-},
+            "minutes": 3.0,
+        },
         {"type": "section_divider", "title": "Architecture Web moderne"},
         {
             "title": "Principe client / serveur / Base de Données",
@@ -696,40 +696,12 @@ Le navigateur ne doit pas être considéré comme la seule source de vérité : 
             "diagram": {
                 "asset": "resources/diagrams/client-server.svg",
                 "alt": "Requête du client et réponse du serveur applicatif",
-                "state": "to_update",
-                "prompt": """\
-Diapositive : 'Principe client / serveur'.
-Intention : Requête du client et réponse du serveur applicatif.
-Contexte : CLIENT : Navigateur Angular; REQUÊTE : Créer la demande; SERVEUR : API ASP.NET Core; RÉPONSE : Résultat.
-Libellés du schéma : 'LE CLIENT DEMANDE, LE SERVEUR DÉCIDE' ; 'CLIENT' ; 'Navigateur' ; 'saisie + affichage' ; 'SERVEUR' ; 'API métier' ; 'règles + données' ; 'REQUÊTE' ; 'RÉPONSE' ; 'Les règles sensibles sont vérifiées côté serveur.'.
-""",
-            },
-        },
-        {
-            "title": "Architecture globale cible",
-            "points": [
-                "ANGULAR : Front-End",
-                "ASP.NET CORE : Back-End / API",
-                "MARIADB : Base de données",
-                "HL7 / ASTM / REST : Protocoles",
-            ],
-            "speaker_notes": """\
-Architecture cible : Angular pour l'interface, ASP.NET Core pour les API et les règles, MariaDB pour les données.
-HL7 et ASTM permettent les échanges avec les systèmes et équipements. REST permet des intégrations API.
-Le produit est généralement déployé on premise : les composants sont installés dans l'environnement du laboratoire.
-Cette vue doit devenir un réflexe lors de l'analyse d'une User Story.
-""",
-            "minutes": 5,
-            "diagram": {
-                "asset": "resources/diagrams/architecture.svg",
-                "alt": "Couches Angular, ASP.NET Core et MariaDB, avec intégrations "
-                "métier",
                 "state": "to_review",
                 "prompt": """\
-Diapositive : 'Architecture globale cible'.
-Intention : Couches Angular, ASP.NET Core et MariaDB, avec intégrations métier.
-Contexte : ANGULAR : Front-End; ASP.NET CORE : Back-End / API; MARIADB : Base de données; HL7 / ASTM / REST : Protocoles.
-Libellés du schéma : 'ARCHITECTURE CIBLE DE LAB COMPOSER' ; 'Angular · Front-End' ; 'ASP.NET Core · API' ; 'MariaDB · Données' ; 'Intégrations : HL7 · ASTM · REST'.
+Diapositive : 'Principe client / serveur / Base de Données'.
+Intention : Architecture simplfiée d'une application web avec un client laptop/navigateur un serveur et une bdd ces deux dernier dans un espace 'serveur'
+Contexte : CLIENT : Navigateur; SERVEUR : API WEB; DATAs : Base de données SQL.
+Libellés du schéma : 'LE CLIENT DEMANDE, LE SERVEUR DÉCIDE, LA BASE PERSISTE' ; 'CLIENT' ; 'Navigateur' ; 'saisie + affichage' ; 'SERVEUR' ; 'API métier' ; 'règles + données' ; 'DATA' ; 'Persistance'.
 """,
             },
         },
@@ -737,9 +709,9 @@ Libellés du schéma : 'ARCHITECTURE CIBLE DE LAB COMPOSER' ; 'Angular · Front-
             "title": "Responsabilités du Front-End",
             "points": [
                 "AFFICHER : Écrans et données",
-                "SAISIR : Patient + analyses",
-                "VALIDER : Champs obligatoires",
-                "APPELER : API REST",
+                "SAISIR : Capter les intéractions utilisateur",
+                "PRE-VALIDER : pré validier les saisies utilisateur pour un rendu rapide",
+                "APPELER : contacter le serveur et traiter les réponses",
             ],
             "speaker_notes": """\
 Le Front-End Angular affiche les écrans, organise la saisie et fournit les retours immédiats.
@@ -752,10 +724,10 @@ Certaines validations sont répétées côté serveur pour éviter qu'une demand
         {
             "title": "Responsabilités du Back-End",
             "points": [
-                "RECEVOIR : Requête HTTP",
-                "VALIDER : Règles métier",
-                "ORCHESTRER : Services",
-                "PERSISTER : Base de données",
+                "RECEVOIR : recevoir les demande du Front-End",
+                "VALIDER : Appliquer les règles métier",
+                "ORCHESTRER : organiser le traitement par fonction/module",
+                "PERSISTER : Appeler la base de données",
             ],
             "speaker_notes": """\
 Le Back-End reçoit les demandes via des API.
@@ -768,29 +740,16 @@ Il renvoie une réponse structurée : succès ou erreur, avec les informations u
         {
             "title": "Responsabilités de la base de données",
             "points": [
-                "TABLES : Patient • Demande • Analyse",
-                "LIENS : Relations",
-                "CONTRAINTES : Doublons • intégrité",
-                "TRANSACTIONS : Tout ou rien",
+                "PERSISTANCE : garantir la sauvegarde",
+                "CROISER : Utilisier les relations pour croiser les données",
+                "CONTRAINTES : Vérifier 'intégrité",
             ],
             "speaker_notes": """\
 MariaDB stocke les données structurées et garantit des relations cohérentes.
-Un patient peut être lié à plusieurs demandes ; une demande peut contenir plusieurs analyses.
 Les contraintes empêchent certaines erreurs : identifiant absent, relation invalide, doublon.
-Les transactions permettent de valider ensemble plusieurs écritures liées.
+
 """,
             "minutes": 4,
-            "diagram": {
-                "asset": "resources/diagrams/relational-db.svg",
-                "alt": "Tables reliées et transactions garantissant les données",
-                "state": "to_review",
-                "prompt": """\
-Diapositive : 'Responsabilités de la base de données'.
-Intention : Tables reliées et transactions garantissant les données.
-Contexte : TABLES : Patient • Demande • Analyse; LIENS : Relations; CONTRAINTES : Doublons • intégrité; TRANSACTIONS : Tout ou rien.
-Libellés du schéma : 'UNE BASE STRUCTURE, RELIE ET PROTÈGE' ; 'TABLES' ; 'Patient · Demande · Analyse' ; 'relations entre données' ; 'contraintes d'intégrité' ; 'TRANSACTIONS' ; 'modifications cohérentes' ; 'plusieurs utilisateurs' ; 'stockage durable' ; 'Les règles empêchent une donnée invalide ou incomplète.'.
-""",
-            },
         },
         {
             "title": "Cycle complet d'une requête",
@@ -822,38 +781,6 @@ Diapositive : 'Cycle complet d'une requête'.
 Intention : Cycle entre utilisateur, Angular, API et base de données.
 Contexte : Utilisateur : Clique; Angular : Prépare; API : Valide; BDD : Enregistre; API : Répond; Angular : Confirme.
 Libellés du schéma : 'CYCLE D'UNE REQUÊTE WEB' ; 'ANGULAR' ; 'prépare / confirme' ; 'API' ; 'valide / répond' ; 'BASE' ; 'enregistre' ; 'UTILISATEUR' ; 'clique / voit' ; 'REQUÊTE' ; 'RÉPONSE'.
-""",
-            },
-        },
-        {
-            "title": "Exemple réel : création d'une demande",
-            "points": [
-                "1 : Saisie",
-                "2 : POST /orders",
-                "3 : Vérification",
-                "4 : INSERT",
-                "5 : 202 + ID",
-                "6 : Confirmation",
-            ],
-            "speaker_notes": """\
-Le biologiste saisit un patient et les analyses.
-Angular envoie une requête API pour créer la demande.
-ASP.NET Core vérifie les données et les règles métier.
-MariaDB enregistre la demande et ses analyses.
-La réponse contient l'identifiant ou les informations nécessaires.
-Angular affiche enfin que la demande est enregistrée.
-Si une étape échoue, l'utilisateur doit recevoir un message utile sans demande partiellement créée.
-""",
-            "minutes": 5,
-            "diagram": {
-                "asset": "resources/diagrams/order-creation.svg",
-                "alt": "Étapes de création d’une demande entre saisie et confirmation",
-                "state": "to_review",
-                "prompt": """\
-Diapositive : 'Exemple réel : création d'une demande'.
-Intention : Étapes de création d’une demande entre saisie et confirmation.
-Contexte : 1 : Saisie; 2 : POST /orders; 3 : Vérification; 4 : INSERT; 5 : 202 + ID; 6 : Confirmation.
-Libellés du schéma : 'CRÉER UNE DEMANDE : DU CLIC À LA CONFIRMATION' ; '1 · SAISIE' ; 'analyses' ; '2 · POST /orders' ; 'requête API' ; '3–4 · VALIDER' ; 'puis INSERT' ; '5–6 · RÉPONSE' ; '202 + ID · écran' ; 'Chaque étape peut échouer et doit être testée.'.
 """,
             },
         },

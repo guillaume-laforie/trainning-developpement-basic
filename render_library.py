@@ -416,6 +416,31 @@ def _svg_color(value, default):
     return RGBColor.from_string(color[1:].upper())
 
 
+def _svg_length(value, default=0):
+    if value is None:
+        return default
+    match = re.fullmatch(
+        r"\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*(px|pt|pc|mm|cm|in|em|ex|%)?\s*",
+        str(value),
+        re.IGNORECASE,
+    )
+    if not match:
+        return default
+    number = float(match.group(1))
+    unit = (match.group(2) or "px").lower()
+    scale = {
+        "px": 1,
+        "pt": 96 / 72,
+        "pc": 16,
+        "mm": 96 / 25.4,
+        "cm": 96 / 2.54,
+        "in": 96,
+        "em": 16,
+        "ex": 8,
+    }.get(unit)
+    return number * scale if scale is not None else number
+
+
 def _add_svg_diagram(slide, diagram, slide_number):
     asset_path = ROOT / diagram["asset"]
     svg_root = ET.parse(asset_path).getroot()
@@ -442,11 +467,11 @@ def _add_svg_diagram(slide, diagram, slide_number):
 
         shape = None
         if tag == "rect":
-            x = float(element.get("x", 0)) - origin_x
-            y = float(element.get("y", 0)) - origin_y
-            width = float(element.get("width", 0))
-            height = float(element.get("height", 0))
-            radius = float(element.get("rx", 0))
+            x = _svg_length(element.get("x", 0)) - origin_x
+            y = _svg_length(element.get("y", 0)) - origin_y
+            width = _svg_length(element.get("width", 0))
+            height = _svg_length(element.get("height", 0))
+            radius = _svg_length(element.get("rx", 0))
             shape = slide.shapes.add_shape(
                 MSO_SHAPE.ROUNDED_RECTANGLE if radius else MSO_SHAPE.RECTANGLE,
                 target_x + xfrm(x),
@@ -466,12 +491,12 @@ def _add_svg_diagram(slide, diagram, slide_number):
             else:
                 shape.line.color.rgb = stroke
                 shape.line.width = Pt(
-                    float(element.get("stroke-width", 1)) * scale_x * 72 / 914400
+                    _svg_length(element.get("stroke-width", 1)) * scale_x * 72 / 914400
                 )
         elif tag == "circle":
-            center_x = float(element.get("cx", 0)) - origin_x
-            center_y = float(element.get("cy", 0)) - origin_y
-            radius = float(element.get("r", 0))
+            center_x = _svg_length(element.get("cx", 0)) - origin_x
+            center_y = _svg_length(element.get("cy", 0)) - origin_y
+            radius = _svg_length(element.get("r", 0))
             shape = slide.shapes.add_shape(
                 MSO_SHAPE.OVAL,
                 target_x + xfrm(center_x - radius),
@@ -490,12 +515,12 @@ def _add_svg_diagram(slide, diagram, slide_number):
                 shape.line.fill.background()
             else:
                 shape.line.color.rgb = stroke
-                shape.line.width = Pt(float(element.get("stroke-width", 1)) * scale_x * 72 / 914400)
+                shape.line.width = Pt(_svg_length(element.get("stroke-width", 1)) * scale_x * 72 / 914400)
         elif tag == "line":
-            x1 = float(element.get("x1", 0)) - origin_x
-            y1 = float(element.get("y1", 0)) - origin_y
-            x2 = float(element.get("x2", 0)) - origin_x
-            y2 = float(element.get("y2", 0)) - origin_y
+            x1 = _svg_length(element.get("x1", 0)) - origin_x
+            y1 = _svg_length(element.get("y1", 0)) - origin_y
+            x2 = _svg_length(element.get("x2", 0)) - origin_x
+            y2 = _svg_length(element.get("y2", 0)) - origin_y
             shape = slide.shapes.add_connector(
                 MSO_CONNECTOR.STRAIGHT,
                 target_x + xfrm(x1),
@@ -506,7 +531,7 @@ def _add_svg_diagram(slide, diagram, slide_number):
             stroke = _svg_color(element.get("stroke", "#000000"), RGBColor(0, 0, 0))
             if stroke is not None:
                 shape.line.color.rgb = stroke
-            shape.line.width = Pt(float(element.get("stroke-width", 1)) * scale_x * 72 / 914400)
+            shape.line.width = Pt(_svg_length(element.get("stroke-width", 1)) * scale_x * 72 / 914400)
             if element.get("marker-end"):
                 line_xml = shape._element.spPr.find(qn("a:ln"))
                 arrow = OxmlElement("a:tailEnd")
@@ -516,14 +541,14 @@ def _add_svg_diagram(slide, diagram, slide_number):
             text = "".join(element.itertext())
             if not text:
                 continue
-            font_size = float(element.get("font-size", 16))
+            font_size = _svg_length(element.get("font-size", 16))
             anchor = element.get("text-anchor", "start")
             text_width = min(
                 view_width,
                 max(40, len(text) * font_size * 0.62),
             )
-            x = float(element.get("x", 0)) - origin_x
-            y = float(element.get("y", 0)) - origin_y
+            x = _svg_length(element.get("x", 0)) - origin_x
+            y = _svg_length(element.get("y", 0)) - origin_y
             if anchor == "middle":
                 x -= text_width / 2
             elif anchor == "end":
