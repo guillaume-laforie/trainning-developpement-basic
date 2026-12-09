@@ -1,1 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420"><rect width="640" height="420" rx="18" fill="#fff" stroke="#d7e1ef" stroke-width="2"/><text x="32" y="40" fill="#091c59" font-family="Arial" font-size="18" font-weight="700">UN REPOSITORY CONTIENT UN HISTORIQUE DE COMMITS</text><rect x="34" y="131" width="150" height="137" rx="18" fill="#091c59"/><text x="109" y="180" text-anchor="middle" fill="#aae678" font-family="Arial" font-size="15" font-weight="700">REPOSITORY</text><text x="109" y="217" text-anchor="middle" fill="#fff" font-family="Arial" font-size="16">projet complet</text><line x1="184" y1="201" x2="232" y2="201" stroke="#1c4fd7" stroke-width="4" marker-end="url(#arrow)"/><line x1="366" y1="201" x2="414" y2="201" stroke="#1c4fd7" stroke-width="4" marker-end="url(#arrow)"/><line x1="536" y1="201" x2="578" y2="201" stroke="#1c4fd7" stroke-width="4" marker-end="url(#arrow)"/><rect x="232" y="131" width="134" height="137" rx="16" fill="#eaf0ff"/><text x="299" y="173" text-anchor="middle" fill="#1c4fd7" font-family="Arial" font-size="15" font-weight="700">COMMIT 1</text><text x="299" y="208" text-anchor="middle" fill="#091c59" font-family="Arial" font-size="14">écran</text><text x="299" y="233" text-anchor="middle" fill="#091c59" font-family="Arial" font-size="14">de demande</text><rect x="414" y="131" width="122" height="137" rx="16" fill="#eef8e5"/><text x="475" y="173" text-anchor="middle" fill="#698e46" font-family="Arial" font-size="15" font-weight="700">COMMIT 2</text><text x="475" y="208" text-anchor="middle" fill="#091c59" font-family="Arial" font-size="14">API</text><text x="475" y="233" text-anchor="middle" fill="#091c59" font-family="Arial" font-size="14">métier</text><rect x="578" y="131" width="42" height="137" rx="14" fill="#f7eafa"/><text x="599" y="173" text-anchor="middle" fill="#963c8c" font-family="Arial" font-size="12" font-weight="700">3</text><text x="599" y="208" text-anchor="middle" fill="#091c59" font-family="Arial" font-size="12">BDD</text><text x="320" y="340" text-anchor="middle" fill="#505050" font-family="Arial" font-size="14">Chaque commit décrit une étape vérifiable du changement.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420">
+  <title>Repository et progression du changement à travers des commits et tags</title>
+  <desc>Repository contenant trois commits, avec un tag sur le deuxième commit.</desc>
+  <rect width="640" height="420" rx="18" fill="#fff" stroke="#d7e1ef" stroke-width="2"/>
+  <text x="32" y="42" fill="#091c59" font-family="Arial" font-size="18" font-weight="700">UN REPOSITORY CONTIENT UN HISTORIQUE DE COMMITS</text>
+  <rect x="32" y="106" width="576" height="210" rx="16" fill="#f7f9fd" stroke="#d7e1ef" stroke-width="2"/>
+  <rect x="52" y="152" width="118" height="118" rx="16" fill="#091c59"/>
+  <text x="111" y="200" text-anchor="middle" fill="#aae678" font-family="Arial" font-size="15" font-weight="700">REPOSITORY</text>
+  <text x="111" y="230" text-anchor="middle" fill="#fff" font-family="Arial" font-size="15">projet complet</text>
+  <line x1="170" y1="211" x2="218" y2="211" stroke="#7c8fb3" stroke-width="4"/>
+  <circle cx="238" cy="211" r="22" fill="#1c4fd7"/>
+  <text x="238" y="217" text-anchor="middle" fill="#fff" font-family="Arial" font-size="14" font-weight="700">1</text>
+  <text x="238" y="260" text-anchor="middle" fill="#091c59" font-family="Arial" font-size="14" font-weight="700">commit1</text>
+  <line x1="260" y1="211" x2="342" y2="211" stroke="#7c8fb3" stroke-width="4"/>
+  <circle cx="364" cy="211" r="22" fill="#698e46"/>
+  <text x="364" y="217" text-anchor="middle" fill="#fff" font-family="Arial" font-size="14" font-weight="700">2</text>
+  <text x="364" y="260" text-anchor="middle" fill="#091c59" font-family="Arial" font-size="14" font-weight="700">commit2</text>
+  <rect x="404" y="144" width="62" height="34" rx="10" fill="#963c8c"/>
+  <text x="435" y="166" text-anchor="middle" fill="#fff" font-family="Arial" font-size="13" font-weight="700">v1</text>
+  <line x1="386" y1="211" x2="466" y2="211" stroke="#7c8fb3" stroke-width="4"/>
+  <circle cx="488" cy="211" r="22" fill="#963c8c"/>
+  <text x="488" y="217" text-anchor="middle" fill="#fff" font-family="Arial" font-size="14" font-weight="700">3</text>
+  <text x="488" y="260" text-anchor="middle" fill="#091c59" font-family="Arial" font-size="14" font-weight="700">commit3</text>
+  <text x="320" y="342" text-anchor="middle" fill="#505050" font-family="Arial" font-size="14">Chaque commit décrit une étape vérifiable du changement.</text>
+</svg>

@@ -1,1 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420"><rect width="640" height="420" rx="18" fill="#fff" stroke="#d7e1ef" stroke-width="2"/><text x="32" y="40" fill="#091c59" font-family="Arial" font-size="18" font-weight="700">UNE BRANCHE ISOLE LE TRAVAIL AVANT FUSION</text><line x1="112" y1="190" x2="516" y2="190" stroke="#1c4fd7" stroke-width="4"/><line x1="205" y1="190" x2="285" y2="300" stroke="#963c8c" stroke-width="4"/><line x1="285" y1="300" x2="420" y2="300" stroke="#963c8c" stroke-width="4"/><line x1="420" y1="300" x2="516" y2="190" stroke="#963c8c" stroke-width="4" marker-end="url(#arrow)"/><circle cx="112" cy="190" r="18" fill="#1c4fd7"/><circle cx="205" cy="190" r="18" fill="#1c4fd7"/><circle cx="516" cy="190" r="18" fill="#1c4fd7"/><circle cx="285" cy="300" r="18" fill="#963c8c"/><circle cx="420" cy="300" r="18" fill="#963c8c"/><text x="112" y="146" text-anchor="middle" fill="#091c59" font-family="Arial" font-size="15" font-weight="700">main</text><text x="360" y="347" text-anchor="middle" fill="#963c8c" font-family="Arial" font-size="15" font-weight="700">feature/order · priorité clinique</text><text x="516" y="146" text-anchor="middle" fill="#091c59" font-family="Arial" font-size="15" font-weight="700">merge après revue</text><text x="320" y="385" text-anchor="middle" fill="#505050" font-family="Arial" font-size="14">La branche principale reste stable pendant le développement.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420">
+  <title>Branche de fonctionnalité fusionnée dans main après revue</title>
+  <desc>Une branche feature/stat isolée puis fusionnée dans main.</desc>
+  <rect width="640" height="420" rx="18" fill="#fff" stroke="#d7e1ef" stroke-width="2"/>
+  <text x="32" y="42" fill="#091c59" font-family="Arial" font-size="18" font-weight="700">UNE BRANCHE ISOLE LE TRAVAIL AVANT FUSION</text>
+  <line x1="90" y1="154" x2="556" y2="154" stroke="#1c4fd7" stroke-width="5"/>
+  <circle cx="108" cy="154" r="20" fill="#1c4fd7"/>
+  <circle cx="236" cy="154" r="20" fill="#1c4fd7"/>
+  <circle cx="538" cy="154" r="20" fill="#1c4fd7"/>
+  <text x="108" y="118" text-anchor="middle" fill="#091c59" font-family="Arial" font-size="16" font-weight="700">main</text>
+  <text x="538" y="118" text-anchor="middle" fill="#091c59" font-family="Arial" font-size="15" font-weight="700">merge après revue</text>
+  <line x1="236" y1="154" x2="300" y2="272" stroke="#963c8c" stroke-width="5"/>
+  <line x1="300" y1="272" x2="424" y2="272" stroke="#963c8c" stroke-width="5"/>
+  <line x1="424" y1="272" x2="538" y2="154" stroke="#963c8c" stroke-width="5"/>
+  <circle cx="300" cy="272" r="20" fill="#963c8c"/>
+  <circle cx="424" cy="272" r="20" fill="#963c8c"/>
+  <text x="362" y="327" text-anchor="middle" fill="#963c8c" font-family="Arial" font-size="14" font-weight="700">feature/stat · priorité clinique</text>
+  <text x="320" y="400" text-anchor="middle" fill="#505050" font-family="Arial" font-size="13">La branche principale reste stable pendant le développement.</text>
+</svg>

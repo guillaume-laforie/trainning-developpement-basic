@@ -444,7 +444,7 @@ Expliquer que beaucoup de technologies modernes utilisent une solution interméd
                 "Navigateur : TypeScript + Angular",
                 "Serveur : C# + ASP.NET Core",
                 "BDD : SQL + MariaDB",
-                "Installation : PowerShell",
+                "Installation et support: PowerShell",
             ],
             "speaker_notes": """\
 Présenter le trajet d'une donnée pour introduire les technologies.
@@ -460,43 +460,54 @@ Pour le PO, l'enjeu n'est pas d'écrire ces langages, mais de comprendre qu'une 
                 "prompt": """\
 Diapositive : 'Les langages utilisés dans l'entreprise'.
 Intention : Langages employés dans le navigateur, le serveur, la base et l’installation.
-Contexte : Navigateur : TypeScript + Angular; Serveur : C# + ASP.NET Core; BDD : SQL + MariaDB; Installation : PowerShell.
-Libellés du schéma : 'UN LANGAGE PAR ZONE DU PRODUIT' ; 'NAVIGATEUR' ; 'TypeScript · Angular' ; 'SERVEUR' ; 'C# · ASP.NET Core' ; 'BASE DE DONNÉES' ; 'SQL · MariaDB' ; ''.
+Contexte : Navigateur : TypeScript + Angular; Serveur : C# + ASP.NET Core; BDD : SQL + MariaDB; Support (en transverse sur ASP.NET Core et MariaDB) : PowerShell.
+Libellés du schéma : 'UN LANGAGE PAR ZONE DU PRODUIT' ; 'NAVIGATEUR' ; 'TypeScript · Angular' ; 'SERVEUR' ; 'C# · ASP.NET Core' ; 'BASE DE DONNÉES' ; 'SQL · MariaDB' ; 'PowerShell · Support'.
 """,
             },
         },
         {
-            "title": "PowerShell : préparer les analyses d’une demande",
+            "title": "PowerShell : manipuler des fichiers",
             "code": {
                 "language": "powershell",
                 "content": """\
-                 $patientId = "P-1042"
-                 $analyses = @("NFS", "CRP")
+$Repertoire = "C:\\Travail\\repos\\trainning-developpement-basic"
 
-                 function Afficher-Analyse {
-                     param([string]$Nom, [string]$PatientId)
-                     Write-Output "Préparer $Nom pour $PatientId"
-                 }
+# Recherche récursive des fichiers
+$Fichiers = Get-ChildItem -Path $Repertoire -File -Recurse
 
-                 if ($patientId) {
-                     foreach ($analyse in $analyses) {
-                         Afficher-Analyse -Nom $analyse -PatientId $patientId
-                     }
-                 }
+# Tri par taille décroissante
+$FichiersTries = $Fichiers | Sort-Object Length -Descending
+
+# Les 10 plus gros fichiers
+$Top10 = $FichiersTries | Select-Object -First 10
+
+# Affichage
+foreach ($Fichier in $Top10)
+{
+    $TailleMo = [Math]::Round($Fichier.Length / 1MB, 2)
+
+    if ($Fichier.Extension -eq ".jpg")
+    {
+        Write-Host "[IMG] $TailleMo Mo - $($Fichier.Name)"
+    }
+    else
+    {
+        Write-Host "      $TailleMo Mo - $($Fichier.Name)"
+    }
+}
                  """,
             },
             "speaker_notes": """\
 Ce script reprend les quatre concepts :
-- Variables : $patientId et $analyses conservent les valeurs à traiter.
-- Condition : if ($patientId) n'exécute la suite que si l'identifiant est renseigné.
-- Boucle : foreach répète l'action pour chaque analyse.
-- Fonction : Afficher-Analyse regroupe une action réutilisable.
-PowerShell est souvent utilisé pour automatiser l'installation, la configuration ou le diagnostic d'un environnement. Cet exemple illustre la syntaxe, pas une règle métier ni une décision médicale.
+- Variables
+- Condition
+- Boucle
+PowerShell est souvent utilisé pour automatiser l'installation, la configuration ou le diagnostic d'un environnement.
 """,
             "minutes": 2,
         },
         {
-            "title": "C# : appliquer la même logique côté serveur",
+            "title": "C# : exemple en C#",
             "code": {
                 "language": "csharp",
                 "content": """\
@@ -527,14 +538,26 @@ Dans l'application, une règle métier côté serveur doit être contrôlée par
 """,
             "minutes": 2,
         },
+        {
+            "title": "environement de développement",
+            "content": """\
+                Il est possible de développer avec notepad et de lancer les outils en ligne de commande.
+                Il est généralement plus simpe d'utiliser des IDE
+                 """,
+            "speaker_notes": """\
+            IDE = Integrated development environment
+""",
+            "minutes": 2,
+        },
         {"type": "section_divider", "title": "Développement collaboratif"},
         {
-            "title": "Pourquoi Git existe ?",
-            "points": [
-                "AVANT : Fichiers écrasés",
-                "MAINTENANT : Historique partagé",
-                "RÉSOLUTION : Convergence contrôlée",
-            ],
+            "title": "Pourquoi Git/TFS/SVN/CVS existent ?",
+            "content": """\
+                plusieurs besoins:
+                - Conservation de l'hitorique
+                - Traçabilité
+                - Travail colaboratif
+                 """,
             "speaker_notes": """\
 Avant Git, partager un fichier pouvait écraser le travail d'un autre développeur.
 Git conserve les modifications sous forme d'historique. Il permet de savoir qui a changé quoi, de revenir à une version et de fusionner les contributions.
@@ -543,8 +566,7 @@ Pour Lab Composer, plusieurs équipes peuvent travailler sur l'écran, l'API, le
             "minutes": 4,
             "diagram": {
                 "asset": "resources/diagrams/git-history.svg",
-                "alt": "Comparaison entre les fichiers écrasés et l’historique Git "
-                "partagé",
+                "alt": "Comparaison entre les fichiers écrasés et l’historique Git partagé",
                 "state": "to_review",
                 "prompt": """\
 Diapositive : 'Pourquoi Git existe ?'.
@@ -555,12 +577,11 @@ Libellés du schéma : 'DE FICHIERS ÉCRASÉS À L'HISTORIQUE PARTAGÉ' ; 'SANS 
             },
         },
         {
-            "title": "Repository et commits",
+            "title": "Repository, commits, branches, tags",
             "points": [
-                "Repository : Projet complet",
-                "Commit 1 : Ajouter l'écran",
-                "Commit 2 : Ajouter l'API",
-                "Commit 3 : Enregistrer priorité",
+                "Repository : il sagit du rojet complet",
+                "Commit : c'est un changement de un ou plusieurs fichiers",
+                "Tags : étiquette figeant un état de tous les fichiers",
             ],
             "speaker_notes": """\
 Un repository est un espace de stockage du code.
@@ -574,24 +595,23 @@ L'historique permet aux développeurs de comprendre la progression et aux équip
                 "alt": "Repository et progression du changement à travers trois commits",
                 "state": "to_review",
                 "prompt": """\
-Diapositive : 'Repository et commits'.
-Intention : Repository et progression du changement à travers trois commits.
-Contexte : Repository : Projet complet; Commit 1 : Ajouter l'écran; Commit 2 : Ajouter l'API; Commit 3 : Enregistrer priorité.
-Libellés du schéma : 'UN REPOSITORY CONTIENT UN HISTORIQUE DE COMMITS' ; 'REPOSITORY' ; 'projet complet' ; 'COMMIT 1' ; 'écran' ; 'de demande' ; 'COMMIT 2' ; 'API' ; 'métier' ; '3' ; 'BDD' ; 'Chaque commit décrit une étape vérifiable du changement.'.
+Diapositive : 'Repository, commits, branches, tags'.
+Intention : Repository et progression du changement à travers des commits et tags (sans branches).
+Contexte : Repository : Projet complet; 3 Commits et un tag sur le commit 2.
+Libellés du schéma : 'UN REPOSITORY CONTIENT UN HISTORIQUE DE COMMITS' ; 'REPOSITORY' ; 'projet complet' ; 'COMMITS' ; 'commit1' 'commit2'/tag 'v1' - 'commit3' ; 'Chaque commit décrit une étape vérifiable du changement.'.
 """,
             },
         },
         {
             "title": "Les branches : isoler une évolution",
             "points": [
-                "main : Produit stable",
-                "feature/order : Priorité clinique",
-                "merge : Après revue",
+                "Branch : divergence/copie du repository à un isntant donné",
+                "Merge : fusion d'une branche (copiée) dans une autre",
             ],
             "speaker_notes": """\
 Une branche crée une ligne de travail indépendante.
 La branche main représente généralement le produit stable.
-La branche feature/order contient les changements pour une évolution sans perturber directement la version principale.
+La branche feature/stat contient les changements pour une évolution sans perturber directement la version principale.
 Après revue et tests, les modifications peuvent être fusionnées.
 Pour un PO : une branche n'est pas une livraison et une fonctionnalité peut être développée sans être encore mise en production.
 """,
@@ -603,8 +623,8 @@ Pour un PO : une branche n'est pas une livraison et une fonctionnalité peut êt
                 "prompt": """\
 Diapositive : 'Les branches : isoler une évolution'.
 Intention : Branche de fonctionnalité fusionnée dans main après revue.
-Contexte : main : Produit stable; feature/order : Priorité clinique; merge : Après revue.
-Libellés du schéma : 'UNE BRANCHE ISOLE LE TRAVAIL AVANT FUSION' ; 'main' ; 'feature/order · priorité clinique' ; 'merge après revue' ; 'La branche principale reste stable pendant le développement.'.
+Contexte : main : Produit stable; feature/stat : Priorité clinique; merge : Après revue.
+Libellés du schéma : 'UNE BRANCHE ISOLE LE TRAVAIL AVANT FUSION' ; 'main' ; 'feature/stat · priorité clinique' ; 'merge après revue' ; 'La branche principale reste stable pendant le développement.'.
 """,
             },
         },
@@ -636,161 +656,47 @@ Libellés du schéma : 'PROPOSER · RELIRE · TESTER · FUSIONNER' ; 'CHANGEMENT
             },
         },
         {
-            "title": "Release et versioning",
-            "points": [
-                "25.04 : Release avril",
-                "25.06 : Release juin",
-                "26.02 : Release février",
-            ],
-            "speaker_notes": """\
-Une release regroupe plusieurs changements dans une version livrable.
-Chez un éditeur, les numéros peuvent représenter une année et un mois.
-Exemples : 25.04, 25.06, 26.02.
-Une US peut être développée sur une branche puis intégrée à une release selon les tests, validations, migrations et fenêtres de déploiement.
-Le PO doit distinguer 'développé' de 'livré'.
+ 'title': "Les particularités de Git",
+ 'content': """\
+Git a été conçu pour faciliter le travail collaboratif.
+
+Ses principales caractéristiques :
+- Chaque développeur possède une copie complète du dépôt et de son historique
+- Le travail se fait principalement dans des branches isolées
+- La création d'une branche est simple et peu coûteuse
+- Les modifications sont fusionnées ensuite dans la branche principale
+- Le travail peut continuer même sans connexion au serveur
+- Les opérations courantes sont rapides car elles sont effectuées localement
+
+Conséquence :
+Les équipes peuvent travailler en parallèle sur de nombreuses fonctionnalités.
 """,
-            "minutes": 4,
-            "diagram": {
-                "asset": "resources/diagrams/releases.svg",
-                "alt": "Chronologie de versions et distinction entre développement et "
-                "livraison",
-                "state": "to_review",
-                "prompt": """\
-Diapositive : 'Release et versioning'.
-Intention : Chronologie de versions et distinction entre développement et livraison.
-Contexte : 25.04 : Release avril; 25.06 : Release juin; 26.02 : Release février.
-Libellés du schéma : 'UNE RELEASE REGROUPE DES ÉVOLUTIONS LIVRABLES' ; '25.04' ; '25.06' ; '26.02' ; 'avril · version' ; 'juin · version' ; 'février · version' ; 'Développé ne signifie pas encore livré.'.
+ 'speaker_notes': """\
+Avant Git, de nombreux systèmes de gestion de source reposaient sur un serveur central contenant l'unique copie complète du projet.
+Git adopte une autre approche : chaque développeur possède une copie intégrale du dépôt, y compris tout l'historique.
+Cette architecture favorise le travail en parallèle. Dans Git, créer une branche est une opération très légère. Les développeurs créent donc fréquemment une branche par User Story, bug ou fonctionnalité.
+L'autre différence importante est que la plupart des opérations sont réalisées localement, ce qui améliore les performances et permet de continuer à travailler même en cas d'indisponibilité du serveur central.
+Cette philosophie explique pourquoi aujourd'hui les workflows modernes reposent largement sur les branches, les Pull Requests et les revues de code.
 """,
-            },
-        },
-        {"type": "section_divider", "title": "Les types d'applications"},
-        {
-            "title": "Vue globale : trois types d'applications",
-            "points": [
-                "SCRIPT : Automatiser une tâche",
-                "SERVICE : Fonctionner en continu",
-                "WEB : Interface utilisateur",
-            ],
-            "speaker_notes": """\
-Les logiciels ne se présentent pas tous sous la forme d'une application visible.
-Un script exécute une séquence limitée.
-Un service tourne en permanence et écoute ou traite.
-Une application web présente une interface et dialogue avec des services.
-Dans Lab Composer : un script peut installer, un service peut recevoir HL7, une application web permet au biologiste de créer la demande.
-""",
-            "minutes": 3,
-            "diagram": {
-                "asset": "resources/diagrams/app-types.svg",
-                "alt": "Comparaison des scripts, services en continu et applications "
-                "web",
-                "state": "to_review",
-                "prompt": """\
-Diapositive : 'Vue globale : trois types d'applications'.
-Intention : Comparaison des scripts, services en continu et applications web.
-Contexte : SCRIPT : Automatiser une tâche; SERVICE : Fonctionner en continu; WEB : Interface utilisateur.
-Libellés du schéma : 'TROIS FORMES, TROIS USAGES' ; '01' ; 'SCRIPT' ; 'tâche ponctuelle' ; 'installation' ; '02' ; 'SERVICE' ; 'continu, sans écran' ; 'connecteur HL7' ; '03' ; 'WEB' ; 'interface métier' ; 'Lab Composer'.
-""",
-            },
-        },
-        {
-            "title": "Les scripts : automatiser une tâche précise",
-            "points": [
-                "ÉTAPE 1 : Sauvegarde",
-                "ÉTAPE 2 : Configuration",
-                "ÉTAPE 3 : Contrôle",
-                "RÉSULTAT : Tâche répétable",
-            ],
-            "speaker_notes": """\
-Un script est utile pour une tâche automatique et limitée.
-PowerShell peut vérifier une installation, sauvegarder une configuration ou préparer un déploiement on premise.
-L'avantage est la répétition fiable.
-La limite est qu'un script ne constitue pas toujours une interface métier continue et peut nécessiter une maintenance.
-""",
-            "minutes": 3,
-            "diagram": {
-                "asset": "resources/diagrams/script-steps.svg",
-                "alt": "Étapes de sauvegarde, configuration et contrôle d’un script",
-                "state": "to_review",
-                "prompt": """\
-Diapositive : 'Les scripts : automatiser une tâche précise'.
-Intention : Étapes de sauvegarde, configuration et contrôle d’un script.
-Contexte : ÉTAPE 1 : Sauvegarde; ÉTAPE 2 : Configuration; ÉTAPE 3 : Contrôle; RÉSULTAT : Tâche répétable.
-Libellés du schéma : 'UN SCRIPT REND UNE TÂCHE RÉPÉTABLE' ; '1 · SAUVEGARDE' ; 'copie des fichiers' ; '2 · CONFIGURATION' ; 'paramètres système' ; '3 · CONTRÔLE' ; 'résultat vérifié' ; 'DÉPLOIEMENT RÉPÉTABLE'.
-""",
-            },
-        },
-        {
-            "title": "Les services : travailler en arrière-plan",
-            "points": [
-                "INSTRUMENT : ASTM",
-                "CONNECTEUR : Service middleware",
-                "LAB COMPOSER : Réception / commandes",
-            ],
-            "speaker_notes": """\
-Un service fonctionne en continu.
-Un driver HL7 ou un connecteur ASTM peut recevoir des messages, valider leur structure, traduire les données et les transmettre.
-Ces composants peuvent fonctionner même si aucun utilisateur n'a ouvert Lab Composer.
-Une évolution peut donc concerner un producteur, un service intermédiaire et plusieurs destinataires.
-""",
-            "minutes": 4,
-            "diagram": {
-                "asset": "resources/diagrams/middleware.svg",
-                "alt": "Service middleware reliant un instrument ASTM à Lab Composer",
-                "state": "to_review",
-                "prompt": """\
-Diapositive : 'Les services : travailler en arrière-plan'.
-Intention : Service middleware reliant un instrument ASTM à Lab Composer.
-Contexte : INSTRUMENT : ASTM; CONNECTEUR : Service middleware; LAB COMPOSER : Réception / commandes.
-Libellés du schéma : 'UN SERVICE RELIE DES SYSTÈMES EN CONTINU' ; 'INSTRUMENT' ; 'ASTM' ; 'SERVICE' ; 'reçoit' ; 'valide · traduit' ; 'transmet' ; 'DESTINATION' ; 'Lab Composer' ; 'Le flux continue même sans utilisateur connecté.'.
-""",
-            },
-        },
-        {
-            "title": "Les applications Web : l'expérience utilisateur",
-            "points": [
-                "LAB COMPOSER : Saisie de la demande",
-                "IFT : Consultation / suivi",
-                "ANGULAR : Interface web",
-                "API : Échanges métier",
-            ],
-            "speaker_notes": """\
-Lab Composer permet au biologiste de créer la demande.
-L'IFT peut en afficher les données ou suivre le flux.
-Dans une architecture web moderne, Angular affiche l'écran et appelle des API.
-Les interfaces peuvent être différentes tout en partageant la même logique serveur et les mêmes données.
-""",
-            "minutes": 5,
-            "diagram": {
-                "asset": "resources/diagrams/web-roles.svg",
-                "alt": "Lab Composer et IFT utilisent des services métier partagés",
-                "state": "to_review",
-                "prompt": """\
-Diapositive : 'Les applications Web : l'expérience utilisateur'.
-Intention : Lab Composer et IFT utilisent des services métier partagés.
-Contexte : LAB COMPOSER : Saisie de la demande; IFT : Consultation / suivi; ANGULAR : Interface web; API : Échanges métier.
-Libellés du schéma : 'PLUSIEURS INTERFACES, DES SERVICES PARTAGÉS' ; 'LAB COMPOSER' ; 'créer une demande' ; 'IFT' ; 'suivre le flux' ; 'API MÉTIER' ; 'échanges partagés' ; 'DONNÉES + RÈGLES'.
-""",
-            },
-        },
+ 'minutes': 3.0,
+},
         {"type": "section_divider", "title": "Architecture Web moderne"},
         {
-            "title": "Principe client / serveur",
+            "title": "Principe client / serveur / Base de Données",
             "points": [
-                "CLIENT : Navigateur Angular",
-                "REQUÊTE : Créer la demande",
-                "SERVEUR : API ASP.NET Core",
-                "RÉPONSE : Résultat",
+                "CLIENT : Navigateur- Angular",
+                "SERVEUR : API - ASP.NET Core",
+                "BDD : Données - MariaDB",
             ],
             "speaker_notes": """\
 Le client est l'application utilisée par l'utilisateur. Le serveur reçoit une demande, applique les règles, accède aux données et renvoie une réponse.
 Le navigateur ne doit pas être considéré comme la seule source de vérité : une règle sensible doit être vérifiée côté serveur.
-Exemple : empêcher la création d'une demande incomplète ou non autorisée.
 """,
             "minutes": 4,
             "diagram": {
                 "asset": "resources/diagrams/client-server.svg",
                 "alt": "Requête du client et réponse du serveur applicatif",
-                "state": "to_review",
+                "state": "to_update",
                 "prompt": """\
 Diapositive : 'Principe client / serveur'.
 Intention : Requête du client et réponse du serveur applicatif.
