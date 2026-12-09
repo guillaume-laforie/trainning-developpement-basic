@@ -20,7 +20,7 @@ Pas d’image raster, de groupe, de chemin, de filtre, de dégradé ni de ressou
             "speaker_notes": """\
 Cette formation ne vise pas l'apprentissage du code. Elle vise le vocabulaire, les notions de base, la compréhension de l'architecture et le dialogue avec les équipes.
 """,
-            "minutes": 8,
+            "minutes": 4,
             "type": "cover",
         },
         {
@@ -54,7 +54,7 @@ Internet permet aux machines de communiquer.
 voici les ordres de grandeur: 1936 (bombe britaique) : 100-300 rotation/s, eniac (5000 addition/s, 200 octet); ibm system/360 1946 (1-3 Millions Istruction per second, 1Mo ram, ~20Mo); pc moderne (>100 milliard d'op/s, 256 Go ram, 3To)
 Les applications web rendent ces capacités utilisables depuis un navigateur ou une interface utilisateur.
 """,
-            "minutes": 5,
+            "minutes": 2,
             "diagram": {
                 "asset": "resources/diagrams/history-timeline.svg",
                 "alt": "Repères chronologiques de la machine théorique aux applications "
@@ -83,7 +83,7 @@ Libellés du schéma : 'QUATRE REPÈRES DE L'HISTOIRE INFORMATIQUE' ; '1936' ; '
             "speaker_notes": """\
 Le schéma simplifie volontairement. Une machine de Turing sait lire une instruction, agir selon son état, écrire ou modifier une donnée, puis passer à l'instruction suivante.
 """,
-            "minutes": 4,
+            "minutes": 3,
             "diagram": {
                 "asset": "resources/diagrams/turing-machine.svg",
                 "alt": "Entrées, machine exécutant le programme et sortie confirmée",
@@ -108,7 +108,7 @@ CPU : unité de calcul. RAM : espace de travail rapide mais temporaire. Disque :
 Analogie : une paillasse de laboratoire. Le CPU traite, la RAM contient les éléments immédiatement utiles, le disque est l'archivage, le réseau correspond aux tubes ou systèmes qui transportent les demandes.
 Pour Lab Composer installé en interne : l'application peut s'exécuter sur des serveurs de l'établissement, avec accès réseau aux instruments, IFT ou HL7.
 """,
-            "minutes": 5,
+            "minutes": 3,
             "diagram": {
                 "asset": "resources/diagrams/computer.svg",
                 "alt": "Rôles du processeur, de la mémoire, du disque et du réseau",
@@ -134,7 +134,7 @@ le CPU est central accède aux autre composant, le réseaux permettant de commun
 Un programme est une suite d'instructions ordonnée.
 Le langage humain et le code sont différents : le code décrit précisément les actions que l'application doit réaliser.
 """,
-            "minutes": 4,
+            "minutes": 2,
         },
         {
             "title": "Les variables : des données nommées",
@@ -150,7 +150,7 @@ PatientId contient l'identifiant du patient. Nom contient le nom. Priorité cont
 Les règles peuvent utiliser ces variables : si la priorité est urgente, appliquer la validation appropriée.
 Dans le modèle de données, ces valeurs peuvent ensuite être enregistrées dans MariaDB.
 """,
-            "minutes": 4,
+            "minutes": 2,
         },
         {
             "title": "Les conditions : suivre une règle",
@@ -163,7 +163,7 @@ Dans le modèle de données, ces valeurs peuvent ensuite être enregistrées dan
             "speaker_notes": """\
 Une condition permet d'appliquer une règle et de conditionner une action en focntion du résutalt.
 """,
-            "minutes": 4,
+            "minutes": 2,
             "diagram": {
                 "asset": "resources/diagrams/condition.svg",
                 "alt": "Branche SI, ALORS et SINON selon la présence du patient",
@@ -186,7 +186,7 @@ Libellés du schéma : 'UNE CONDITION CHOISIT UNE VOIE' ; 'SI' : 'patient existe
 Une boucle répète une action pour chaque élément d'une liste.
 Plus la liste contient d'éléments, plus le traitement demande du temps. Le coût peut aussi augmenter si chaque analyse déclenche une validation externe ou un appel réseau.
 """,
-            "minutes": 4,
+            "minutes": 2,
             "diagram": {
                 "asset": "resources/diagrams/loop.svg",
                 "alt": "Traitement répété de chaque analyse",
@@ -211,7 +211,7 @@ Une fonction est un bloc d'instructions nommé.
 Elle rend le code plus lisible et évite de répéter les mêmes actions.
 VerifierPatient() peut vérifier plusieurs informations ; CalculerAge() peut prendre une date de naissance et produire un âge ; CreerAnalyse() peut centraliser les validations.
 """,
-            "minutes": 4,
+            "minutes": 2,
             "diagram": {
                 "asset": "resources/diagrams/functions.svg",
                 "alt": "Entrées transmises à une fonction et résultat produit",
@@ -237,7 +237,7 @@ L'utilisateur utilise le produit sans connaître les requêtes SQL, les appels A
 Une équipe peut aussi utiliser une fonction sans connaître toutes ses instructions.
 Cependant, l'abstraction ne supprime pas les contraintes : disponibilité, performance, erreurs et données restent nécessaires.
 """,
-            "minutes": 4,
+            "minutes": 2,
             "diagram": {
                 "asset": "resources/diagrams/abstraction.svg",
                 "alt": "Interface simple autour d’un mécanisme logiciel complexe",
@@ -266,7 +266,7 @@ Boucles : traiter chaque analyse.
 Fonctions : VérifierPatient(), CalculerAge(), CréerDemande().
 Ce vocabulaire permet déjà de comprendre une User Story comme une description des données, décisions, répétitions et actions attendues.
 """,
-            "minutes": 4,
+            "minutes": 2,
             "diagram": {
                 "asset": "resources/diagrams/concepts.svg",
                 "alt": "Variables, conditions, boucles et fonctions",
@@ -285,7 +285,7 @@ Libellés du schéma : 'QUATRE BRIQUES POUR DÉCRIRE UN PROGRAMME' ; 'VARIABLE' 
             "content": "Un langage de programmation est une abstraction qui permet à un humain de décrire un traitement complexe à partir d'un nombre limité de concepts (variables, conditions, boucles, fonctions), sans avoir à manipuler directement les instructions élémentaires de la machine.",
             "speaker_notes": """\
 """,
-            "minutes": 2,
+            "minutes": 1,
         },
         {
             "title": "Le langage de la machine",
@@ -300,7 +300,7 @@ Toute l'information est donc représentée en binaire (base 2):
 """,
             "speaker_notes": """\
 """,
-            "minutes": 2,
+            "minutes": 1,
         },
         {
             "title": "Les unités en binaire",
@@ -320,7 +320,7 @@ Document : quelques Ko
 Image : quelques Mo
 Base de données : plusieurs Go
 """,
-            "minutes": 2,
+            "minutes": 1,
         },
         {
             "title": "Pourquoi l'hexadécimal?",
@@ -338,7 +338,7 @@ Exemple :
 """,
             "speaker_notes": """\
 """,
-            "minutes": 2,
+            "minutes": 1,
         },
         {
             "title": "Pourquoi existe-t-il plusieurs langages ?",
@@ -356,7 +356,7 @@ SQL interroge ou modifie MariaDB.
 PowerShell automatise des tâches d'exploitation.
 Un langage est donc un outil, choisi selon les contraintes du composant.
 """,
-            "minutes": 2,
+            "minutes": 1,
         },
         {
             "title": "Pourquoi existe-t-il plusieurs types de langages ?",
@@ -374,7 +374,7 @@ Deux grandes approches :
             "speaker_notes": """\
 Cette slide introduit le problème fondamental. Les développeurs écrivent du code dans un langage compréhensible par les humains, mais le processeur ne comprend que des instructions machine. Il faut donc une étape de traduction. Historiquement deux approches sont apparues : la compilation et l'interprétation. L'objectif de cette partie est de comprendre ces concepts sans entrer dans les détails techniques.
 """,
-            "minutes": 2.0,
+            "minutes": 1,
         },
         {
             "title": "Les langages compilés",
@@ -395,7 +395,7 @@ Inconvénient :
             "speaker_notes": """\
 Comparer la compilation à la traduction complète d'un livre avant sa publication. Une fois le travail effectué, le résultat peut être lu directement. Le programme compilé est déjà traduit pour la machine. C'est souvent l'approche privilégiée pour les applications nécessitant les meilleures performances.
 """,
-            "minutes": 3.0,
+            "minutes": 2,
         },
         {
             "title": "Les langages interprétés",
@@ -417,7 +417,7 @@ Inconvénient :
             "speaker_notes": """\
 Comparer cette approche à un interprète humain qui traduit une conversation en temps réel. Chaque instruction est lue puis exécutée au fur et à mesure. Cette approche facilite le développement et l'administration système. PowerShell est un bon exemple connu dans les environnements Windows.
 """,
-            "minutes": 3.0,
+            "minutes": 2,
         },
         {
             "title": "Le modèle moderne : le bytecode",
@@ -436,7 +436,7 @@ Avantages :
             "speaker_notes": """\
 Expliquer que beaucoup de technologies modernes utilisent une solution intermédiaire. Le code n'est pas traduit directement en langage machine mais dans un langage intermédiaire appelé bytecode. Celui-ci est ensuite exécuté par un runtime. C'est le modèle utilisé par Java et .NET, deux technologies très répandues en entreprise.
 """,
-            "minutes": 4.0,
+            "minutes": 2,
         },
         {
             "title": "Les langages utilisés dans l'entreprise",
@@ -451,7 +451,7 @@ Présenter le trajet d'une donnée pour introduire les technologies.
 Angular affiche les écrans. C# implémente les règles serveur. SQL échange avec MariaDB. PowerShell facilite l'installation, les sauvegardes ou les opérations.
 Pour le PO, l'enjeu n'est pas d'écrire ces langages, mais de comprendre qu'une évolution peut traverser plusieurs langages.
 """,
-            "minutes": 4,
+            "minutes": 2,
             "diagram": {
                 "asset": "resources/diagrams/language-stack.svg",
                 "alt": "Langages employés dans le navigateur, le serveur, la base et "
@@ -504,7 +504,7 @@ Ce script reprend les quatre concepts :
 - Boucle
 PowerShell est souvent utilisé pour automatiser l'installation, la configuration ou le diagnostic d'un environnement.
 """,
-            "minutes": 2,
+            "minutes": 3,
         },
         {"type": "interlude", "content": "Exercice", "minutes": 10},
         {
@@ -537,7 +537,7 @@ Le même besoin est décrit en C# :
 - Fonction : AfficherAnalyse rassemble l'affichage dans une méthode réutilisable.
 Dans l'application, une règle métier côté serveur doit être contrôlée par le Back-End, même si l'interface effectue aussi une validation. Cet exemple illustre la syntaxe, pas une règle métier ni une décision médicale.
 """,
-            "minutes": 2,
+            "minutes": 3,
         },
         {
             "title": "environement de développement",
@@ -548,7 +548,7 @@ Dans l'application, une règle métier côté serveur doit être contrôlée par
             "speaker_notes": """\
             IDE = Integrated development environment
 """,
-            "minutes": 2,
+            "minutes": 1,
         },
         {"type": "section_divider", "title": "Développement collaboratif"},
         {
@@ -564,7 +564,7 @@ Avant Git, partager un fichier pouvait écraser le travail d'un autre développe
 Git conserve les modifications sous forme d'historique. Il permet de savoir qui a changé quoi, de revenir à une version et de fusionner les contributions.
 Pour Lab Composer, plusieurs équipes peuvent travailler sur l'écran, l'API, les protocoles ou l'installation sans perdre les changements validés.
 """,
-            "minutes": 4,
+            "minutes": 2,
             "diagram": {
                 "asset": "resources/diagrams/git-history.svg",
                 "alt": "Comparaison entre les fichiers écrasés et l’historique Git partagé",
@@ -590,7 +590,7 @@ Un commit est une photographie validée d'un ensemble de modifications, accompag
 Exemple : commit sur l'écran pour Priorité clinique, puis commit sur l'API, puis commit sur MariaDB.
 L'historique permet aux développeurs de comprendre la progression et aux équipes de revenir à une version connue.
 """,
-            "minutes": 4,
+            "minutes": 2,
             "diagram": {
                 "asset": "resources/diagrams/commits.svg",
                 "alt": "Repository et progression du changement à travers trois commits",
@@ -616,7 +616,7 @@ La branche feature/stat contient les changements pour une évolution sans pertur
 Après revue et tests, les modifications peuvent être fusionnées.
 Pour un PO : une branche n'est pas une livraison et une fonctionnalité peut être développée sans être encore mise en production.
 """,
-            "minutes": 4,
+            "minutes": 2,
             "diagram": {
                 "asset": "resources/diagrams/branches.svg",
                 "alt": "Branche de fonctionnalité fusionnée dans main après revue",
@@ -643,7 +643,7 @@ Les développeurs vérifient la lisibilité, les effets secondaires, les erreurs
 D'autres rôles peuvent être associés : architecte, expert HL7, responsable qualité ou testeur.
 Une revue n'augmente pas seulement la qualité ; elle peut révéler une complexité non prévue dans l'estimation.
 """,
-            "minutes": 4,
+            "minutes": 2,
             "diagram": {
                 "asset": "resources/diagrams/pull-request.svg",
                 "alt": "Étapes de revue, tests et fusion d’une Pull Request",
@@ -679,7 +679,7 @@ Cette architecture favorise le travail en parallèle. Dans Git, créer une branc
 L'autre différence importante est que la plupart des opérations sont réalisées localement, ce qui améliore les performances et permet de continuer à travailler même en cas d'indisponibilité du serveur central.
 Cette philosophie explique pourquoi aujourd'hui les workflows modernes reposent largement sur les branches, les Pull Requests et les revues de code.
 """,
-            "minutes": 3.0,
+            "minutes": 3,
         },
         {
             "title": "Git : FETCH, PULL et PUSH",
@@ -709,7 +709,7 @@ FETCH = Je regarde les nouveautés.
 PULL = Je récupère les nouveautés.
 PUSH = Je partage mes nouveautés.
 """,
-            "minutes": 2.5,
+            "minutes": 2,
         },
         {
             "title": "Exemple de cycle de travail",
@@ -728,7 +728,7 @@ Dans un cycle de développement typique, le développeur commence souvent par un
 Il réalise ensuite ses modifications, effectue un ou plusieurs commits locaux puis utilise PUSH pour publier son travail.
 C'est ce mécanisme qui permet à plusieurs développeurs de collaborer sur le même produit sans s'échanger des fichiers ou des archives par email.
 """,
-            "minutes": 2.0,
+            "minutes": 2,
             "diagram": {
                 "asset": "resources/diagrams/git-work-cycle.svg",
                 "alt": "Échanges entre le poste local et le serveur distant avec les directions PUSH et PULL",
@@ -765,7 +765,7 @@ FETCH est une opération sans risque : elle permet simplement de voir ce qui a c
 PULL est une opération plus intrusive car elle modifie votre copie de travail en intégrant les changements récupérés.
 C'est pourquoi certains développeurs préfèrent effectuer un FETCH avant de décider comment intégrer les évolutions de leurs collègues.
 """,
-            "minutes": 2.0,
+            "minutes": 2,
         },
         {"type": "interlude", "content": "Démonstration", "minutes": 10},
         {"type": "interlude", "content": "Exercice", "minutes": 10},
@@ -781,7 +781,7 @@ C'est pourquoi certains développeurs préfèrent effectuer un FETCH avant de d�
 Le client est l'application utilisée par l'utilisateur. Le serveur reçoit une demande, applique les règles, accède aux données et renvoie une réponse.
 Le navigateur ne doit pas être considéré comme la seule source de vérité : une règle sensible doit être vérifiée côté serveur.
 """,
-            "minutes": 4,
+            "minutes": 3,
             "diagram": {
                 "asset": "resources/diagrams/client-server.svg",
                 "alt": "Requête du client et réponse du serveur applicatif",
@@ -808,7 +808,7 @@ Il vérifie par exemple qu'un champ est rempli avant l'envoi.
 Il traduit les réponses de l'API en messages compréhensibles.
 Certaines validations sont répétées côté serveur pour éviter qu'une demande directe ne contourne l'interface.
 """,
-            "minutes": 4,
+            "minutes": 2,
         },
         {
             "title": "Responsabilités du Back-End",
@@ -824,7 +824,7 @@ Il vérifie les règles métier : patient valide, analyses compatibles, priorit�
 Il appelle les composants nécessaires puis accède à MariaDB.
 Il renvoie une réponse structurée : succès ou erreur, avec les informations utiles à l'interface.
 """,
-            "minutes": 5,
+            "minutes": 3,
         },
         {
             "title": "Responsabilités de la base de données",
@@ -838,7 +838,7 @@ MariaDB stocke les données structurées et garantit des relations cohérentes.
 Les contraintes empêchent certaines erreurs : identifiant absent, relation invalide, doublon.
 
 """,
-            "minutes": 4,
+            "minutes": 2,
         },
         {
             "title": "Cycle complet d'une requête",
@@ -860,7 +860,7 @@ Décrire une lecture progressive :
 6. Angular affiche la confirmation.
 Chaque flèche peut échouer. Il faut donc prévoir les cas techniques et métier.
 """,
-            "minutes": 5,
+            "minutes": 4,
             "diagram": {
                 "asset": "resources/diagrams/request-cycle.svg",
                 "alt": "Cycle entre utilisateur, Angular, API et base de données",
@@ -889,7 +889,7 @@ La base permet aussi de rechercher, relier et contrôler les données.
 Une sauvegarde ajoute une stratégie de récupération.
 Pour un laboratoire, cela permet de retrouver les demandes après redémarrage du serveur ou incident.
 """,
-            "minutes": 4,
+            "minutes": 2,
             "diagram": {
                 "asset": "resources/diagrams/storage.svg",
                 "alt": "Mémoire temporaire, disque, base structurée et sauvegarde",
@@ -916,7 +916,7 @@ Créer une demande, lire une demande, modifier sa priorité, supprimer ou annule
 Dans un produit middleware, 'supprimer' est souvent remplacé par une annulation ou un état, pour conserver la traçabilité.
 Une User Story peut être simple à l'écran mais modifier plusieurs opérations CRUD.
 """,
-            "minutes": 4,
+            "minutes": 2,
             "diagram": {
                 "asset": "resources/diagrams/crud.svg",
                 "alt": "Opérations Create, Read, Update et Delete sur une donnée",
@@ -945,7 +945,7 @@ Isolation : deux utilisateurs ne perturbent pas mutuellement la même donnée.
 Durabilité : une donnée validée reste conservée.
 Exemple : une demande et ses analyses sont enregistrées ensemble.
 """,
-            "minutes": 5,
+            "minutes": 3,
             "diagram": {
                 "asset": "resources/diagrams/acid.svg",
                 "alt": "Quatre propriétés ACID d’une transaction fiable",
@@ -976,7 +976,7 @@ Une base de données relationnelle n'est pas un concept totalement nouveau pour 
 Une table SQL ressemble beaucoup à une feuille Excel : des colonnes, des lignes, des données.
 La différence fondamentale est la notion de relation entre les tables, qui permet de naviguer automatiquement d'une information à une autre.
 """,
-            "minutes": 2.0,
+            "minutes": 2,
         },
         {
             "title": "Notre modèle de données",
@@ -994,7 +994,7 @@ Les échantillons sont stockés dans Sample.
 
 Cette organisation évite les répétitions inutiles.
 """,
-            "minutes": 2.0,
+            "minutes": 3,
             "diagram": {
                 "asset": "resources/diagrams/data-model-tables.svg",
                 "alt": "Tables Patient, PatientOrder et Sample avec leurs champs, clés primaires et clés étrangères",
@@ -1028,7 +1028,7 @@ De même :
 Les cardinalités représentent en réalité les règles métier du système.
 En regardant uniquement ce diagramme, on comprend déjà une partie importante du fonctionnement métier d'un laboratoire.
 """,
-            "minutes": 3.0,
+            "minutes": 3,
             "diagram": {
                 "asset": "resources/diagrams/relationships-cardinalities.svg",
                 "alt": "Relations un-à-plusieurs entre Patient, PatientOrder et Sample, avec cardinalités 1 et N",
@@ -1061,7 +1061,7 @@ Avant de récupérer une information, il faut savoir où elle est stockée.
 FROM répond à la question : dans quelle table allons-nous chercher ?
 C'est l'équivalent de choisir une feuille de calcul dans Excel.
 """,
-            "minutes": 2.0,
+            "minutes": 1,
         },
         {
             "title": "SELECT : quelles informations récupérer ?",
@@ -1082,7 +1082,7 @@ Une table peut contenir de nombreuses colonnes.
 SELECT permet d'indiquer quelles informations nous intéressent réellement.
 On évite ainsi de retourner des données inutiles.
 """,
-            "minutes": 2.0,
+            "minutes": 1,
         },
         {
             "title": "WHERE : filtrer les données",
@@ -1104,7 +1104,7 @@ Une table peut contenir des milliers ou des millions de lignes.
 WHERE permet de ne conserver que celles qui nous intéressent.
 C'est souvent l'expression directe d'une règle métier.
 """,
-            "minutes": 2.0,
+            "minutes": 1,
         },
         {
             "title": "JOIN : naviguer entre les tables",
@@ -1125,7 +1125,7 @@ Elle permet de retrouver les informations liées.
 La jointure est probablement le concept le plus important d'une base relationnelle.
 Elle permet de partir d'une table et d'aller récupérer des informations dans une autre table grâce aux relations définies entre elles.
 """,
-            "minutes": 3.0,
+            "minutes": 3,
         },
         {
             "title": "Requête complète",
@@ -1156,7 +1156,7 @@ SELECT : quelles informations afficher
 
 L'objectif n'est pas de savoir écrire du SQL mais de comprendre comment une application retrouve les données qu'elle affiche.
 """,
-            "minutes": 4.0,
+            "minutes": 4,
         },
         {
             "title": "À retenir",
@@ -1179,7 +1179,7 @@ Excel :
 Les Product Owners n'ont pas besoin de devenir experts SQL.
 Retenir simplement que les données sont réparties dans plusieurs tables et que les jointures permettent de reconstruire une vue métier complète.
 """,
-            "minutes": 2.0,
+            "minutes": 1,
         },
         {"type": "interlude", "content": "Démonstration", "minutes": 10},
         {"type": "interlude", "content": "Exercice", "minutes": 10},
@@ -1201,7 +1201,7 @@ Une modification de libellé peut être limitée au Front-End.
 Il faut tout de même vérifier la localisation, les tests d'écran et le contexte d'accessibilité.
 Cet exemple aide à distinguer une modification visible peu risquée d'une évolution métier.
 """,
-            "minutes": 3,
+            "minutes": 1,
         },
         {
             "title": "Ajout d'un champ : un impact en chaîne",
@@ -1219,7 +1219,7 @@ MariaDB doit stocker la colonne ou la relation.
 Les scénarios incluent obligatoire/optionnel, valeurs autorisées, historique et API existantes.
 Le coût augmente avec la complexité des données.
 """,
-            "minutes": 4,
+            "minutes": 2,
             "diagram": {
                 "asset": "resources/diagrams/field-impact.svg",
                 "alt": "Propagation d’un nouveau champ à travers interface, API et base",
@@ -1249,7 +1249,7 @@ Il faut mettre à jour les tests, la documentation et une migration si des donn�
 Exemple : rendre la priorité obligatoire pour certains types de demandes.
 Le nombre de cas doit être estimé avec l'équipe.
 """,
-            "minutes": 5,
+            "minutes": 3,
             "diagram": {
                 "asset": "resources/diagrams/workflow-impact.svg",
                 "alt": "Impacts d’un workflow sur le front, back, base, tests et "
@@ -1284,7 +1284,7 @@ IFT : affichage dans les interfaces.
 Tests : erreurs, priorités multiples, anciennes demandes et intégrations.
 La complexité vient des contrats entre les systèmes.
 """,
-            "minutes": 6,
+            "minutes": 4,
             "diagram": {
                 "asset": "resources/diagrams/middleware-integration.svg",
                 "alt": "Échanges du middleware avec Lab Composer, IFT et instruments",
@@ -1317,7 +1317,7 @@ Git permet de construire et revoir les changements.
 L'architecture web relie l'interface, le serveur et la base.
 Le produit délivre la fonctionnalité au biologiste.
 """,
-            "minutes": 3,
+            "minutes": 2,
             "diagram": {
                 "asset": "resources/diagrams/synthesis.svg",
                 "alt": "Synthèse allant des composants machine au produit Lab Composer",
@@ -1350,7 +1350,7 @@ Conclusion :
 6. La complexité visible à l'écran est seulement une petite partie du système.
 Question finale : pour votre prochaine User Story Priorité clinique, quelles couches devriez-vous identifier dès le raffinement ?
 """,
-            "minutes": 4,
+            "minutes": 2,
         },
     ],
 }

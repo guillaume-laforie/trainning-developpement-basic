@@ -208,12 +208,20 @@ def compose_diagram_prompt(model, slide_model):
 
 
 def _numbered_sections(model):
+    sections = []
+    current_section = None
+    for slide in model["slides"]:
+        if slide.get("type") == "section_divider":
+            if current_section is not None:
+                sections.append(current_section)
+            current_section = {"title": slide["title"], "minutes": 0}
+        elif current_section is not None:
+            current_section["minutes"] += slide.get("minutes", 0)
+    if current_section is not None:
+        sections.append(current_section)
     return [
-        {"title": slide["title"], "section_number": f"{number:02d}"}
-        for number, slide in enumerate(
-            (slide for slide in model["slides"] if slide.get("type") == "section_divider"),
-            start=1,
-        )
+        {**section, "section_number": f"{number:02d}"}
+        for number, section in enumerate(sections, start=1)
     ]
 
 
@@ -241,12 +249,23 @@ def _style_toc_entry(shape, text, font_size, number=False):
         run.font.color.rgb = RGBColor(170, 230, 120) if number else RGBColor(255, 255, 255)
 
 
+def _append_toc_duration(shape, minutes):
+    duration = shape.text_frame.paragraphs[0].add_run()
+    duration.text = f" ({minutes:g} min)"
+    duration.font.name = "Parabolica Text Regular"
+    duration.font.size = Pt(13)
+    duration.font.color.rgb = RGBColor(210, 210, 210)
+
+
 def _add_toc_slide(presentation, toc_layout, sections, notes):
     toc = presentation.slides.add_slide(toc_layout)
     if len(sections) <= 6:
         for index, section in enumerate(sections):
             _set_placeholder(toc, 10 + index, section["section_number"])
-            _set_placeholder(toc, 16 + index, section["title"])
+            title_shape = _set_placeholder(
+                toc, 16 + index, section["title"]
+            )
+            _append_toc_duration(title_shape, section["minutes"])
     else:
         number_layout = next(
             shape for shape in toc_layout.shapes
@@ -282,6 +301,7 @@ def _add_toc_slide(presentation, toc_layout, sections, notes):
                 title_shape.name = f"TOC section title {index + 1:02}"
             _style_toc_entry(number_shape, section["section_number"], font_size, number=True)
             _style_toc_entry(title_shape, section["title"], font_size)
+            _append_toc_duration(title_shape, section["minutes"])
     _set_notes(toc, notes)
     return toc
 
@@ -1103,7 +1123,9 @@ def render_presentation(model, template_path=DEFAULT_TEMPLATE, output_path=DEFAU
     _set_placeholder(cover, 10, model["title"])
     _set_placeholder(cover, 12, model.get("date", ""))
     _set_placeholder(cover, 13, model["subtitle"])
-    _set_notes(cover, cover_model["speaker_notes"])
+    cover_notes = cover_model["speaker_notes"].strip()
+    cover_notes += f"\n\nTemps suggéré : {cover_model['minutes']:g} min."
+    _set_notes(cover, cover_notes)
 
     _add_toc_slide(
         presentation,
