@@ -680,6 +680,92 @@ Cette philosophie explique pourquoi aujourd'hui les workflows modernes reposent 
 """,
             "minutes": 3.0,
         },
+        {
+            "title": "Git : FETCH, PULL et PUSH",
+            "content": """\
+Git travaille avec deux dépôts :
+- Dépôt local (votre poste)
+- Dépôt distant (serveur Git)
+
+FETCH
+- Récupère les nouveaux commits du serveur
+- Ne modifie pas votre branche locale
+
+PULL
+- FETCH + intégration dans votre branche
+
+PUSH
+- Envoie vos commits vers le serveur
+""",
+            "speaker_notes": """\
+Ces trois commandes sont souvent confondues par les débutants.
+FETCH permet simplement de récupérer les nouveautés présentes sur le serveur. Votre travail local n'est pas modifié.
+PULL va plus loin : il récupère les nouveautés puis les fusionne dans la branche sur laquelle vous travaillez.
+PUSH est l'opération inverse : elle publie vos commits locaux vers le serveur afin que les autres membres de l'équipe puissent les voir.
+Une façon simple de s'en souvenir :
+
+FETCH = Je regarde les nouveautés.
+PULL = Je récupère les nouveautés.
+PUSH = Je partage mes nouveautés.
+""",
+            "minutes": 2.5,
+        },
+        {
+            "title": "Exemple de cycle de travail",
+            "content": """\
+1. PULL
+   Récupérer les derniers changements
+2. Développer
+   Modifier le code
+3. COMMIT
+   Sauvegarder localement
+4. PUSH
+   Publier les changements
+""",
+            "speaker_notes": """\
+Dans un cycle de développement typique, le développeur commence souvent par un PULL afin de partir de la dernière version du projet.
+Il réalise ensuite ses modifications, effectue un ou plusieurs commits locaux puis utilise PUSH pour publier son travail.
+C'est ce mécanisme qui permet à plusieurs développeurs de collaborer sur le même produit sans s'échanger des fichiers ou des archives par email.
+""",
+            "minutes": 2.0,
+            "diagram": {
+                "asset": "resources/diagrams/git-work-cycle.svg",
+                "alt": "Échanges entre le poste local et le serveur distant avec les directions PUSH et PULL",
+                "state": "to_review",
+                "prompt": """\
+Diapositive : 'Exemple de cycle de travail'.
+Intention : Montrer les directions opposées de publication locale et de récupération depuis le dépôt distant.
+Contexte : PUSH envoie les commits du poste local vers le serveur. PULL récupère les commits du serveur vers le poste local.
+Libellés du schéma : 'SERVEUR' ; 'Dépôt partagé' ; 'MON POSTE' ; 'Dépôt local' ; 'PUSH' ; 'PULL' ; 'PUSH : mon poste envoie ses commits au serveur' ; 'PULL : mon poste récupère les commits du serveur'.
+""",
+            },
+        },
+        {
+            "title": "FETCH vs PULL",
+            "content": """\
+Situation :
+Le serveur contient de nouveaux commits.
+
+FETCH
+- Télécharge les commits
+- N'impacte pas votre travail
+
+PULL
+- Télécharge les commits
+- Met à jour votre branche
+
+À retenir :
+FETCH = Observer
+PULL = Synchroniser
+""",
+            "speaker_notes": """\
+Cette différence est probablement la plus importante à comprendre.
+FETCH est une opération sans risque : elle permet simplement de voir ce qui a changé sur le serveur.
+PULL est une opération plus intrusive car elle modifie votre copie de travail en intégrant les changements récupérés.
+C'est pourquoi certains développeurs préfèrent effectuer un FETCH avant de décider comment intégrer les évolutions de leurs collègues.
+""",
+            "minutes": 2.0,
+        },
         {"type": "section_divider", "title": "Architecture Web moderne"},
         {
             "title": "Principe client / serveur / Base de Données",
@@ -813,33 +899,6 @@ Libellés du schéma : 'DE LA MÉMOIRE VOLATILE AUX DONNÉES RESTAURABLES' ; 'RA
             },
         },
         {
-            "title": "Modèle relationnel : Patient → Demande → Analyse",
-            "points": [
-                "PATIENT : PatientId",
-                "DEMANDE : PatientId + OrderId",
-                "ANALYSE : OrderId + ExamCode",
-            ],
-            "speaker_notes": """\
-Le modèle relationnel organise les données en tables reliées.
-Un patient possède plusieurs demandes.
-Une demande contient plusieurs analyses.
-Des identifiants permettent de retrouver les relations sans dupliquer toutes les informations.
-Cette structure facilite les recherches : toutes les analyses d'une demande ou toutes les demandes d'un patient.
-""",
-            "minutes": 5,
-            "diagram": {
-                "asset": "resources/diagrams/data-model.svg",
-                "alt": "Relations Patient, Demande et Analyse par leurs identifiants",
-                "state": "to_review",
-                "prompt": """\
-Diapositive : 'Modèle relationnel : Patient → Demande → Analyse'.
-Intention : Relations Patient, Demande et Analyse par leurs identifiants.
-Contexte : PATIENT : PatientId; DEMANDE : PatientId + OrderId; ANALYSE : OrderId + ExamCode.
-Libellés du schéma : 'LES IDENTIFIANTS RELIENT LES TABLES' ; 'PATIENT' ; 'PatientId · Nom' ; 'clé primaire' ; 'DEMANDE' ; 'PatientId' ; 'OrderId' ; 'ANALYSE' ; 'OrderId · Code' ; 'clé étrangère' ; 'Patient 1 → plusieurs demandes → plusieurs analyses.'.
-""",
-            },
-        },
-        {
             "title": "CRUD : les quatre opérations sur les données",
             "points": [
                 "CREATE : Créer",
@@ -896,31 +955,227 @@ Libellés du schéma : 'UNE TRANSACTION FIABLE : ACID' ; 'ATOMICITÉ' ; 'tout ou
             },
         },
         {
-            "title": "SQL simple : lire les données utiles",
+            "title": "Excel et les bases de données relationnelles",
+            "content": """\
+Une base de données relationnelle ressemble à plusieurs feuilles Excel reliées entre elles.
+
+Excel :
+- Une feuille = une table
+- Une ligne = un enregistrement
+- Une colonne = ben pareil
+
+La grande différence :
+les tables peuvent être reliées entre elles.
+""",
+            "speaker_notes": """\
+Une base de données relationnelle n'est pas un concept totalement nouveau pour quelqu'un qui utilise Excel.
+Une table SQL ressemble beaucoup à une feuille Excel : des colonnes, des lignes, des données.
+La différence fondamentale est la notion de relation entre les tables, qui permet de naviguer automatiquement d'une information à une autre.
+""",
+            "minutes": 2.0,
+        },
+        {
+            "title": "Notre modèle de données",
             "points": [
-                "SELECT : Champs affichés",
-                "FROM : Tables",
-                "WHERE : Filtre",
-                "JOIN : Relier deux tables",
+                "Patient : identité de la personne",
+                "PatientOrder : demande liée au patient",
+                "Sample : échantillon lié à la demande",
             ],
             "speaker_notes": """\
-Une requête SQL recherche des données.
-SELECT indique les colonnes. FROM indique la table principale. WHERE filtre les lignes. JOIN relie une autre table.
-Exemple métier : afficher les analyses d'une demande. Une jointure entre la demande et ses analyses suffit.
-Pour un PO, il n'est pas nécessaire d'écrire SQL. Il faut comprendre qu'une recherche peut être rapide ou coûteuse selon les données et les filtres.
+Dans notre application laboratoire, les informations sont réparties par domaine métier.
+
+Les patients sont stockés dans la table Patient.
+Les ordres sont stockés dans PatientOrder.
+Les échantillons sont stockés dans Sample.
+
+Cette organisation évite les répétitions inutiles.
 """,
-            "minutes": 4,
+            "minutes": 2.0,
             "diagram": {
-                "asset": "resources/diagrams/sql-query.svg",
-                "alt": "Étapes SELECT, FROM, WHERE et JOIN pour lire les données",
+                "asset": "resources/diagrams/data-model-tables.svg",
+                "alt": "Tables Patient, PatientOrder et Sample avec leurs champs, clés primaires et clés étrangères",
                 "state": "to_review",
                 "prompt": """\
-Diapositive : 'SQL simple : lire les données utiles'.
-Intention : Étapes SELECT, FROM, WHERE et JOIN pour lire les données.
-Contexte : SELECT : Champs affichés; FROM : Tables; WHERE : Filtre; JOIN : Relier deux tables.
-Libellés du schéma : 'UNE REQUÊTE SQL DÉCRIT LES DONNÉES À LIRE' ; 'SELECT' ; 'champs affichés' ; 'FROM' ; 'tables consultées' ; 'WHERE' ; 'lignes filtrées' ; 'JOIN' ; 'données reliées'.
+Diapositive : 'Notre modèle de données'.
+Intention : Présenter les tables métier d'un laboratoire, leurs champs et les références entre elles.
+Contexte : Patient a pour champs id, LastName et FirstName. PatientOrder a les champs id et patientid. Sample a les champs id, sampleNumber et patientorderid.
+Libellés du schéma : 'UN MODÈLE DE DONNÉES RELIE DES TABLES' ; 'PATIENT' ; 'PK' ; 'id' ; 'LastName' ; 'FirstName' ; 'PATIENTORDER' ; 'patientid' ; 'SAMPLE' ; 'sampleNumber' ; 'patientorderid' ; 'PATIENTID' ; 'PATIENTORDERID' ; 'FK' ; 'PK = clé primaire' ; 'FK = clé étrangère vers une autre table'.
 """,
             },
+        },
+        {
+            "title": "Les relations et les cardinalités",
+            "points": [
+                "Un Patient peut avoir plusieurs PatientOrder.",
+                "Un PatientOrder peut contenir plusieurs Sample.",
+            ],
+            "speaker_notes": """\
+Une relation relie deux tables de la base de données.
+La cardinalité décrit combien d'objets peuvent être associés de chaque côté de la relation.
+Dans notre modèle :
+- Un patient peut avoir plusieurs ordres au cours du temps.
+- Un ordre appartient toujours à un seul patient.
+
+On parle d'une relation 1 vers N (un à plusieurs).
+De même :
+- Un ordre peut contenir plusieurs échantillons.
+- Un échantillon appartient toujours à un seul ordre.
+
+Les cardinalités représentent en réalité les règles métier du système.
+En regardant uniquement ce diagramme, on comprend déjà une partie importante du fonctionnement métier d'un laboratoire.
+""",
+            "minutes": 3.0,
+            "diagram": {
+                "asset": "resources/diagrams/relationships-cardinalities.svg",
+                "alt": "Relations un-à-plusieurs entre Patient, PatientOrder et Sample, avec cardinalités 1 et N",
+                "state": "to_review",
+                "prompt": """\
+Diapositive : 'Les relations et les cardinalités'.
+Intention : Montrer deux relations successives un-à-plusieurs dans un modèle de données de laboratoire.
+Contexte : Patient possède plusieurs PatientOrder; chaque PatientOrder appartient à un seul Patient. PatientOrder contient plusieurs Sample; chaque Sample appartient à un seul PatientOrder.
+Libellés du schéma : 'LES RELATIONS ET LEURS CARDINALITÉS' ; 'PATIENT' ; 'PK id' ; 'PATIENTORDER' ; 'PK id' ; 'FK patientid' ; 'SAMPLE' ; 'PK id' ; 'FK patientorderid' ; 'possède' ; 'contient' ; '1' ; 'N' ; '1 = un seul' ; 'N = plusieurs'.
+""",
+            },
+        },
+        {
+            "title": "FROM : où chercher les données ?",
+            "content": """\
+Une requête SQL commence par choisir la source des données.
+
+SELECT *
+FROM Sample
+
+FROM indique la table à consulter.
+
+Dans notre modèle :
+- Patient
+- PatientOrder
+- Sample
+""",
+            "speaker_notes": """\
+Avant de récupérer une information, il faut savoir où elle est stockée.
+FROM répond à la question : dans quelle table allons-nous chercher ?
+C'est l'équivalent de choisir une feuille de calcul dans Excel.
+""",
+            "minutes": 2.0,
+        },
+        {
+            "title": "SELECT : quelles informations récupérer ?",
+            "content": """\
+SELECT permet de choisir les colonnes à afficher.
+
+SELECT id, sampleNumber
+FROM Sample
+
+Résultat :
+- id
+- sampleNumber
+
+SELECT correspond au choix des colonnes à afficher.
+""",
+            "speaker_notes": """\
+Une table peut contenir de nombreuses colonnes.
+SELECT permet d'indiquer quelles informations nous intéressent réellement.
+On évite ainsi de retourner des données inutiles.
+""",
+            "minutes": 2.0,
+        },
+        {
+            "title": "WHERE : filtrer les données",
+            "content": """\
+WHERE permet de filtrer les lignes.
+
+SELECT sampleNumber
+FROM Sample
+WHERE id = 1000
+
+Résultat :
+
+S0001
+
+WHERE correspond à un filtre Excel.
+""",
+            "speaker_notes": """\
+Une table peut contenir des milliers ou des millions de lignes.
+WHERE permet de ne conserver que celles qui nous intéressent.
+C'est souvent l'expression directe d'une règle métier.
+""",
+            "minutes": 2.0,
+        },
+        {
+            "title": "JOIN : naviguer entre les tables",
+            "content": """\
+JOIN permet de relier plusieurs tables.
+
+Sample
+↓ patientorderid
+PatientOrder
+↓ patientid
+Patient
+
+Une jointure ressemble à un RECHERCHEV ou XLOOKUP Excel.
+
+Elle permet de retrouver les informations liées.
+""",
+            "speaker_notes": """\
+La jointure est probablement le concept le plus important d'une base relationnelle.
+Elle permet de partir d'une table et d'aller récupérer des informations dans une autre table grâce aux relations définies entre elles.
+""",
+            "minutes": 3.0,
+        },
+        {
+            "title": "Requête complète",
+            "content": """\
+SELECT sampleNumber, LastName
+FROM Sample
+JOIN PatientOrder
+  ON Sample.patientorderid = PatientOrder.id
+JOIN Patient
+  ON PatientOrder.patientid = Patient.id
+WHERE sampleNumber = 'S0001'
+
+Lecture :
+
+1. Chercher dans Sample
+2. Naviguer vers PatientOrder
+3. Naviguer vers Patient
+4. Filtrer S0001
+5. Afficher sampleNumber et LastName
+""",
+            "speaker_notes": """\
+Cette requête combine les quatre concepts fondamentaux :
+
+FROM : où chercher
+JOIN : comment naviguer entre les tables
+WHERE : quelles lignes conserver
+SELECT : quelles informations afficher
+
+L'objectif n'est pas de savoir écrire du SQL mais de comprendre comment une application retrouve les données qu'elle affiche.
+""",
+            "minutes": 4.0,
+        },
+        {
+            "title": "À retenir",
+            "content": """\
+SQL peut être lu comme une série de questions :
+
+FROM
+- Où sont les données ?
+JOIN
+- Comment atteindre les données liées ?
+WHERE
+- Quelles données m'intéressent ?
+SELECT
+- Quelles informations afficher ?
+Excel :
+- Table SQL ≈ Feuille Excel
+- JOIN ≈ RECHERCHEV / XLOOKUP
+""",
+            "speaker_notes": """\
+Les Product Owners n'ont pas besoin de devenir experts SQL.
+Retenir simplement que les données sont réparties dans plusieurs tables et que les jointures permettent de reconstruire une vue métier complète.
+""",
+            "minutes": 2.0,
         },
         {
             "type": "section_divider",
