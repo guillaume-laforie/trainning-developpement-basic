@@ -75,7 +75,6 @@ Libellés du schéma : 'QUATRE REPÈRES DE L'HISTOIRE INFORMATIQUE' ; '1936' ; '
         },
         {
             "title": "Le modèle simplifié : une Machine de Turing",
-            "message": "Un ordinateur exécute une séquence d'instructions",
             "points": [
                 "ENTRÉES : données connues",
                 "MACHINE : Lire • Décider • Calculer • Écrire",
@@ -98,7 +97,6 @@ Libellés du schéma : 'UNE MACHINE LIT, AGIT ET PRODUIT' ; 'ENTRÉE' ; 'PROGRAM
         },
         {
             "title": "Les quatre composants essentiels",
-            "message": "CPU, RAM, disque et réseau ont des rôles complémentaires",
             "points": [
                 "CPU : Exécute les instructions",
                 "RAM : Mémoire temporaire rapide",
@@ -124,7 +122,6 @@ le CPU est central accède aux autre composant, le réseaux permettant de commun
         {"type": "section_divider", "title": "Qu'est-ce qu'un programme ?"},
         {
             "title": "Qu'est-ce qu'un programme ?",
-            "message": "Une suite d'instructions lisible par une machine",
             "points": [
                 "Un programme est une suite d'instructions ordonnée.",
                 "Lire une donnée",
@@ -141,8 +138,12 @@ Le langage humain et le code sont différents : le code décrit précisément le
         },
         {
             "title": "Les variables : des données nommées",
-            "message": "Une variable nomme une zone mémoire et conserve une valeur pendant l'exécution",
-            "points": ["Id =P-10452", 'Nom = "Dupont"', 'Priorité = "Urgente"'],
+            "points": [
+                "Id =P-10452",
+                'Nom = "Dupont"',
+                'Priorité = "Urgente"',
+                "Nom_Naissance = Nom",
+            ],
             "speaker_notes": """\
 Une variable est une zone où le programme conserve une donnée. Elle possède un nom lisible et une valeur.
 PatientId contient l'identifiant du patient. Nom contient le nom. Priorité contient 'urgente' ou une autre valeur métier.
@@ -177,7 +178,6 @@ Libellés du schéma : 'UNE CONDITION CHOISIT UNE VOIE' ; 'SI' : 'patient existe
         },
         {
             "title": "Les boucles : répéter les instructions",
-            "message": "Une boucle traite chaque élément de la liste",
             "points": [
                 "Pour chaque analyse : NA, TP, Rh",
                 "résultat : Valider le résulat",
@@ -201,7 +201,6 @@ Libellés du schéma : 'RÉPÉTER LE TRAITEMENT POUR CHAQUE Analyse' ; 'Liste' ;
         },
         {
             "title": "Les fonctions : donner un nom à une action",
-            "message": "Une fonction rassemble des instructions réutilisables",
             "points": [
                 "VerifierPatient() : Identité + dossier",
                 "CalculerAge() : Date de naissance",
@@ -227,7 +226,6 @@ Libellés du schéma : 'UNE FONCTION NOMMÉE RÉUTILISE UNE ACTION' ; 'Entrées'
         },
         {
             "title": "L'abstraction : utiliser sans connaître l'intérieur",
-            "message": "interface simple, intérieur complexe",
             "points": [
                 "Appel simple : ValiderPatient()",
                 "Boîte noire : Règles internes",
@@ -254,7 +252,6 @@ Libellés du schéma : 'INTERFACE SIMPLE, MÉCANISME COMPLEXE' ; 'Appel simple' 
         },
         {
             "title": "Synthèse : quatre briques du programme",
-            "message": "Variables, conditions, boucles et fonctions",
             "points": [
                 "VARIABLE : Conserve les données",
                 "CONDITION : Décide",
@@ -443,7 +440,6 @@ Expliquer que beaucoup de technologies modernes utilisent une solution interméd
         },
         {
             "title": "Les langages utilisés dans l'entreprise",
-            "message": "Du navigateur au serveur, puis au système sur place",
             "points": [
                 "Navigateur : TypeScript + Angular",
                 "Serveur : C# + ASP.NET Core",
@@ -471,7 +467,6 @@ Libellés du schéma : 'UN LANGAGE PAR ZONE DU PRODUIT' ; 'NAVIGATEUR' ; 'TypeSc
         },
         {
             "title": "PowerShell : préparer les analyses d’une demande",
-            "message": "Un script enchaîne les contrôles et les tâches répétables",
             "code": {
                 "language": "powershell",
                 "content": """\
@@ -502,7 +497,6 @@ PowerShell est souvent utilisé pour automatiser l'installation, la configuratio
         },
         {
             "title": "C# : appliquer la même logique côté serveur",
-            "message": "Les mêmes briques s’écrivent avec des types et une méthode",
             "code": {
                 "language": "csharp",
                 "content": """\
@@ -533,37 +527,9 @@ Dans l'application, une règle métier côté serveur doit être contrôlée par
 """,
             "minutes": 2,
         },
-        {
-            "title": "Code → compilation → application",
-            "message": "Le code est transformé avant exécution",
-            "points": [
-                "CODE C# : Instructions source",
-                "COMPILATION : Vérifie et produit",
-                "APPLICATION : Exécutable déployé",
-            ],
-            "speaker_notes": """\
-La compilation transforme le code source en une forme compréhensible par l'exécution.
-Elle peut détecter certaines erreurs avant la mise en production.
-L'application compilée est ensuite déployée sur le serveur du laboratoire.
-Dans un environnement on premise, une nouvelle compilation correspond généralement à une nouvelle version installée sur le réseau interne.
-""",
-            "minutes": 4,
-            "diagram": {
-                "asset": "resources/diagrams/compilation.svg",
-                "alt": "Transformation du code source en application déployée",
-                "state": "to_review",
-                "prompt": """\
-Diapositive : 'Code → compilation → application'.
-Intention : Transformation du code source en application déployée.
-Contexte : CODE C# : Instructions source; COMPILATION : Vérifie et produit; APPLICATION : Exécutable déployé.
-Libellés du schéma : 'DU CODE SOURCE À L'APPLICATION' ; 'CODE C#' ; 'instructions' ; 'source' ; 'COMPILATION' ; 'vérifie et' ; 'transforme' ; 'APPLICATION' ; 'exécutable' ; 'déployé' ; 'Une étape de validation avant l'installation en laboratoire.'.
-""",
-            },
-        },
         {"type": "section_divider", "title": "Développement collaboratif"},
         {
             "title": "Pourquoi Git existe ?",
-            "message": "Garder l'historique et travailler à plusieurs",
             "points": [
                 "AVANT : Fichiers écrasés",
                 "MAINTENANT : Historique partagé",
@@ -590,7 +556,6 @@ Libellés du schéma : 'DE FICHIERS ÉCRASÉS À L'HISTORIQUE PARTAGÉ' ; 'SANS 
         },
         {
             "title": "Repository et commits",
-            "message": "Le repository contient le projet ; le commit garde une modification",
             "points": [
                 "Repository : Projet complet",
                 "Commit 1 : Ajouter l'écran",
@@ -618,7 +583,6 @@ Libellés du schéma : 'UN REPOSITORY CONTIENT UN HISTORIQUE DE COMMITS' ; 'REPO
         },
         {
             "title": "Les branches : isoler une évolution",
-            "message": "main reste stable pendant la création de la fonctionnalité",
             "points": [
                 "main : Produit stable",
                 "feature/order : Priorité clinique",
@@ -646,7 +610,6 @@ Libellés du schéma : 'UNE BRANCHE ISOLE LE TRAVAIL AVANT FUSION' ; 'main' ; 'f
         },
         {
             "title": "Pull Request et revue",
-            "message": "Une Pull Request demande une validation avant fusion",
             "points": [
                 "MODIFICATIONS : Code proposé",
                 "REVUE : Design + règles",
@@ -674,7 +637,6 @@ Libellés du schéma : 'PROPOSER · RELIRE · TESTER · FUSIONNER' ; 'CHANGEMENT
         },
         {
             "title": "Release et versioning",
-            "message": "Une version produit assemble plusieurs évolutions",
             "points": [
                 "25.04 : Release avril",
                 "25.06 : Release juin",
@@ -704,7 +666,6 @@ Libellés du schéma : 'UNE RELEASE REGROUPE DES ÉVOLUTIONS LIVRABLES' ; '25.04
         {"type": "section_divider", "title": "Les types d'applications"},
         {
             "title": "Vue globale : trois types d'applications",
-            "message": "Scripts, services et applications web répondent à des besoins différents",
             "points": [
                 "SCRIPT : Automatiser une tâche",
                 "SERVICE : Fonctionner en continu",
@@ -733,7 +694,6 @@ Libellés du schéma : 'TROIS FORMES, TROIS USAGES' ; '01' ; 'SCRIPT' ; 'tâche 
         },
         {
             "title": "Les scripts : automatiser une tâche précise",
-            "message": "PowerShell peut préparer une installation ou un diagnostic",
             "points": [
                 "ÉTAPE 1 : Sauvegarde",
                 "ÉTAPE 2 : Configuration",
@@ -761,7 +721,6 @@ Libellés du schéma : 'UN SCRIPT REND UNE TÂCHE RÉPÉTABLE' ; '1 · SAUVEGARD
         },
         {
             "title": "Les services : travailler en arrière-plan",
-            "message": "Les connexions et protocoles tournent sans écran",
             "points": [
                 "INSTRUMENT : ASTM",
                 "CONNECTEUR : Service middleware",
@@ -788,7 +747,6 @@ Libellés du schéma : 'UN SERVICE RELIE DES SYSTÈMES EN CONTINU' ; 'INSTRUMENT
         },
         {
             "title": "Les applications Web : l'expérience utilisateur",
-            "message": "Lab Composer et l'IFT ont des rôles complémentaires",
             "points": [
                 "LAB COMPOSER : Saisie de la demande",
                 "IFT : Consultation / suivi",
@@ -817,7 +775,6 @@ Libellés du schéma : 'PLUSIEURS INTERFACES, DES SERVICES PARTAGÉS' ; 'LAB COM
         {"type": "section_divider", "title": "Architecture Web moderne"},
         {
             "title": "Principe client / serveur",
-            "message": "Le client demande ; le serveur prépare et sécurise",
             "points": [
                 "CLIENT : Navigateur Angular",
                 "REQUÊTE : Créer la demande",
@@ -844,7 +801,6 @@ Libellés du schéma : 'LE CLIENT DEMANDE, LE SERVEUR DÉCIDE' ; 'CLIENT' ; 'Nav
         },
         {
             "title": "Architecture globale cible",
-            "message": "Trois couches principales et des intégrations métier",
             "points": [
                 "ANGULAR : Front-End",
                 "ASP.NET CORE : Back-End / API",
@@ -873,7 +829,6 @@ Libellés du schéma : 'ARCHITECTURE CIBLE DE LAB COMPOSER' ; 'Angular · Front-
         },
         {
             "title": "Responsabilités du Front-End",
-            "message": "Angular rend l'action compréhensible et guide l'utilisateur",
             "points": [
                 "AFFICHER : Écrans et données",
                 "SAISIR : Patient + analyses",
@@ -890,7 +845,6 @@ Certaines validations sont répétées côté serveur pour éviter qu'une demand
         },
         {
             "title": "Responsabilités du Back-End",
-            "message": "ASP.NET Core applique les règles et protège les données",
             "points": [
                 "RECEVOIR : Requête HTTP",
                 "VALIDER : Règles métier",
@@ -907,7 +861,6 @@ Il renvoie une réponse structurée : succès ou erreur, avec les informations u
         },
         {
             "title": "Responsabilités de la base de données",
-            "message": "MariaDB conserve les données de façon organisée et durable",
             "points": [
                 "TABLES : Patient • Demande • Analyse",
                 "LIENS : Relations",
@@ -935,7 +888,6 @@ Libellés du schéma : 'UNE BASE STRUCTURE, RELIE ET PROTÈGE' ; 'TABLES' ; 'Pat
         },
         {
             "title": "Cycle complet d'une requête",
-            "message": "Chaque couche transforme ou sécurise l'information",
             "points": [
                 "Utilisateur : Clique",
                 "Angular : Prépare",
@@ -969,7 +921,6 @@ Libellés du schéma : 'CYCLE D'UNE REQUÊTE WEB' ; 'ANGULAR' ; 'prépare / conf
         },
         {
             "title": "Exemple réel : création d'une demande",
-            "message": "Du clic utilisateur jusqu'à l'enregistrement durable",
             "points": [
                 "1 : Saisie",
                 "2 : POST /orders",
@@ -1003,7 +954,6 @@ Libellés du schéma : 'CRÉER UNE DEMANDE : DU CLIC À LA CONFIRMATION' ; '1 ·
         {"type": "section_divider", "title": "Les bases de données"},
         {
             "title": "Pourquoi une base de données ?",
-            "message": "Une donnée durable doit survivre aux usages et aux redémarrages",
             "points": [
                 "Mémoire : Temporaire",
                 "Disque : Persistant",
@@ -1031,7 +981,6 @@ Libellés du schéma : 'DE LA MÉMOIRE VOLATILE AUX DONNÉES RESTAURABLES' ; 'RA
         },
         {
             "title": "Modèle relationnel : Patient → Demande → Analyse",
-            "message": "Les données sont reliées par des identifiants",
             "points": [
                 "PATIENT : PatientId",
                 "DEMANDE : PatientId + OrderId",
@@ -1059,7 +1008,6 @@ Libellés du schéma : 'LES IDENTIFIANTS RELIENT LES TABLES' ; 'PATIENT' ; 'Pati
         },
         {
             "title": "CRUD : les quatre opérations sur les données",
-            "message": "Toute fonctionnalité manipule des données",
             "points": [
                 "CREATE : Créer",
                 "READ : Lire",
@@ -1087,7 +1035,6 @@ Libellés du schéma : 'QUATRE OPÉRATIONS SUR UNE DONNÉE' ; 'DONNÉE' ; 'Patie
         },
         {
             "title": "ACID : fiabilité d'une transaction",
-            "message": "Atomicité, cohérence, isolation et durabilité",
             "points": [
                 "ATOMICITÉ : Tout ou rien",
                 "COHÉRENCE : Règles respectées",
@@ -1117,7 +1064,6 @@ Libellés du schéma : 'UNE TRANSACTION FIABLE : ACID' ; 'ATOMICITÉ' ; 'tout ou
         },
         {
             "title": "SQL simple : lire les données utiles",
-            "message": "SELECT, WHERE et une jointure maximum",
             "points": [
                 "SELECT : Champs affichés",
                 "FROM : Tables",
@@ -1149,7 +1095,6 @@ Libellés du schéma : 'UNE REQUÊTE SQL DÉCRIT LES DONNÉES À LIRE' ; 'SELECT
         },
         {
             "title": "Changement simple : modifier un texte",
-            "message": "Peu d'impacts techniques, faible risque",
             "points": [
                 "ÉCRAN : Libellé changé",
                 "API : Inchangée",
@@ -1166,7 +1111,6 @@ Cet exemple aide à distinguer une modification visible peu risquée d'une évol
         },
         {
             "title": "Ajout d'un champ : un impact en chaîne",
-            "message": "Le nouveau champ traverse plusieurs couches",
             "points": [
                 "ANGULAR : Champ Priorité",
                 "API : Validation",
@@ -1196,7 +1140,6 @@ Libellés du schéma : 'UN CHAMP TRAVERSE PLUSIEURS COUCHES' ; 'ANGULAR' ; 'cham
         },
         {
             "title": "Modification de workflow : impacts transverses",
-            "message": "Front, back, base, tests, documentation et migration",
             "points": [
                 "FRONT : Nouvel écran",
                 "BACK : Règles",
@@ -1228,7 +1171,6 @@ Libellés du schéma : 'UN WORKFLOW IMPACTE TOUT LE SYSTÈME' ; 'FRONT' ; 'BACK'
         },
         {
             "title": "Cas réel middleware : ajouter « Priorité clinique »",
-            "message": "Une donnée métier peut impacter tout le système",
             "points": [
                 "ÉCRAN : Liste de priorités",
                 "API : Contrôle des valeurs",
@@ -1264,7 +1206,6 @@ Libellés du schéma : 'UNE ÉVOLUTION PEUT TRAVERSER LES INTERFACES' ; 'LAB COM
         {"type": "section_divider", "title": "Conclusion"},
         {
             "title": "Synthèse visuelle",
-            "message": "Ordinateur → Programme → Architecture → Produit",
             "points": [
                 "ORDINATEUR : CPU • RAM • DISQUE",
                 "PROGRAMME : Données • règles",
@@ -1297,7 +1238,6 @@ Libellés du schéma : 'DE LA MACHINE AU PRODUIT' ; 'ORDINATEUR · CPU / RAM' ; 
         },
         {
             "title": "6 messages clés à retenir",
-            "message": "Les évolutions visibles peuvent cacher une grande complexité",
             "points": [
                 "1 : Un logiciel est une suite d'instructions",
                 "2 : Les données sont centrales",
