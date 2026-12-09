@@ -384,10 +384,10 @@ Cette slide introduit le problème fondamental. Les développeurs écrivent du c
             "content": """\
 Principe :
 Code source → Compilation → Exécutable → Exécution
-
 Exemples :
 - C
 - C++
+<pause>
 
 Avantages :
 - Très rapide
@@ -405,10 +405,10 @@ Comparer la compilation à la traduction complète d'un livre avant sa publicati
             "content": """\
 Principe :
 Code source → Interpréteur → Exécution
-
 Exemples :
 - Python
 - PowerShell
+<pause>
 
 Avantages :
 - Développement rapide
@@ -426,16 +426,11 @@ Comparer cette approche à un interprète humain qui traduit une conversation en
             "title": "Le modèle moderne : le bytecode",
             "content": """\
 Approche hybride :
-
-Code source
-→ Compilation
-→ Bytecode
-→ Runtime
-→ Machine
-
+Code source → Compilation → Bytecode → Runtime → Machine
 Exemples :
 - Java → JVM
 - C# → .NET Runtime
+<pause>
 
 Avantages :
 - Portable
